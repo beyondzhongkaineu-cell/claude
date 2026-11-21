@@ -34,6 +34,7 @@
 ## 关键文件地图
 | 文件 | 作用 |
 | --- | --- |
+| 在线预览 https://claude.ai/artifact/1YofMaEkEXqeJMpbxuvt18 | 私有链接（用户本人可开；分享需在页面 Share 菜单授权） |
 | `dist/index.html` + `dist/audio/bgm.mp3` | 成品（单文件，可直接双击打开） |
 | `dist/artifact.html` | 发布在线预览用的片段版 |
 | `src/scene/timeline.js` | 滚动关键帧（调动效节奏、构图、亮度的主要入口） |
