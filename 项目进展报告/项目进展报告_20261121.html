@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumora 进展报告</title>
+<style>
+:root {
+  --c10: #F4F7FB; --c20: #E8EEF6; --c30: #CCDBEB; --c40: #9FBDDA; --c50: #6C9AC4;
+  --c60: #497DAE; --c70: #376392; --c80: #2E5076; --c90: #2B4868; --c100: #263B54;
+  --white: #FFFFFF;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--c10); color: var(--c100); font: 15px/1.65 "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif; }
+header { background: var(--c100); color: var(--white); padding: 28px max(16px, 5vw) 26px; }
+header h1 { margin: 0 0 6px; font-size: clamp(20px, 3vw, 28px); font-weight: 600; }
+header p { margin: 0; color: var(--c30); font-size: 14px; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px max(16px, 4vw) 48px; display: grid; gap: 22px; }
+section { background: var(--white); border: 1px solid var(--c30); border-radius: 12px; padding: 18px 20px; }
+h2 { margin: 0 0 12px; font-size: 17px; color: var(--c90); }
+.lead { font-size: 16px; color: var(--c100); margin: 0; }
+.phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.ph { border: 1px solid var(--c30); border-radius: 10px; padding: 12px; background: var(--c20); }
+.ph b { display: block; font-size: 14px; color: var(--c90); }
+.ph span { font-size: 12.5px; color: var(--c70); }
+.bar { height: 6px; border-radius: 3px; background: var(--c30); margin-top: 8px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--c50), var(--c70)); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.filters button { border: 1px solid var(--c40); background: var(--white); color: var(--c80); border-radius: 999px; padding: 4px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--c90); border-color: var(--c90); color: var(--white); }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { background: #2B4868; color: #FFFFFF; font-weight: 700; text-align: center; vertical-align: middle; padding: 9px 10px; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--c30); vertical-align: top; }
+tbody tr:nth-child(even) td { background: var(--c20); }
+tbody tr:nth-child(odd) td { background: var(--c10); }
+.st { white-space: nowrap; text-align: center; }
+details { border-top: 1px solid var(--c30); padding: 8px 0; }
+details:first-of-type { border-top: 0; }
+summary { cursor: pointer; font-weight: 600; color: var(--c80); }
+details p { margin: 6px 0 0; color: var(--c100); font-size: 14px; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 2px solid var(--c40); display: grid; gap: 12px; }
+.timeline li { position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -25px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--c60); border: 2px solid var(--white); }
+.timeline time { font-size: 12.5px; color: var(--c60); }
+code { background: var(--c20); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lumora Filaments · 项目进展报告</h1>
+  <p>2026-11-21 · 第 1 次会话 · 光纤滚动叙事网页复刻 + 三色系 + 真实乐器 BGM</p>
+</header>
+<main>
+  <section>
+    <h2>一句话结论</h2>
+    <p class="lead">视频中的光纤滚动叙事网页已完整复刻（10 个场景逐一与视频截图比对调参），三套色系可一键切换，真实乐器 BGM 已编排完成并接入；桌面、手机与直接双击打开三种方式均实测通过。</p>
+  </section>
+
+  <section>
+    <h2>阶段进度总览</h2>
+    <div class="phases">
+      <div class="ph"><b>视频拆解</b><span>10 个场景 · 取色 · 字号</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>WebGL 场景</b><span>光纤 / 软管 / 虹膜</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>界面与文字动效</b><span>乱码解码 / 仪表盘</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>三套色系</b><span>原版紫 / Loyel / 极光绿</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>真实乐器 BGM</b><span>VSCO 2 CE · CC0</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>真机反馈</b><span>等待用户观看</span><div class="bar"><i style="width:10%"></i></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>任务清单</h2>
+    <div class="filters" role="group" aria-label="筛选任务">
+      <button type="button" data-f="all" aria-pressed="true">全部</button>
+      <button type="button" data-f="done" aria-pressed="false">已完成</button>
+      <button type="button" data-f="todo" aria-pressed="false">待办</button>
+    </div>
+    <p style="margin:0 0 8px;font-size:13px;color:var(--c70)">点击上方按钮筛选；表中“状态”列为当前状态。</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>状态</th><th>事项</th><th>说明</th></tr></thead>
+        <tbody id="tasks">
+          <tr data-s="done"><td class="st">✅</td><td>逐帧拆解视频</td><td>场景、乱码解码节奏、文字位置与字号、关键颜色取样</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>光纤着色器</td><td>带状网格、逐根景深、自带光晕、生长前沿亮点、数据脉冲</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>滚动时间线</td><td>约 30 个关键帧，逐场景截图比对</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>仪表盘</td><td>3D 倾斜升起、数字随滚动累加、阶梯柱状图</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>三套色系</td><td>WebGL 与界面同步渐变，记住选择</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>真实乐器 BGM</td><td>106.7 s 无缝循环，mp3 2.3 MB</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>适配与兜底</td><td>手机构图、自动降画质、file:// 音频回退</td></tr>
+          <tr data-s="todo"><td class="st">⏳</td><td>真机观看反馈</td><td>指出与原视频差距最大的一屏，再针对性微调</td></tr>
+          <tr data-s="todo"><td class="st">⏳</td><td>可选增强</td><td>中英文切换、按滚动切换乐段（需用户确认）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>决策时间线</h2>
+    <ol class="timeline">
+      <li><time>2026-11-21</time><div>品牌改为虚构的 Lumora，仪表盘数据与代币名全部虚构，避免冒用原站品牌。</div></li>
+      <li><time>2026-11-21</time><div>默认色系为原版紫，Loyel 渐变蓝与极光绿为可选；选择保存在浏览器本地。</div></li>
+      <li><time>2026-11-21</time><div>BGM 采用真实录音采样按乐谱编排，循环靠“定时重新起播 + 尾音叠加”做到无缝。</div></li>
+      <li><time>2026-11-21</time><div>增加入场门：浏览器禁止未点击就播放声音，入场门同时显示加载进度。</div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>风险与待确认</h2>
+    <details open><summary>真机帧率【待确认】</summary><p>云端只有软件渲染，无法实测 GPU 帧率；页面已内置自动降画质（平均帧时间超过 26 ms 时降低像素比）。</p></details>
+    <details><summary>与原视频的细微差异</summary><p>首屏光纤“成绺”的质感、第三屏左侧失焦光纤团的形状仍与原视频略有不同，可按反馈继续调 <code>src/scene/timeline.js</code>。</p></details>
+  </section>
+
+  <section>
+    <h2>关键文件</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>文件</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td><code>dist/index.html</code></td><td>成品单文件（与 <code>dist/audio/bgm.mp3</code> 同放即可双击打开）</td></tr>
+          <tr><td><code>src/scene/timeline.js</code></td><td>滚动关键帧，调节奏与构图的主要入口</td></tr>
+          <tr><td><code>src/themes.js</code></td><td>三套色系定义</td></tr>
+          <tr><td><code>tools/music/compose_bgm.py</code></td><td>BGM 编排脚本</td></tr>
+          <tr><td><code>README.md</code></td><td>使用说明与场景对照</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+document.querySelectorAll('.filters button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.filters button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    var f = b.dataset.f;
+    document.querySelectorAll('#tasks tr').forEach(function (r) { r.hidden = !(f === 'all' || r.dataset.s === f); });
+  });
+});
+</script>
+</body>
+</html>

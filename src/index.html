@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-palette="violet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumora Filaments</title>
+<meta name="description" content="Scroll-driven fiber-optic WebGL landing page with three color themes and a real-instrument soundtrack.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="noscript-bg" aria-hidden="true"></div>
+
+<!-- 导航 -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Lumora home">
+    <svg class="brand-mark" viewBox="0 0 28 20" aria-hidden="true"><path d="M3 10C10 10 14.5 3.2 26 2.6M3 10h23M3 10c7 0 11.5 6.8 23 7.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="3" cy="10" r="2" fill="currentColor"/></svg>
+    <span>Lumora</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#product" class="r-nav">Product</a>
+    <a href="#features" class="r-nav">Features <i class="plus">+</i></a>
+    <a href="#solutions" class="r-nav">Solutions</a>
+    <a href="#pricing" class="r-nav">Pricing</a>
+  </nav>
+  <a class="pill-btn nav-cta r-nav" href="#start">Get started</a>
+</header>
+
+<main id="top">
+  <!-- 0 首屏 -->
+  <section class="sec sec-hero" data-t="0" style="--h:150">
+    <div class="sticky">
+      <div class="copy copy-hero" data-reveal>
+        <div class="eyebrow"><svg class="eb-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.2 10.2 3.6v4.8L6 10.8 1.8 8.4V3.6z" fill="none" stroke="currentColor" stroke-width="1.15"/></svg><span>Chain Intelligence</span></div>
+        <h1 class="h-xl" data-scramble>Next-Generation<br>Data Infrastructure</h1>
+        <p class="lead">A scalable infrastructure for analytics, security, and data management in Web3. Build, analyze, and scale blockchain products without limits.</p>
+        <div class="cta-row">
+          <a class="btn-light" href="#start"><span>Get started</span><i class="orb" aria-hidden="true"></i></a>
+          <a class="btn-dark" href="#demo">Request demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 断面墙（无文案） -->
+  <section class="sec sec-gap" data-t="1" style="--h:80" aria-hidden="true"></section>
+
+  <!-- 2 关于平台 -->
+  <section class="sec sec-about" data-t="2" style="--h:175" id="product">
+    <div class="sticky">
+      <div class="copy copy-about" data-reveal>
+        <div class="eyebrow"><svg class="eb-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.2 10.2 3.6v4.8L6 10.8 1.8 8.4V3.6z" fill="none" stroke="currentColor" stroke-width="1.15"/></svg><span>About the platform</span></div>
+        <h2 class="h-lg" data-scramble>One Platform.<br>Endless Data Possibilities.</h2>
+        <p class="lead">We unify blockchain data, analytics, and security into a single solution —<br class="br-d"> so you can focus on building, not maintaining infrastructure.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 节点平移（无文案） -->
+  <section class="sec sec-gap" data-t="3" style="--h:70" aria-hidden="true"></section>
+
+  <!-- 4 问题 -->
+  <section class="sec sec-problem" data-t="4" style="--h:175" id="features">
+    <div class="sticky">
+      <div class="copy copy-problem" data-reveal>
+        <div class="eyebrow"><svg class="eb-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.2 10.2 3.6v4.8L6 10.8 1.8 8.4V3.6z" fill="none" stroke="currentColor" stroke-width="1.15"/></svg><span>The problem</span></div>
+        <h2 class="h-lg" data-scramble>Blockchain Data Is Complex.<br>We Make It Simple.</h2>
+        <p class="lead">Fragmented sources, slow processing, and difficult integrations are<br class="br-d"> holding Web3 back.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 方案 -->
+  <section class="sec sec-solution" data-t="5" style="--h:150" id="solutions">
+    <div class="sticky">
+      <div class="copy copy-solution" data-reveal>
+        <div class="eyebrow"><svg class="eb-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.2 10.2 3.6v4.8L6 10.8 1.8 8.4V3.6z" fill="none" stroke="currentColor" stroke-width="1.15"/></svg><span>The solution</span></div>
+        <h2 class="h-lg" data-scramble>Our platform delivers a next-<br>generation data infrastructure</h2>
+        <p class="lead">By providing instant access, seamless multi-chain integration, and built-in<br class="br-d"> transparency, we eliminate the complexity of fragmented systems.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 X 形 -->
+  <section class="sec sec-future" data-t="6" style="--h:190" id="pricing">
+    <div class="sticky">
+      <div class="copy copy-future" data-reveal>
+        <div class="eyebrow center"><svg class="eb-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.2 10.2 3.6v4.8L6 10.8 1.8 8.4V3.6z" fill="none" stroke="currentColor" stroke-width="1.15"/></svg><span>The solution</span></div>
+        <h2 class="h-lg" data-scramble>The Future of On-Chain Data<br>Starts Here</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 软管环线、8 黑场、9 虹膜（无文案） -->
+  <section class="sec sec-gap" data-t="7" style="--h:175" aria-hidden="true"></section>
+  <section class="sec sec-gap" data-t="8" style="--h:75" aria-hidden="true"></section>
+  <section class="sec sec-gap" data-t="9" style="--h:105" aria-hidden="true"></section>
+
+  <!-- 10 仪表盘 -->
+  <section class="sec sec-dash" data-t="10" style="--h:320" id="start">
+    <div class="dash-sticky">
+      <div class="dash-fit" id="dashFit">
+        <div class="dash" id="dash" aria-label="Product dashboard preview">
+          <aside class="d-side">
+            <div class="d-logo"><svg class="brand-mark" viewBox="0 0 28 20" aria-hidden="true"><path d="M3 10C10 10 14.5 3.2 26 2.6M3 10h23M3 10c7 0 11.5 6.8 23 7.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="3" cy="10" r="2" fill="currentColor"/></svg><span>Lumora</span></div>
+            <ul class="d-nav">
+              <li class="on"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1.2"/><rect x="9" y="2" width="5" height="5" rx="1.2"/><rect x="2" y="9" width="5" height="5" rx="1.2"/><rect x="9" y="9" width="5" height="5" rx="1.2"/></svg>Dashboard</li>
+              <li><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.6"/><path d="M8 5v3.2l2 1.4"/></svg>Portfolio</li>
+              <li><svg viewBox="0 0 16 16"><path d="M3 5.5h10M10.5 3l2.5 2.5L10.5 8M13 10.5H3M5.5 8 3 10.5 5.5 13"/></svg>Trade</li>
+              <li><svg viewBox="0 0 16 16"><circle cx="8" cy="8.6" r="5"/><path d="M8 6v5M6 7.4h3.2a1.2 1.2 0 0 1 0 2.4H6"/><path d="M11.5 2.5l2 2"/></svg>Borrow</li>
+              <li><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4M5.2 7h3.6M7 5.2v3.6"/></svg>Earn</li>
+            </ul>
+          </aside>
+          <div class="d-main">
+            <div class="d-top">
+              <div class="d-search"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span>Dashboard</span></div>
+              <div class="d-top-r">
+                <span class="d-health"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5.2V8l1.8 1.2"/></svg>175%<svg class="chev" viewBox="0 0 16 16"><path d="m5 6.5 3 3 3-3"/></svg></span>
+                <svg class="bell" viewBox="0 0 16 16"><path d="M4.2 11.2V7.4a3.8 3.8 0 0 1 7.6 0v3.8l1 1H3.2zM6.6 13.4a1.5 1.5 0 0 0 2.8 0"/></svg>
+                <span class="d-user"><i class="avatar"></i>Username<svg class="chev" viewBox="0 0 16 16"><path d="m5 6.5 3 3 3-3"/></svg></span>
+              </div>
+            </div>
+            <div class="d-stats">
+              <div class="st"><label>Total Balance</label><b data-count="19270.56" data-pre="$ " data-dec="2">$ 19,270.56</b></div>
+              <div class="st"><label>Buying Power</label><b data-count="284.51" data-pre="$ " data-dec="2">$ 284.51</b></div>
+              <div class="st"><label>Borrowed</label><b data-count="1140.28" data-pre="$ " data-dec="2">$ 1,140.28</b></div>
+              <div class="st"><label>Rewards Points</label><b><span data-count="12.45" data-dec="2" data-suf="K">12.45K</span></b><em class="up">+840 this week</em></div>
+              <div class="st mini"><label>Pending Rewards</label><b>$24.50</b></div>
+              <div class="st mini"><label>Multiplier</label><b class="lk">1.50</b></div>
+            </div>
+            <h4 class="d-h4">Upcoming Payout</h4>
+            <div class="payout">
+              <span class="po-ic"><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="2.6"/><path d="M5.6 9.6a2.6 2.6 0 1 0 0-3.2M5.4 4.9v1.8h1.8"/></svg></span>
+              <span class="po-txt">You are eligible<br>for a Payout</span>
+              <b class="po-amt" data-count="5343" data-pre="$" data-dec="2">$5,343.00</b>
+              <span class="po-glow" aria-hidden="true"></span>
+              <span class="po-dot" aria-hidden="true"></span>
+              <button class="po-btn" type="button"><svg viewBox="0 0 16 16"><path d="M4.5 9.5a4 4 0 1 0 1.2-4.6M4.4 2.8v2.6H7"/></svg>Request payment</button>
+            </div>
+            <div class="d-grid">
+              <div class="card c-chart">
+                <div class="card-h"><div><small>Overview</small><h5>Portfolio Chart</h5></div><svg class="arr" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></div>
+                <div class="chart">
+                  <div class="y"><span>30k</span><span>20k</span><span>10k</span><span>5k</span><span>0</span></div>
+                  <div class="plot">
+                    <div class="colhead"><div><small>Feb 6</small><b>$ 19,270.56</b></div><div><small>Feb 5</small><b>$ 19,270.56</b></div><div><small>Feb 4</small><b>$ 19,270.56</b></div><div><small>Feb 3</small><b>$ 19,270.56</b></div><div><small>Feb 2</small><b>$ 19,270.56</b></div></div>
+                    <svg class="bars" id="bars" viewBox="0 0 500 170" preserveAspectRatio="none" aria-hidden="true"></svg>
+                  </div>
+                </div>
+              </div>
+              <div class="card c-news">
+                <div class="card-h"><div><small>Explore</small><h5>Latest News</h5></div><svg class="arr" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></div>
+                <div class="news">
+                  <article><div class="nh"><span class="tag">Points</span><time>2 hours ago</time></div><h6>1.5x Point Multiplier on Orbit</h6><p>Earn 1.5x points on all Orbit deposits for a limited time. Stack your rewards now.</p></article>
+                  <article><div class="nh"><span class="tag g">New</span><time>2 hours ago</time></div><h6>Halo Markets Now Live</h6><p>Deposit into Halo lending markets directly from Lumora.</p></article>
+                </div>
+              </div>
+            </div>
+            <div class="earn">
+              <div class="earn-h"><h4>Earning Opportunities</h4><span class="e-search">Search...</span><span class="flt">Risk Level <b>All</b></span><span class="flt">APY Range <b>All</b></span><span class="flt">Token <b>All</b></span><button type="button" class="e-btn">View All</button></div>
+              <div class="earn-row">
+                <div class="e-side"><b>All</b><span>Staking</span><span>Lending</span><span>Liquidity</span></div>
+                <div class="e-card"><div class="ech"><span class="tok">ORBT</span><span class="chips"><i>Staking</i><i>Most Liquid</i><i>Low</i></span></div><h6>Orbit sETH</h6><a>More Details →</a></div>
+                <div class="e-card"><div class="ech"><span class="tok">HALO</span><a>More Details →</a></div><h6>Halo Vault</h6><p><span>APY</span><b>6.84%</b></p></div>
+                <div class="e-card"><div class="ech"><span class="tok">NMB</span><a>More Details →</a></div><h6>Nimbus USD</h6><p><span>APY</span><b>9.12%</b></p></div>
+                <div class="e-card"><div class="ech"><span class="tok">VELA</span></div><h6>Vela BTC</h6><p><span>APY</span><b>4.30%</b></p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 尾声 -->
+  <section class="sec sec-end" data-t="11" style="--h:100">
+    <div class="end">
+      <div class="eyebrow center"><svg class="eb-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.2 10.2 3.6v4.8L6 10.8 1.8 8.4V3.6z" fill="none" stroke="currentColor" stroke-width="1.15"/></svg><span>Start building</span></div>
+      <h2 class="h-lg" data-scramble>Data at the Speed of Light</h2>
+      <div class="cta-row center">
+        <a class="btn-light" href="#top"><span>Back to top</span><i class="orb" aria-hidden="true"></i></a>
+        <button class="btn-dark" type="button" id="endSound">Toggle music</button>
+      </div>
+      <footer class="credits">
+        <p>Visual concept recreated from a reference motion study · Brand, copy &amp; dashboard data are fictional.</p>
+        <p>BGM “Filaments” — original loop arranged from real recorded instruments (strings, harp, upright piano, glockenspiel, flute) of <a href="https://github.com/sgossner/VSCO-2-CE" target="_blank" rel="noopener">VS Chamber Orchestra 2: CE</a> by Versilian Studios (CC0).</p>
+      </footer>
+    </div>
+  </section>
+  <div data-t="12" class="t-end" aria-hidden="true"></div>
+</main>
+
+<!-- 色系与音乐 -->
+<div class="dock" id="dock" role="toolbar" aria-label="Theme and music">
+  <div class="dock-themes" role="radiogroup" aria-label="色系 Theme"></div>
+  <span class="dock-sep" aria-hidden="true"></span>
+  <button class="dock-sound" id="soundBtn" type="button" aria-pressed="false" aria-label="背景音乐 Music">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl">BGM</span>
+  </button>
+  <div class="dock-tip" id="dockTip" aria-live="polite"></div>
+</div>
+
+<!-- 入场 -->
+<div class="gate" id="gate">
+  <div class="gate-inner">
+    <div class="gate-brand"><svg class="brand-mark" viewBox="0 0 28 20" aria-hidden="true"><path d="M3 10C10 10 14.5 3.2 26 2.6M3 10h23M3 10c7 0 11.5 6.8 23 7.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="3" cy="10" r="2" fill="currentColor"/></svg><span>Lumora</span></div>
+    <div class="gate-load"><div class="gate-bar"><i id="gateBar"></i></div><span id="gatePct">0%</span></div>
+    <div class="gate-actions" id="gateActions">
+      <button class="btn-light gate-go" type="button" data-sound="1"><span>Enter with sound</span><i class="orb" aria-hidden="true"></i></button>
+      <button class="btn-dark gate-go" type="button" data-sound="0">Enter muted</button>
+    </div>
+    <p class="gate-hint">开启声音进入 · 建议佩戴耳机 · 滚动探索<br><span>Three themes · Original Violet / Loyel Gradient Blue / Aurora Green</span></p>
+  </div>
+</div>
+
+<script>/*__JS__*/</script>
+</body>
+</html>
