@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最后的发明 · 进展报告</title>
+<style>
+:root { --c10:#F4F7FB; --c20:#E8EEF6; --c30:#CCDBEB; --c40:#9FBDDA; --c50:#6C9AC4; --c60:#497DAE; --c70:#376392; --c80:#2E5076; --c90:#2B4868; --c100:#263B54; --white:#FFFFFF; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--c10); color:var(--c100); font:15px/1.65 "Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif; }
+header { background:var(--c100); color:var(--white); padding:28px max(16px,5vw) 26px; }
+header h1 { margin:0 0 6px; font-size:clamp(20px,3vw,28px); font-weight:600; }
+header p { margin:0; color:var(--c30); font-size:14px; }
+main { max-width:1040px; margin:0 auto; padding:24px max(16px,4vw) 48px; display:grid; gap:22px; }
+section { background:var(--white); border:1px solid var(--c30); border-radius:12px; padding:18px 20px; min-width:0; }
+h2 { margin:0 0 12px; font-size:17px; color:var(--c90); }
+.lead { margin:0; font-size:16px; }
+.phases { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+.ph { border:1px solid var(--c30); border-radius:10px; padding:12px; background:var(--c20); }
+.ph b { display:block; font-size:14px; color:var(--c90); }
+.ph span { font-size:12.5px; color:var(--c70); }
+.bar { height:6px; border-radius:3px; background:var(--c30); margin-top:8px; overflow:hidden; }
+.bar i { display:block; height:100%; background:linear-gradient(90deg,var(--c50),var(--c70)); }
+.filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+.filters button { border:1px solid var(--c40); background:var(--white); color:var(--c80); border-radius:999px; padding:4px 14px; font:inherit; font-size:13px; cursor:pointer; }
+.filters button[aria-pressed="true"] { background:var(--c90); border-color:var(--c90); color:var(--white); }
+.tbl { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th { background:#2B4868; color:#FFFFFF; font-weight:700; text-align:center; vertical-align:middle; padding:9px 10px; white-space:nowrap; }
+td { padding:9px 10px; border-bottom:1px solid var(--c30); vertical-align:top; }
+tbody tr:nth-child(even) td { background:var(--c20); }
+tbody tr:nth-child(odd) td { background:var(--c10); }
+.st { white-space:nowrap; text-align:center; }
+.tl { list-style:none; margin:0; padding:0 0 0 18px; border-left:2px solid var(--c40); display:grid; gap:12px; }
+.tl li { position:relative; }
+.tl li::before { content:""; position:absolute; left:-25px; top:6px; width:10px; height:10px; border-radius:50%; background:var(--c70); }
+.tl b { color:var(--c90); }
+details { border-top:1px solid var(--c30); padding:8px 0; }
+details:first-of-type { border-top:0; }
+summary { cursor:pointer; color:var(--c90); font-weight:600; }
+code { background:var(--c20); padding:1px 5px; border-radius:4px; font-size:13px; word-break:break-all; }
+a { color:var(--c70); word-break:break-all; }
+</style>
+</head>
+<body>
+<header>
+  <h1>最后的发明 · 进展报告</h1>
+  <p>2026-11-27 · 第 2 次会话（云端 Claude Code）· 分支 claude/modest-heisenberg-0zwqip</p>
+</header>
+<main>
+  <section>
+    <h2>一句话结论</h2>
+    <p class="lead">关于 AI 未来与智能爆炸的 17 页沉浸式 HTML 演示已完成第一版并发布在线预览；数据经检索核实，外推一律标“推演”。</p>
+    <p>在线预览（私有）：<a href="https://claude.ai/artifact/DDapwuThfXG33jPyXVAmpm">https://claude.ai/artifact/DDapwuThfXG33jPyXVAmpm</a></p>
+  </section>
+
+  <section>
+    <h2>阶段进度</h2>
+    <div class="phases">
+      <div class="ph"><b>事实核验</b><span>15 项 · 完成</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>粒子引擎</b><span>17 种形态 · 完成</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>文案与图表</b><span>17 页 · 6 张图 · 完成</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>适配与测试</b><span>桌面/手机/回退 · 完成</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>真机观看反馈</b><span>等待用户</span><div class="bar"><i style="width:0%"></i></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>任务清单</h2>
+    <div class="filters" role="group" aria-label="按状态筛选">
+      <button type="button" data-f="all" aria-pressed="true">全部</button>
+      <button type="button" data-f="done" aria-pressed="false">已完成</button>
+      <button type="button" data-f="todo" aria-pressed="false">待办</button>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>状态</th><th>事项</th><th>说明</th></tr></thead>
+        <tbody id="tasks">
+          <tr data-s="done"><td class="st">✅</td><td>事实核验</td><td>Epoch、METR、IMO 2025、AlphaFold、DiMasi 2016、Hanson 2000、Davidson &amp; Houlden 2025、Metaculus、资本开支</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>GPU 粒子引擎</td><td>弹簧-涡流模拟、分批出发转场、景深、泛光前软削顶、冲击波</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>17 页文案</td><td>序章 + 四章 + 附录；章节转场字幕</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>6 张图表</td><td>算力柱、METR 曲线（推演锥）、递归模型（可拖动 r）、增长模式、时间表塌缩、压缩刻度</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>适配与测试</td><td>桌面 7 种尺寸、竖屏手机无溢出；键盘/点击/滑动/分步/回退无报错；无 WebGL 回退</td></tr>
+          <tr data-s="todo"><td class="st">⏳</td><td>真机观看</td><td>帧率、亮度、节奏；指出最想改的一页</td></tr>
+          <tr data-s="todo"><td class="st">⏳</td><td>可选扩展</td><td>静态 .pptx/PDF、讲稿、英文版</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>决策时间线</h2>
+    <ul class="tl">
+      <li><b>交付形式：HTML 演示</b> —— 用户要“各种图形、转场随便来”，固定模板与 .pptx 都跑不了自定义 WebGL。</li>
+      <li><b>“不加锚定偏见”的落实</b> —— 先给已核实的趋势数据，再给标注“推演”的外推，不编数字。</li>
+      <li><b>配色</b> —— Loyel 渐变蓝十档 + 黑色幕布；来源表 #2B4868 表头。</li>
+      <li><b>泳道隔离</b> —— 新作品放在 <code>last-invention/</code>，不动 Lumora。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>风险与待确认</h2>
+    <details open><summary>真机帧率</summary><p>云端只有软件渲染；页面内置自动降画质，但仍需真机确认。</p></details>
+    <details><summary>仅经检索摘要核实的三处</summary><p>Claude Mythos ≥16 小时；STAT News 2026-07 报道；Metaculus 快照日期。均在第 17 页标注。</p></details>
+    <details><summary>Good 原文后半句</summary><p>“docile enough…”经二手引用确认，原文扫描件片段未覆盖该句。</p></details>
+  </section>
+
+  <section>
+    <h2>关键文件</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>文件</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td><code>last-invention/dist/index.html</code></td><td>成品单文件，双击打开</td></tr>
+          <tr><td><code>last-invention/src/main.js</code></td><td>每页粒子形态、镜头、亮度；翻页与交互</td></tr>
+          <tr><td><code>last-invention/src/index.html</code></td><td>17 页文案</td></tr>
+          <tr><td><code>last-invention/src/gl/</code></td><td>粒子形态与引擎</td></tr>
+          <tr><td><code>last-invention/README.md</code></td><td>使用说明与构建方法</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+document.querySelectorAll('.filters button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.filters button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    var f = b.dataset.f;
+    document.querySelectorAll('#tasks tr').forEach(function (r) { r.hidden = !(f === 'all' || r.dataset.s === f); });
+  });
+});
+</script>
+</body>
+</html>

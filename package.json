@@ -7,7 +7,9 @@
   "scripts": {
     "build": "node build.mjs",
     "dev": "node build.mjs --watch",
-    "serve": "python3 -m http.server 5173 --directory dist"
+    "serve": "python3 -m http.server 5173 --directory dist",
+    "deck:build": "node last-invention/build.mjs",
+    "deck:serve": "python3 -m http.server 5174 --directory last-invention/dist"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

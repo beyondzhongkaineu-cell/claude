@@ -14,3 +14,5 @@
 - 云端会话里没有 GPU：无头 Chromium 用 SwiftShader 软件渲染，截图可信但帧率不可信；性能问题以用户真机反馈为准。
 - 发布为 Artifact 时用 `dist/artifact.html`（不含 html/head/body 外壳）并附带 `audio/bgm.mp3`；独立文件用 `dist/index.html`。
 - 托管页面会在根元素上写 `data-theme`（明/暗），本项目的色系属性因此叫 `data-palette`，不要改回 `data-theme`。
+- 本仓库现有两件作品：根目录的 Lumora Filaments，和 `last-invention/`（AI 未来演示）。后者发布在线预览用 `last-invention/dist/artifact.html`，同一 URL：https://claude.ai/artifact/DDapwuThfXG33jPyXVAmpm 。
+- 演示页截图测试：无头浏览器帧率极低，转场来不及完成；在控制台调用 `window.__ff(秒)` 把粒子模拟快进后再截图。
