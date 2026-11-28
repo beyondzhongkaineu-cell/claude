@@ -124,9 +124,10 @@ varying vec2 vUv;
 uniform vec3 uColor;
 uniform vec3 uColor2;
 uniform float uOpacity;
-uniform float uMode;   // 0 节点珠, 1 圆环, 2 柔光
+uniform float uMode;   // 0 节点珠, 1 圆环, 2 柔光, 3 玻璃球, 4 神经元胞体
 uniform float uRing;   // 圆环半径
 uniform float uWidth;
+uniform float uFlash;  // 胞体放电闪光（神经元版）
 void main(){
   float r = length(vUv);
   vec3 c;
@@ -146,6 +147,20 @@ void main(){
   } else if (uMode < 2.5) {
     float g = exp(-r * r * 3.5);
     c = uColor * g;
+    a = 1.0;
+  } else if (uMode > 3.5) {
+    // 神经元胞体：略不规则的轮廓 + 膜边缘 + 较暗的细胞核 + 亮的核仁 + 外晕；放电时整体闪亮
+    float ang = atan(vUv.y, vUv.x);
+    float edgeR = 0.5 * (1.0 + 0.08 * cos(3.0 * ang + 0.6) + 0.04 * cos(5.0 * ang - 1.1));
+    float body = smoothstep(edgeR, edgeR - 0.06, r);
+    float rim = exp(-pow((r - edgeR + 0.025) / 0.04, 2.0));
+    float nuc = smoothstep(0.24, 0.17, length(vUv - vec2(0.06, 0.04)));
+    float nucleolus = exp(-pow(length(vUv - vec2(0.1, 0.08)) / 0.05, 2.0));
+    float win = smoothstep(1.0, 0.55, r);                       // 方片边缘归零，避免出现方形轮廓
+    float halo = exp(-r * 4.0) * 0.6 * win;
+    vec3 cyto = uColor2 * (0.3 + 0.28 * (1.0 - r / edgeR));
+    c = cyto * body * (1.0 - nuc * 0.6) + uColor2 * rim * 0.75 + uColor * nucleolus * 0.75 * body + uColor2 * halo * 0.4;
+    c += uColor * uFlash * (body * 0.55 + rim * 0.7 + halo * 1.1);
     a = 1.0;
   } else {
     // 玻璃球：圆周边缘光，下方月牙最亮，上方一道淡弧，内部极暗的体积
@@ -173,6 +188,7 @@ export class GlowSprite {
       uWidth: { value: width },
       uScale: { value: size },
       uSquash: { value: 1 },
+      uFlash: { value: 0 },
     };
     this.material = new THREE.ShaderMaterial({
       uniforms: this.uniforms,

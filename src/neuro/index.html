@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" data-palette="violet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumora Neural</title>
+<meta name="description" content="Scroll-driven WebGL neuron network: dendrites grow, axons conduct, synapses connect — with three color themes and an adaptive real-instrument score timed to every spike.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<style>/*__CSS__*/</style>
+</head>
+<body class="neuro">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="noscript-bg" aria-hidden="true"></div>
+
+<!-- 导航 -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Lumora Neural home">
+    <svg class="brand-mark" viewBox="0 0 28 20" aria-hidden="true"><circle cx="6" cy="10" r="3.2" fill="currentColor"/><path d="M8.6 8.4C13 6.6 15.5 3 22 2.4M9.2 10H26M8.6 11.6c4.4 1.8 6.9 5.4 13.4 6M17 10l3.4-3.6M17.6 10l3 3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span>Lumora<em class="brand-sub">Neural</em></span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#neuron" class="r-nav">Neuron</a>
+    <a href="#conduction" class="r-nav">Conduction <i class="plus">+</i></a>
+    <a href="#pathways" class="r-nav">Pathways</a>
+    <a href="#monitor" class="r-nav">Monitor</a>
+  </nav>
+  <a class="pill-btn nav-cta r-nav" href="#monitor">Open monitor</a>
+</header>
+
+<main id="top">
+  <!-- 0 首屏：树突生长并在突触层形成突触 -->
+  <section class="sec sec-hero" data-t="0" style="--h:190">
+    <div class="sticky">
+      <div class="copy copy-hero" data-reveal>
+        <div class="eyebrow"><svg class="eb-ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2.1" fill="none" stroke="currentColor" stroke-width="1.15"/><path d="M6 1v2.4M6 8.6V11M1 6h2.4M8.6 6H11" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg><span>Neural Interface</span></div>
+        <h1 class="h-xl" data-scramble>Signals That Grow<br>Into Networks</h1>
+        <p class="lead">Dendrites branch, reach out and form synapses. A living network that<br class="br-d"> learns by connecting — rendered in real time, scored by real instruments.</p>
+        <p class="zh">树突分支、延伸，在突触处与其他神经元相连——一张靠连接来学习的网络。</p>
+        <div class="cta-row">
+          <a class="btn-light" href="#neuron"><span>Start exploring</span><i class="orb" aria-hidden="true"></i></a>
+          <a class="btn-dark" href="#monitor">View monitor</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 突触层（无文案） -->
+  <section class="sec sec-gap" data-t="1" style="--h:70" aria-hidden="true"></section>
+
+  <!-- 2 神经元 -->
+  <section class="sec sec-about" data-t="2" style="--h:175" id="neuron">
+    <div class="sticky">
+      <div class="copy copy-about" data-reveal data-pin>
+        <div class="eyebrow"><svg class="eb-ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2.1" fill="none" stroke="currentColor" stroke-width="1.15"/><path d="M6 1v2.4M6 8.6V11M1 6h2.4M8.6 6H11" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg><span>The neuron</span></div>
+        <h2 class="h-lg" data-scramble>One Cell.<br>Thousands of Connections.</h2>
+        <p class="lead">A single cortical neuron carries thousands of synapses on its dendrites and spines.<br class="br-d"> Their inputs converge on the cell body; the axon initial segment decides when to fire.</p>
+        <p class="zh">一个皮层神经元的树突与树突棘上分布着成千上万个突触；输入在胞体汇聚，由轴突起始段决定是否放电。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 平移（无文案） -->
+  <section class="sec sec-gap" data-t="3" style="--h:70" aria-hidden="true"></section>
+
+  <!-- 4 传导 -->
+  <section class="sec sec-problem" data-t="4" style="--h:175" id="conduction">
+    <div class="sticky">
+      <div class="copy copy-problem" data-reveal>
+        <div class="eyebrow"><svg class="eb-ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2.1" fill="none" stroke="currentColor" stroke-width="1.15"/><path d="M6 1v2.4M6 8.6V11M1 6h2.4M8.6 6H11" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg><span>Conduction</span></div>
+        <h2 class="h-lg" data-scramble>Speed Needs Insulation.<br>Myelin Makes It Possible.</h2>
+        <p class="lead">Myelin wraps the axon in insulating segments. The action potential jumps<br class="br-d"> from one node of Ranvier to the next — many times faster than in bare axons.</p>
+        <p class="zh">髓鞘把轴突包成一段段绝缘的结间段，动作电位在郎飞结之间跳跃前进，远快于无髓轴突。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 跳跃式传导 -->
+  <section class="sec sec-solution" data-t="5" style="--h:110">
+    <div class="sticky">
+      <div class="copy copy-solution" data-reveal>
+        <div class="eyebrow"><svg class="eb-ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2.1" fill="none" stroke="currentColor" stroke-width="1.15"/><path d="M6 1v2.4M6 8.6V11M1 6h2.4M8.6 6H11" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg><span>Saltatory conduction</span></div>
+        <h2 class="h-lg" data-scramble>Every Node of Ranvier<br>Lights Up on the Beat</h2>
+        <p class="lead">Here each node flashes on a sixteenth note: the marimba runs in the score<br class="br-d"> and the travelling spike move together, node by node.</p>
+        <p class="zh">本页中每个郎飞结都落在十六分音符上闪亮：配乐里的马林巴上行与动作电位逐结同步前进。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 交叉通路 -->
+  <section class="sec sec-future" data-t="6" style="--h:190" id="pathways">
+    <div class="sticky">
+      <div class="copy copy-future" data-reveal>
+        <div class="eyebrow center"><svg class="eb-ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2.1" fill="none" stroke="currentColor" stroke-width="1.15"/><path d="M6 1v2.4M6 8.6V11M1 6h2.4M8.6 6H11" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg><span>Crossing pathways</span></div>
+        <h2 class="h-lg" data-scramble>Where Pathways Cross,<br>Perception Begins</h2>
+        <p class="zh center">视交叉处，来自双眼鼻侧视网膜的纤维交叉到对侧，每侧大脑半球因此接收对侧视野的信息。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 有髓轴突环、8 黑场、9 新神经元苏醒（无文案） -->
+  <section class="sec sec-gap" data-t="7" style="--h:175" aria-hidden="true"></section>
+  <section class="sec sec-gap" data-t="8" style="--h:75" aria-hidden="true"></section>
+  <section class="sec sec-gap" data-t="9" style="--h:105" aria-hidden="true"></section>
+
+  <!-- 10 神经活动监测（模拟数据） -->
+  <section class="sec sec-dash" data-t="10" style="--h:320" id="monitor">
+    <div class="dash-sticky">
+      <div class="dash-fit" id="dashFit">
+        <div class="dash" id="dash" aria-label="Neural activity monitor preview (simulated data)">
+          <aside class="d-side">
+            <div class="d-logo"><svg class="brand-mark" viewBox="0 0 28 20" aria-hidden="true"><circle cx="6" cy="10" r="3.2" fill="currentColor"/><path d="M8.6 8.4C13 6.6 15.5 3 22 2.4M9.2 10H26M8.6 11.6c4.4 1.8 6.9 5.4 13.4 6M17 10l3.4-3.6M17.6 10l3 3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Lumora</span></div>
+            <ul class="d-nav">
+              <li class="on"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1.2"/><rect x="9" y="2" width="5" height="5" rx="1.2"/><rect x="2" y="9" width="5" height="5" rx="1.2"/><rect x="9" y="9" width="5" height="5" rx="1.2"/></svg>Overview</li>
+              <li><svg viewBox="0 0 16 16"><path d="M1.5 8h3l1.5-4 2.5 8 1.8-6 1.2 2h3"/></svg>Recordings</li>
+              <li><svg viewBox="0 0 16 16"><path d="M2 12.5h12M4 12.5V9M7 12.5V4M10 12.5V7M13 12.5V10"/></svg>Spikes</li>
+              <li><svg viewBox="0 0 16 16"><circle cx="4.5" cy="8" r="2.2"/><circle cx="11.5" cy="8" r="2.2"/><path d="M6.7 8h2.6"/></svg>Synapses</li>
+              <li><svg viewBox="0 0 16 16"><path d="M3 11.5c2-5 4-5 5 0s3 5 5 0"/><path d="M3 4.5h10"/></svg>Plasticity</li>
+            </ul>
+          </aside>
+          <div class="d-main">
+            <div class="d-top">
+              <div class="d-search"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span>Neural activity monitor</span></div>
+              <div class="d-top-r">
+                <span class="sim-badge" title="All figures on this panel are simulated for demonstration">Simulated data · 模拟数据</span>
+                <span class="d-health"><svg viewBox="0 0 16 16"><path d="M1.5 8h3l1.5-4 2.5 8 1.8-6 1.2 2h3"/></svg>SNR 12 dB<svg class="chev" viewBox="0 0 16 16"><path d="m5 6.5 3 3 3-3"/></svg></span>
+                <svg class="bell" viewBox="0 0 16 16"><path d="M4.2 11.2V7.4a3.8 3.8 0 0 1 7.6 0v3.8l1 1H3.2zM6.6 13.4a1.5 1.5 0 0 0 2.8 0"/></svg>
+                <span class="d-user"><i class="avatar"></i>Demo lab<svg class="chev" viewBox="0 0 16 16"><path d="m5 6.5 3 3 3-3"/></svg></span>
+              </div>
+            </div>
+            <div class="d-stats">
+              <div class="st"><label>Mean firing rate</label><b><span data-count="8.4" data-dec="1">8.4</span><small class="unit"> Hz</small></b></div>
+              <div class="st"><label>Active synapses</label><b data-count="12480" data-dec="0">12,480</b></div>
+              <div class="st"><label>Spikes · last 60 s</label><b data-count="506" data-dec="0">506</b></div>
+              <div class="st"><label>Synchrony index</label><b><span data-count="0.62" data-dec="2">0.62</span></b><em class="up">+0.04 this min</em></div>
+              <div class="st mini"><label>Mean ISI</label><b>118 ms</b></div>
+              <div class="st mini"><label>Gain</label><b class="lk">1.50</b></div>
+            </div>
+            <h4 class="d-h4">Latest Event</h4>
+            <div class="payout">
+              <span class="po-ic"><svg viewBox="0 0 16 16"><path d="M1.5 8h3l1.5-4 2.5 8 1.8-6 1.2 2h3"/></svg></span>
+              <span class="po-txt">Network burst<br>detected</span>
+              <b class="po-amt"><span data-count="1284" data-dec="0">1,284</span><small class="unit"> spikes</small></b>
+              <span class="po-glow" aria-hidden="true"></span>
+              <span class="po-dot" aria-hidden="true"></span>
+              <button class="po-btn" type="button"><svg viewBox="0 0 16 16"><path d="M4.5 9.5a4 4 0 1 0 1.2-4.6M4.4 2.8v2.6H7"/></svg>Replay event</button>
+            </div>
+            <div class="d-grid">
+              <div class="card c-chart">
+                <div class="card-h"><div><small>Overview</small><h5>Firing Rate by Channel</h5></div><svg class="arr" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></div>
+                <div class="chart">
+                  <div class="y"><span>10 Hz</span><span>7.5</span><span>5</span><span>2.5</span><span>0</span></div>
+                  <div class="plot">
+                    <div class="colhead"><div><small>Ch 1</small><b>9.8 Hz</b></div><div><small>Ch 2</small><b>6.0 Hz</b></div><div><small>Ch 3</small><b>4.2 Hz</b></div><div><small>Ch 4</small><b>2.4 Hz</b></div><div><small>Ch 5</small><b>1.3 Hz</b></div></div>
+                    <svg class="bars" id="bars" viewBox="0 0 500 170" preserveAspectRatio="none" aria-hidden="true"></svg>
+                  </div>
+                </div>
+              </div>
+              <div class="card c-news">
+                <div class="card-h"><div><small>Lab notes</small><h5>Latest Activity</h5></div><svg class="arr" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></div>
+                <div class="news">
+                  <article><div class="nh"><span class="tag">Plasticity</span><time>2 min ago</time></div><h6>Potentiation at 12 synapses</h6><p>Paired stimulation strengthened a cluster of synapses in the simulated network.</p></article>
+                  <article><div class="nh"><span class="tag g">New</span><time>5 min ago</time></div><h6>Myelinated pathway online</h6><p>Saltatory conduction enabled on the long-range axon.</p></article>
+                </div>
+              </div>
+            </div>
+            <div class="earn">
+              <div class="earn-h"><h4>Recording Channels</h4><span class="e-search">Search...</span><span class="flt">Region <b>All</b></span><span class="flt">Cell type <b>All</b></span><span class="flt">Band <b>All</b></span><button type="button" class="e-btn">View All</button></div>
+              <div class="earn-row">
+                <div class="e-side"><b>All</b><span>Cortex</span><span>Hippocampus</span><span>Cerebellum</span></div>
+                <div class="e-card"><div class="ech"><span class="tok">CA1</span><span class="chips"><i>Excitatory</i><i>Hippocampus</i><i>Theta</i></span></div><h6>CA1 Pyramidal</h6><a>More Details →</a></div>
+                <div class="e-card"><div class="ech"><span class="tok">PV</span><a>More Details →</a></div><h6>PV Interneuron</h6><p><span>Rate</span><b>24.6 Hz</b></p></div>
+                <div class="e-card"><div class="ech"><span class="tok">L5</span><a>More Details →</a></div><h6>L5 Pyramidal</h6><p><span>Rate</span><b>6.2 Hz</b></p></div>
+                <div class="e-card"><div class="ech"><span class="tok">PC</span></div><h6>Purkinje Cell</h6><p><span>Rate</span><b>52 Hz</b></p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 尾声 -->
+  <section class="sec sec-end" data-t="11" style="--h:100">
+    <div class="end">
+      <div class="eyebrow center"><svg class="eb-ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2.1" fill="none" stroke="currentColor" stroke-width="1.15"/><path d="M6 1v2.4M6 8.6V11M1 6h2.4M8.6 6H11" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg><span>Keep connecting</span></div>
+      <h2 class="h-lg" data-scramble>Every Thought Is a Network</h2>
+      <div class="cta-row center">
+        <a class="btn-light" href="#top"><span>Back to top</span><i class="orb" aria-hidden="true"></i></a>
+        <button class="btn-dark" type="button" id="endSound">Toggle music</button>
+        <!--FIBER_LINK-->
+      </div>
+      <footer class="credits">
+        <p>Scroll choreography follows a reference motion study; the neurons, copy and monitor are illustrative · Monitor figures are simulated, not recorded data.</p>
+        <p>Adaptive score “Synapse” — four stems arranged from real recorded instruments (strings &amp; pizzicato, marimba, xylophone, glockenspiel, harp, upright piano, flute, timpani, gong, bells) of <a href="https://github.com/sgossner/VSCO-2-CE" target="_blank" rel="noopener">VS Chamber Orchestra 2: CE</a> by Versilian Studios (CC0). Spikes and synapse flashes follow the score’s note events.</p>
+      </footer>
+    </div>
+  </section>
+  <div data-t="12" class="t-end" aria-hidden="true"></div>
+</main>
+
+<!-- 色系与音乐 -->
+<div class="dock" id="dock" role="toolbar" aria-label="Theme and music">
+  <div class="dock-themes" role="radiogroup" aria-label="色系 Theme"></div>
+  <span class="dock-sep" aria-hidden="true"></span>
+  <button class="dock-sound" id="soundBtn" type="button" aria-pressed="false" aria-label="背景音乐 Music">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl">BGM</span>
+  </button>
+  <div class="dock-tip" id="dockTip" aria-live="polite"></div>
+</div>
+
+<!-- 入场 -->
+<div class="gate" id="gate">
+  <div class="gate-inner">
+    <div class="gate-brand"><svg class="brand-mark" viewBox="0 0 28 20" aria-hidden="true"><circle cx="6" cy="10" r="3.2" fill="currentColor"/><path d="M8.6 8.4C13 6.6 15.5 3 22 2.4M9.2 10H26M8.6 11.6c4.4 1.8 6.9 5.4 13.4 6M17 10l3.4-3.6M17.6 10l3 3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Lumora Neural</span></div>
+    <div class="gate-load"><div class="gate-bar"><i id="gateBar"></i></div><span id="gatePct">0%</span></div>
+    <div class="gate-actions" id="gateActions">
+      <button class="btn-light gate-go" type="button" data-sound="1"><span>Enter with sound</span><i class="orb" aria-hidden="true"></i></button>
+      <button class="btn-dark gate-go" type="button" data-sound="0">Enter muted</button>
+    </div>
+    <p class="gate-hint">开启声音进入 · 建议佩戴耳机 · 滚动探索<br>画面里的每一次放电、每一个新突触都与音符同拍<br><span>Three themes · Original Violet / Loyel Gradient Blue / Aurora Green</span></p>
+  </div>
+</div>
+
+<script>/*__JS__*/</script>
+</body>
+</html>

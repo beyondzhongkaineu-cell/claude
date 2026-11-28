@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumora 进展报告 · 神经元版</title>
+<style>
+:root {
+  --c10: #F4F7FB; --c20: #E8EEF6; --c30: #CCDBEB; --c40: #9FBDDA; --c50: #6C9AC4;
+  --c60: #497DAE; --c70: #376392; --c80: #2E5076; --c90: #2B4868; --c100: #263B54;
+  --white: #FFFFFF;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--c10); color: var(--c100); font: 15px/1.65 "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif; }
+header { background: var(--c100); color: var(--white); padding: 28px max(16px, 5vw) 26px; }
+header h1 { margin: 0 0 6px; font-size: clamp(20px, 3vw, 28px); font-weight: 600; }
+header p { margin: 0; color: var(--c30); font-size: 14px; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px max(16px, 4vw) 48px; display: grid; gap: 22px; }
+section { background: var(--white); border: 1px solid var(--c30); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+td code { word-break: break-all; }
+h2 { margin: 0 0 12px; font-size: 17px; color: var(--c90); }
+.lead { font-size: 16px; color: var(--c100); margin: 0; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.links a { display: inline-block; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--c40); color: var(--c80); text-decoration: none; font-size: 13.5px; background: var(--c20); word-break: break-all; }
+.links a.main { background: var(--c90); border-color: var(--c90); color: var(--white); }
+.phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.ph { border: 1px solid var(--c30); border-radius: 10px; padding: 12px; background: var(--c20); }
+.ph b { display: block; font-size: 14px; color: var(--c90); }
+.ph span { font-size: 12.5px; color: var(--c70); }
+.bar { height: 6px; border-radius: 3px; background: var(--c30); margin-top: 8px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--c50), var(--c70)); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.filters button { border: 1px solid var(--c40); background: var(--white); color: var(--c80); border-radius: 999px; padding: 4px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--c90); border-color: var(--c90); color: var(--white); }
+.filters button:focus-visible { outline: 2px solid var(--c60); outline-offset: 2px; }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { background: #2B4868; color: #FFFFFF; font-weight: 700; text-align: center; vertical-align: middle; padding: 9px 10px; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--c30); vertical-align: top; }
+tbody tr:nth-child(even) td { background: var(--c20); }
+tbody tr:nth-child(odd) td { background: var(--c10); }
+.st { white-space: nowrap; text-align: center; }
+.tnum { white-space: nowrap; font-variant-numeric: tabular-nums; }
+details { border-top: 1px solid var(--c30); padding: 8px 0; }
+details:first-of-type { border-top: 0; }
+summary { cursor: pointer; font-weight: 600; color: var(--c80); }
+details p { margin: 6px 0 0; color: var(--c100); font-size: 14px; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 2px solid var(--c40); display: grid; gap: 12px; }
+.timeline li { position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -25px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--c60); border: 2px solid var(--white); }
+.timeline time { font-size: 12.5px; color: var(--c60); }
+code { background: var(--c20); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lumora Neural · 项目进展报告</h1>
+  <p>2026-11-28 · v2（第 3 轮）· 光纤换成神经元 + 四轨自适应卡点配乐</p>
+</header>
+<main>
+  <section>
+    <h2>一句话结论</h2>
+    <p class="lead">新增独立的神经元版页面：树突分叉生长，在突触处连接，再形成网络。运镜沿用光纤版，三套色系照旧。配乐重新编排为四轨自适应配乐，放电、突触闪光、场景音效和新连接的钟琴都卡在音符上。光纤版保持不变。</p>
+    <div class="links">
+      <a class="main" href="https://claude.ai/artifact/6fTcsQaETLPpdJKr6Fr5DF" target="_blank" rel="noopener">神经元版在线预览（私有）</a>
+      <a href="https://claude.ai/artifact/1YofMaEkEXqeJMpbxuvt18" target="_blank" rel="noopener">光纤版在线预览（不变）</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>阶段进度总览</h2>
+    <div class="phases">
+      <div class="ph"><b>配乐与事件表</b><span>四分轨 · 音效 · 钟琴单音</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>神经突着色器</b><span>分叉 / 渐细 / 棘 / 髓鞘</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>场景与网络</b><span>沿用运镜 · 两张网络</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>自适应音频</b><span>混音 · 时钟 · 量化</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>页面与构建</b><span>文案 · 监测面板 · 双页面</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>实测与发布</b><span>三色系 · 手机 · 回退</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>真机反馈</b><span>等待用户观看与试听</span><div class="bar"><i style="width:10%"></i></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>场景对照（光纤版 → 神经元版）</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>场景时间 T</th><th>光纤版</th><th>神经元版</th><th>卡点</th></tr></thead>
+        <tbody>
+          <tr><td class="tnum">0–0.5</td><td>光纤扇喷出</td><td>左缘胞体长出 24 支主树突，逐级分叉、渐细，生长锥在前沿</td><td>入场竖琴 + 钟琴滑奏（十六分音符）</td></tr>
+          <tr><td class="tnum">0.15–1.5</td><td>激光粒子墙</td><td>突触栅栏层：平行轴突朝观众延伸、膨体闪亮、囊泡飞出；背景网络由左向右逐条连接</td><td>每个新连接一个钟琴单音，突触同时闪光</td></tr>
+          <tr><td class="tnum">1.95–3.6</td><td>节点分叉光束</td><td>胞体（带核）长出树突树，放电从胞体向两侧传播</td><td>grow 音效；胞体随拨弦闪亮</td></tr>
+          <tr><td class="tnum">3.5–5.85</td><td>光束 / 斜线 / 竖线</td><td>有髓轴突（终末分支）→ 斜贯画面的有髓轴突</td><td>每个十六分音符点亮一个郎飞结</td></tr>
+          <tr><td class="tnum">6–6.9</td><td>X 形双曲面</td><td>交叉通路（如视交叉）</td><td>surge 音效，四轨全开</td></tr>
+          <tr><td class="tnum">6.97–7.85</td><td>彩虹软管</td><td>有髓轴突环</td><td>每小节一次动作电位沿结点推进</td></tr>
+          <tr><td class="tnum">7.9–8.25</td><td>冲入黑场</td><td>冲入轴突</td><td>dive 音效（锣刮），配乐几乎静下</td></tr>
+          <tr><td class="tnum">8.4–10.5</td><td>虹膜 + 仪表盘</td><td>新神经元苏醒 → 星状神经元 + 网络 → 监测面板（模拟数据）</td><td>awaken 音效，连接钟琴</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>任务清单</h2>
+    <div class="filters" role="group" aria-label="筛选任务">
+      <button type="button" id="f-all" data-f="all" aria-pressed="true">全部</button>
+      <button type="button" id="f-done" data-f="done" aria-pressed="false">已完成</button>
+      <button type="button" id="f-todo" data-f="todo" aria-pressed="false">待办</button>
+    </div>
+    <p style="margin:0 0 8px;font-size:13px;color:var(--c70)">点击上方按钮筛选；表中“状态”列为当前状态。</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>状态</th><th>事项</th><th>说明</th></tr></thead>
+        <tbody id="tasks">
+          <tr data-s="done"><td class="st">✅</td><td>配乐 <i>Synapse</i></td><td>D 自然小调，80 BPM，96 秒循环；四分轨、4 个场景音效、7 个钟琴单音与音符事件表；全部为 VSCO 2 CE（CC0）真实录音</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>神经突着色器</td><td>指数转弯式分叉（偏向画面平面）、渐细、树突棘与膨体、生长锥、动作电位、髓鞘与跳跃传导</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>神经元场景</td><td>沿用光纤版运镜；首屏树突树、突触栅栏层、叙事神经元、有髓轴突环、星状神经元、两张逐条生长的网络、胞体</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>自适应音频</td><td>分轨混音 + 限幅器；音乐时钟扣输出延迟；静音虚拟时钟；场景音效与连接钟琴量化；file:// 回退</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>页面与构建</td><td>神经科学文案（英文标题 + 中文副行）；模拟数据监测面板；一次构建输出两个页面</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>实测</td><td>桌面与手机全部场景、三套色系、开声滚完全程（混音值、4 个场景音效、连接钟琴）、暂停/再开、file:// 回退、光纤版回归</td></tr>
+          <tr data-s="todo"><td class="st">⏳</td><td>真机观看与试听</td><td>帧率、音量平衡、卡点手感、神经元形态</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>决策时间线</h2>
+    <ol class="timeline">
+      <li><time>2026-11-28</time><div>神经元版另起页面，光纤版保留不动（不覆盖旧版本）。</div></li>
+      <li><time>2026-11-28</time><div>运镜与关键帧时刻沿用光纤版，只替换每一屏的形态，并加入两张逐条连接的网络。</div></li>
+      <li><time>2026-11-28</time><div>放电方向按生理：首屏为突触输入汇向胞体；叙事神经元从胞体/轴丘出发；有髓段跳跃传导。</div></li>
+      <li><time>2026-11-28</time><div>卡点依靠编排脚本导出的音符事件表与网页音乐时钟，而不是在网页里分析音频。</div></li>
+      <li><time>2026-11-28</time><div>监测面板数字全部为模拟数据，面板与页脚均有标注。</div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>风险与待确认</h2>
+    <details open><summary>真机帧率【待确认】</summary><p>神经突着色器每个顶点要多算几次形态函数（用于分叉）；云端只有软件渲染，无法实测 GPU 帧率。页面内置自动降画质（平均帧时间超过 26 ms 时降低像素比）。</p></details>
+    <details open><summary>听感【待确认】</summary><p>云端无法试听，只做了信号分析：钟琴起音与事件表相差约 6 ms；拨弦与马林巴的起音检测中位偏差为 8–16 ms，来自检测器本身；各和弦段的音高分布符合预期，没有爆音。音量平衡以用户试听为准。</p></details>
+    <details><summary>郎飞结闪光的精度</summary><p>结点闪光按顶点计算，小屏或低画质时亮点会短一些；需要时可以改为逐像素计算。</p></details>
+  </section>
+
+  <section>
+    <h2>关键文件</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>文件</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td><code>dist/neuro/index.html</code></td><td>神经元版成品（与 <code>dist/neuro/audio/</code> 同放即可双击打开）</td></tr>
+          <tr><td><code>src/neuro/neuroTimeline.js</code></td><td>滚动关键帧 + 分轨音量</td></tr>
+          <tr><td><code>src/neuro/NeuroScene.js</code></td><td>各神经元系统调度、胞体、网络（分叉/渐细/放电参数在这里）</td></tr>
+          <tr><td><code>src/neuro/neuronShader.js</code></td><td>神经突着色器</td></tr>
+          <tr><td><code>src/neuro/audio.js</code> · <code>events.json</code></td><td>自适应配乐与音符事件表</td></tr>
+          <tr><td><code>tools/music/compose_neuro_bgm.py</code> · <code>encode_neuro_audio.py</code></td><td>配乐编排 → 音效响度归一、转 mp3、同步事件表</td></tr>
+          <tr><td><code>README.md</code></td><td>使用说明、场景对照、卡点原理与调试参数</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+document.querySelectorAll('.filters button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.filters button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    var f = b.dataset.f;
+    document.querySelectorAll('#tasks tr').forEach(function (r) { r.hidden = !(f === 'all' || r.dataset.s === f); });
+  });
+});
+</script>
+</body>
+</html>

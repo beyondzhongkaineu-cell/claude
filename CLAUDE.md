@@ -13,4 +13,5 @@
 
 - 云端会话里没有 GPU：无头 Chromium 用 SwiftShader 软件渲染，截图可信但帧率不可信；性能问题以用户真机反馈为准。
 - 发布为 Artifact 时用 `dist/artifact.html`（不含 html/head/body 外壳）并附带 `audio/bgm.mp3`；独立文件用 `dist/index.html`。
+- 神经元版单独发布：`dist/neuro/artifact.html`，`files` 附带 `dist/neuro/audio/` 下全部 16 个 mp3（发布路径 `audio/<文件名>`）；不要覆盖光纤版的在线预览。
 - 托管页面会在根元素上写 `data-theme`（明/暗），本项目的色系属性因此叫 `data-palette`，不要改回 `data-theme`。

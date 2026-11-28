@@ -36,3 +36,7 @@ AGENTS.md → CLAUDE.md → PROJECT_MEMORY.md → `项目进展报告/` 最新�
 - 色系只在 `src/themes.js` 里改：Loyel 渐变蓝只能用十档官方色值；极光绿保持莫兰迪低饱和；禁止通用高饱和蓝（#007BFF / #2196F3 / #1890FF / #4285F4 等）。
 - 背景音乐必须来自真实乐器录音；改编排请改 `tools/music/compose_bgm.py` 重新生成，不要用 WebAudio 振荡器合成。
 - 截图比对方法：`npm run serve` 后用 `?T=<场景时间>&theme=<violet|loyel|aurora>` 定格任意画面。
+- 神经元版（第 3 轮）在 `src/neuro/`，构建到 `dist/neuro/`：滚动关键帧 + 分轨音量在 `src/neuro/neuroTimeline.js`；运镜时刻与光纤版一一对应，改运镜时两边保持一致。
+- 神经元版配乐改 `tools/music/compose_neuro_bgm.py` 重新生成 WAV，再用 `tools/music/encode_neuro_audio.py` 做音效响度归一、转 mp3 到 `public/neuro/audio/` 并同步 `src/neuro/events.json`；网页的放电与卡点全部由这份事件表驱动。
+- 神经元版截图核对：`?T=<场景时间>&mtfix=<音乐秒数>` 可同时定格画面与音符时刻。
+- 神经科学文案必须是可核实的教科书事实，不写无法核实的具体数值；监测面板上的数字一律标注为模拟数据。

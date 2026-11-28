@@ -2,7 +2,7 @@
   "name": "lumora-filaments",
   "version": "1.0.0",
   "private": true,
-  "description": "Scroll-driven WebGL fiber-optic landing page (video replica) with 3 themes and real-instrument BGM",
+  "description": "Scroll-driven WebGL landing pages: fiber-optic replica and neuron edition, 3 themes, real-instrument music",
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
