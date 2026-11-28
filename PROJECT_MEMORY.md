@@ -69,6 +69,7 @@
 | `dist/neuro/index.html` + `dist/neuro/audio/*.mp3` | 神经元版成品（单文件页面 + 16 个音频文件） |
 | `video/Lumora_Filaments_光纤版_20261128.mp4` · `video/Lumora_Neural_神经元版_20261128.mp4` | 社交媒体用竖屏演示视频（720×1280、30 fps、约 45 s、H.264+AAC、约 −13 LUFS）；逐帧离线渲染（虚拟时钟），神经元版音轨按每帧场景混音并放入同帧音效 |
 | `video/*_横屏1080p_Loyel*.mp4` | B 站/电脑用横屏版（1920×1080、30 fps、45.5 s、全程 Loyel 渐变蓝）；神经元版改用光纤版 BGM，放电改按光纤版乐谱导出的音符时刻表触发（传导速度按 72/80 缩放），去掉神经元配乐专属音效；两版画面都随 BGM 实时响度律动 |
+| `video/*_竖屏_Loyel*.mp4` | 竖屏 720×1280 版（全程 Loyel、两段都用光纤版 BGM，神经元版处理同横屏版） |
 | `dist/neuro/artifact.html` | 神经元版在线预览用的片段版 |
 | `src/neuro/neuroTimeline.js` | 神经元版滚动关键帧 + 分轨音量 |
 | `src/neuro/NeuroScene.js` / `neuronShader.js` / `NeuronSystem.js` | 神经元场景、着色器、几何 |
