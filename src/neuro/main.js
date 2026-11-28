@@ -14,10 +14,11 @@ const root = document.documentElement;
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-const lowPower = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)
+// ?q=high 强制高画质（录制演示视频用）；?q=low 强制低画质
+const lowPower = params.get('q') !== 'high' && (/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)
   || (navigator.hardwareConcurrency || 8) <= 4
   || Math.min(innerWidth, innerHeight) < 620
-  || params.get('q') === 'low';
+  || params.get('q') === 'low');
 
 // ───────── 场景
 const canvas = document.getElementById('gl');
