@@ -6,7 +6,7 @@ import { metrChart, computeChart, growthChart, timelineChart, rulerChart, loopCh
 const CONFIG = {
   title: { form: 'disk', fo: { mode: 2, spread: 0.7, impulse: 38, spin: { axis: [0, 1, 0], speed: 0.14 } },
     cam: { dist: 36, theta: 0, phi: 0.17, fov: 36, fx: 0, fy: 0.24 }, camP: { dist: 62, fy: 0.25 },
-    p: { bright: 1, size: 0.05, bloom: 1.05, focus: 36, dof: 0.012, noise: 0.04, pulse: 0, glow: 0.1, hot: 0, stiff: 6.5, damp: 0.86 } },
+    p: { bright: 1, size: 0.05, bloom: 1.05, focus: 36, dof: 0.012, noise: 0.04, pulse: 0, glow: 0.1, hot: 0, stiff: 6.5, damp: 0.925 } },
   quote: { form: 'starfield', fo: { mode: 0, spread: 1.4, spin: { axis: [0.2, 1, 0], speed: 0.012 } },
     cam: { dist: 11, theta: 0.4, phi: 0.05, fov: 50, fx: 0.25, fy: 0 }, camP: { dist: 14, fx: 0, fy: 0.24 },
     p: { bright: 0.9, size: 0.045, bloom: 1.0, focus: 11, dof: 0.03, noise: 0.03, pulse: 0, hot: 0.6 } },
@@ -49,14 +49,14 @@ const CONFIG = {
   timeline: { form: 'dial', fo: { mode: 2, spread: 1.3 },
     cam: { dist: 28, theta: 0, phi: 0, fov: 40, fx: 0, fy: -0.02 }, camP: { dist: 40, fy: 0.2 },
     p: { bright: 0.32, size: 0.045, bloom: 0.8, focus: 28, dof: 0.02, noise: 0.02, pulse: 1.4, pulseFreq: 1, pulseSpeed: -0.12 } },
-  finale: { form: 'text', fo: { mode: 1, spread: 1.6, text: '最后的发明' },
-    cam: { dist: 28, theta: 0, phi: 0, fov: 40, fx: 0, fy: 0.04 }, camP: { dist: 82, fy: 0.08 },
-    p: { bright: 0.9, size: 0.042, bloom: 1.0, focus: 28, dof: 0.012, noise: 0.03, pulse: 0.8, pulseFreq: 1, pulseSpeed: 0.2, hot: 0 } },
+  finale: { form: 'text', fo: { mode: 1, spread: 1.0, text: '最后的发明' },
+    cam: { dist: 28, theta: 0, phi: 0, fov: 40, fx: 0, fy: 0.04 }, camP: { dist: 70, fy: 0.08 },
+    p: { bright: 1.05, size: 0.042, bloom: 1.0, focus: 28, dof: 0.012, noise: 0.02, pulse: 0.35, pulseFreq: 1, pulseSpeed: 0.2, hot: 0, stiff: 5.5, damp: 0.925 } },
   sources: { form: 'starfield', fo: { mode: 0, spread: 1.2, spin: { axis: [0.2, 1, 0], speed: 0.01 } },
     cam: { dist: 11, theta: 2.0, phi: 0.2, fov: 50, fx: 0, fy: 0 }, camP: {},
     p: { bright: 0.35, size: 0.045, bloom: 0.6, focus: 11, dof: 0.03, noise: 0.02, pulse: 0, hot: 0 } },
 };
-const BASE_PARAMS = { warp: 0, hot: 0, glow: 0.05, turb: 0.35, stiff: 3.2, exposure: 1.15, pulseFreq: 3, warpSpeed: 18 };
+const BASE_PARAMS = { warp: 0, hot: 0, glow: 0.05, turb: 0.35, stiff: 3.2, damp: 0.94, exposure: 1.15, pulseFreq: 3, warpSpeed: 18 };
 const BASE_CAM = { tx: 0, ty: 0, tz: 0 };
 
 const ACTS = [
@@ -240,7 +240,9 @@ function applyScene(key, dir, firstLoad) {
   engine.setFormation(c.form, fo);
   // 竖屏时文字压在粒子上，内容多的页把粒子调暗一些
   const dense = portraitMQ.matches && slides[cur].classList.contains('dense');
-  engine.set({ ...BASE_PARAMS, ...c.p, ...(dense ? { bright: (c.p.bright || 1) * 0.55, bloom: (c.p.bloom || 1) * 0.7 } : {}) });
+  // 竖屏镜头拉远时，景深焦点跟着移，否则主体会整体失焦
+  const pFocus = portraitMQ.matches && c.camP && c.camP.dist ? { focus: (c.p.focus || 30) + (c.camP.dist - c.cam.dist) } : {};
+  engine.set({ ...BASE_PARAMS, ...c.p, ...pFocus, ...(dense ? { bright: (c.p.bright || 1) * 0.55, bloom: (c.p.bloom || 1) * 0.7 } : {}) });
   const cam = { ...BASE_CAM, ...c.cam, ...(portraitMQ.matches ? c.camP : {}) };
   engine.setCamera(cam);
   engine.setOrbit(key === 'title' ? 0.025 : key === 'geniuses' ? 0.02 : 0.008);
@@ -422,6 +424,8 @@ const startIdx = m ? Math.min(slides.length - 1, Math.max(0, +m[1] - 1)) : 0;
 const T = params.get('T');
 if (capture) {
   // 录制接口：由外部脚本推进虚拟时间，再逐帧调用 __tick
+  window.__engine = engine;
+  if (engine && params.get('b')) engine.brightMul = +params.get('b');
   window.__tick = (dt) => { if (engine) engine.update(dt); };
   window.__go = (i) => go(i, { dir: i > cur ? 1 : -1, firstLoad: cur < 0 });
   window.__next = () => next();

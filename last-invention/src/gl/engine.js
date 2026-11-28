@@ -185,7 +185,7 @@ const damp = (a, b, lambda, dt) => a + (b - a) * (1 - Math.exp(-lambda * dt));
 
 export const DEFAULT_PARAMS = {
   bright: 1, size: 0.05, bloom: 0.9, bloomRadius: 0.42, bloomThreshold: 0.12, exposure: 1.1,
-  focus: 30, dof: 0.02, noise: 0.08, turb: 0.35, stiff: 3.2, damp: 0.9, pulse: 0, pulseFreq: 3, pulseSpeed: 0.25,
+  focus: 30, dof: 0.02, noise: 0.08, turb: 0.35, stiff: 3.2, damp: 0.94, pulse: 0, pulseFreq: 3, pulseSpeed: 0.25,
   warp: 0, warpSpeed: 18, hot: 0, glow: 0.05, vignette: 0.6,
 };
 
@@ -394,7 +394,7 @@ export class Engine {
     mu.tPos.value = this.gpu.getCurrentRenderTarget(this.posVar).texture;
     mu.tVel.value = this.gpu.getCurrentRenderTarget(this.velVar).texture;
     mu.uTime.value = this.time;
-    mu.uSize.value = P.size; mu.uBright.value = P.bright * (this.drawFraction < 1 ? 1.5 : 1);
+    mu.uSize.value = P.size; mu.uBright.value = P.bright * (this.drawFraction < 1 ? 1.5 : 1) * (this.brightMul || 1);
     mu.uFocus.value = P.focus; mu.uDof.value = P.dof;
     mu.uPulse.value = P.pulse; mu.uPulseFreq.value = this.goal.pulseFreq; mu.uPulseSpeed.value = P.pulseSpeed;
     mu.uWarp.value = P.warp; mu.uWarpSpeed.value = P.warpSpeed; mu.uHot.value = P.hot;
