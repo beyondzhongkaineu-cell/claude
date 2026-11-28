@@ -190,14 +190,14 @@ export const DEFAULT_PARAMS = {
 };
 
 export class Engine {
-  constructor(canvas, { mobile = false, count } = {}) {
+  constructor(canvas, { mobile = false, count, prMax = 0 } = {}) {
     this.canvas = canvas;
     this.mobile = mobile;
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance', stencil: false, depth: false });
     if (!renderer.capabilities.isWebGL2) throw new Error('需要 WebGL2');
     renderer.setClearColor(0x000000, 1);
     this.renderer = renderer;
-    this.maxPR = mobile ? 1.5 : 1.75;
+    this.maxPR = prMax || (mobile ? 1.5 : 1.75);
     this.pr = Math.min(window.devicePixelRatio || 1, this.maxPR);
 
     const sx = count >= 131072 ? 512 : 256;

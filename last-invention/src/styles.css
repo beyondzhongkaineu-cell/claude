@@ -370,3 +370,8 @@ table.src td:last-child { white-space: nowrap; }
   .navbtns { bottom: calc(env(safe-area-inset-bottom, 0px) + 6px); }
   .icon-btn { width: 32px; height: 32px; }
 }
+
+/* 录视频模式：去掉只对现场操作有用的按钮 */
+body.capture .navbtns, body.capture #fsBtn, body.capture .hint, body.capture #dblReplay { display: none !important; }
+body.capture .rail { right: var(--pad-xr); }
+body.capture { cursor: none; }

@@ -4,9 +4,9 @@ import { metrChart, computeChart, growthChart, timelineChart, rulerChart, loopCh
 // ———————————————————————— 每一页的镜头与粒子 ————————————————————————
 // form：粒子形态；cam：镜头（dist 距离、theta 方位、phi 仰角、fov、fx/fy 主体在画面中的偏移比例）；camP：竖屏覆盖值
 const CONFIG = {
-  title: { form: 'disk', fo: { mode: 2, spread: 1.7, impulse: 26, spin: { axis: [0, 1, 0], speed: 0.14 } },
+  title: { form: 'disk', fo: { mode: 2, spread: 0.7, impulse: 38, spin: { axis: [0, 1, 0], speed: 0.14 } },
     cam: { dist: 36, theta: 0, phi: 0.17, fov: 36, fx: 0, fy: 0.24 }, camP: { dist: 62, fy: 0.25 },
-    p: { bright: 1, size: 0.05, bloom: 1.05, focus: 36, dof: 0.012, noise: 0.04, pulse: 0, glow: 0.1, hot: 0 } },
+    p: { bright: 1, size: 0.05, bloom: 1.05, focus: 36, dof: 0.012, noise: 0.04, pulse: 0, glow: 0.1, hot: 0, stiff: 6.5, damp: 0.86 } },
   quote: { form: 'starfield', fo: { mode: 0, spread: 1.4, spin: { axis: [0.2, 1, 0], speed: 0.012 } },
     cam: { dist: 11, theta: 0.4, phi: 0.05, fov: 50, fx: 0.25, fy: 0 }, camP: { dist: 14, fx: 0, fy: 0.24 },
     p: { bright: 0.9, size: 0.045, bloom: 1.0, focus: 11, dof: 0.03, noise: 0.03, pulse: 0, hot: 0.6 } },
@@ -74,13 +74,16 @@ const SERIF = '"Noto Serif SC", "Songti SC", "STSong", "SimSun", serif';
 const params = new URLSearchParams(location.search);
 const coarse = window.matchMedia('(pointer: coarse)').matches;
 const mobile = coarse || Math.min(screen.width, screen.height) < 700;
-const count = params.get('n') === '17' ? 131072 : mobile ? 32768 : 65536;
+// ?capture：录视频模式（虚拟时钟逐帧驱动，隐藏操作按钮）
+const capture = params.has('capture');
+if (capture) document.body.classList.add('capture');
+const count = params.get('n') === '17' ? 131072 : params.get('n') === '15' ? 32768 : (mobile && !capture) ? 32768 : 65536;
 const portraitMQ = window.matchMedia('(max-aspect-ratio: 1/1)');
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let engine = null;
 try {
-  engine = new Engine(document.getElementById('gl'), { mobile, count });
+  engine = new Engine(document.getElementById('gl'), { mobile: mobile && !capture, count, prMax: capture ? 2 : 0 });
 } catch (e) {
   document.body.classList.add('no-gl');
   console.warn('WebGL 不可用，使用静态背景：', e);
@@ -417,10 +420,26 @@ document.addEventListener('visibilitychange', () => {
 const m = /slide-(\d+)/.exec(location.hash);
 const startIdx = m ? Math.min(slides.length - 1, Math.max(0, +m[1] - 1)) : 0;
 const T = params.get('T');
-requestAnimationFrame((t) => { last = t; requestAnimationFrame(frame); });
-setTimeout(() => {
-  go(startIdx, { firstLoad: true, toStep: T ? +T : 0 });
-}, engine ? 250 : 0);
+if (capture) {
+  // 录制接口：由外部脚本推进虚拟时间，再逐帧调用 __tick
+  window.__tick = (dt) => { if (engine) engine.update(dt); };
+  window.__go = (i) => go(i, { dir: i > cur ? 1 : -1, firstLoad: cur < 0 });
+  window.__next = () => next();
+  window.__setR = (v) => { rSlider.value = v; updateLoop(); };
+  // CSS 过渡/动画改为按虚拟时间手动定位
+  window.__syncAnims = () => {
+    const now = performance.now();
+    for (const a of document.getAnimations()) {
+      if (a.__t0 === undefined) { a.__t0 = now; a.pause(); }
+      a.currentTime = now - a.__t0;
+    }
+  };
+} else {
+  requestAnimationFrame((t) => { last = t; requestAnimationFrame(frame); });
+  setTimeout(() => {
+    go(startIdx, { firstLoad: true, toStep: T ? +T : 0 });
+  }, engine ? 250 : 0);
+}
 
 window.__ff = (sec) => { if (engine) engine.simulate(sec); };
 window.addEventListener('hashchange', () => {
