@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["menu-bar", "shortcuts"]}</script>
 <style>/*__CSS__*/</style>
 </head>
 <body>
@@ -200,6 +201,9 @@
   <span class="dock-sep" aria-hidden="true"></span>
   <button class="dock-sound" id="soundBtn" type="button" aria-pressed="false" aria-label="背景音乐 Music">
     <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl">BGM</span>
+  </button>
+  <button class="dock-tour" id="tourBtn" type="button" aria-pressed="false" aria-label="自动巡航 Auto tour" title="自动巡航（T）">
+    <svg class="ic-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 3.6v8.8L12.4 8z" fill="currentColor"/></svg><svg class="ic-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5h2v9H5zM9 3.5h2v9H9z" fill="currentColor"/></svg><span class="lbl">TOUR</span>
   </button>
   <div class="dock-tip" id="dockTip" aria-live="polite"></div>
 </div>

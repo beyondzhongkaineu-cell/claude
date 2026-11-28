@@ -345,6 +345,21 @@ time { font-size: 8.5px; color: var(--text-3); }
 .gate-hint { margin: 0; font-size: 12px; line-height: 1.8; color: var(--text-3); }
 .gate-hint span { font-size: 10.5px; letter-spacing: .06em; opacity: .8; }
 
+/* ───────── 自动巡航按钮、安装按钮 ───────── */
+.dock-tour, .dock-install { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px 0 10px; border-radius: 999px; border: 0; cursor: pointer; background: rgba(255,255,255,.06); font-size: 10px; letter-spacing: .14em; font-weight: 600; transition: background .3s; }
+.dock-tour:hover, .dock-install:hover { background: rgba(255,255,255,.11); }
+.dock-tour svg, .dock-install svg { width: 12px; height: 12px; }
+.dock-tour .ic-pause { display: none; }
+.dock-tour[aria-pressed='true'] .ic-play { display: none; }
+.dock-tour[aria-pressed='true'] .ic-pause { display: inline; color: var(--accent); }
+.dock-install { letter-spacing: .04em; font-size: 11px; color: var(--text); background: var(--accent-soft); }
+.dock button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ───────── Claude 桌面应用窗口 ───────── */
+/* macOS 隐藏标题栏后，左上角留给红绿灯按钮；窗口顶部 24 px 细条由平台提供拖动 */
+.is-mac-app .nav { padding-left: max(92px, var(--gutter)); }
+@media (max-width: 760px) { .dock-tour .lbl { display: none; } .dock-tour { padding: 0 9px; } }
+
 /* ───────── 小屏 ───────── */
 .br-d { display: inline; }
 @media (max-width: 760px) {

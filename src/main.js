@@ -1,4 +1,6 @@
 import Lenis from 'lenis';
+import { Tour } from './ui/tour.js';
+import { initDesktopApp } from './ui/desktopApp.js';
 import { Scene } from './scene/Scene.js';
 import { THEMES, THEME_ORDER } from './themes.js';
 import { Scramble } from './ui/scramble.js';
@@ -58,6 +60,7 @@ function showTip(html) {
   clearTimeout(tipTimer);
   tipTimer = setTimeout(() => tip.classList.remove('show'), 1800);
 }
+let desktopCtl = { refresh() {} };   // 桌面应用模式：菜单勾选状态刷新
 function setTheme(id, instant = false) {
   themeId = id;
   const t = THEMES[id];
@@ -67,6 +70,7 @@ function setTheme(id, instant = false) {
   dockThemes.querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.palette === id)));
   safeSet(STORE_KEY, id);
   if (!instant) showTip(`${t.name}<small>${t.en}</small>`);
+  desktopCtl.refresh();
 }
 setTheme(themeId, true);
 
@@ -139,6 +143,25 @@ measure();
 const lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.95, touchMultiplier: 1.35 });
 window.scrollTo(0, 0);
 
+// ───────── 自动巡航（按演示视频的节奏自动滚完全程并循环；滚轮、触摸或按键即停）
+const tourBtn = document.getElementById('tourBtn');
+const tour = new Tour({
+  onChange(on) {
+    tourBtn.setAttribute('aria-pressed', String(on));
+    tourBtn.querySelector('.lbl').textContent = on ? 'TOUR ON' : 'TOUR';
+    showTip(on ? '自动巡航 开<small>滚动或按任意键停止</small>' : '自动巡航 关<small>Auto tour off</small>');
+    desktopCtl.refresh();
+  },
+});
+tourBtn.addEventListener('click', () => tour.toggle(Ts));
+const stopTour = () => tour.stop();
+window.addEventListener('wheel', stopTour, { passive: true });
+window.addEventListener('touchstart', stopTour, { passive: true });
+window.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || ['1', '2', '3', 'm', 'M', 't', 'T', 'Shift'].includes(e.key)) return;
+  stopTour();
+});
+
 // ───────── 音乐
 const bgm = new BGM(new URL('audio/bgm.mp3', document.baseURI).href, LOOP_SECONDS);
 const soundBtn = document.getElementById('soundBtn');
@@ -146,6 +169,7 @@ const eqBars = [...soundBtn.querySelectorAll('.eq i')];
 bgm.onChange((on) => {
   soundBtn.setAttribute('aria-pressed', String(on));
   soundBtn.querySelector('.lbl').textContent = on ? 'BGM ON' : 'BGM';
+  desktopCtl.refresh();
 });
 soundBtn.addEventListener('click', () => {
   const on = bgm.toggle();
@@ -219,6 +243,11 @@ let Ts = DEBUG_T ?? 0;
 function frame(now) {
   const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
   lastNow = now;
+  const tourStep = tour.step(dt);
+  if (tourStep) {
+    lenis.scrollTo(yFromT(tourStep.T), { immediate: true, force: true });
+    if (tourStep.jump) Ts = tourStep.T;
+  }
   lenis.raf(now);
   const y = lenis.animatedScroll ?? window.scrollY;
   const T = DEBUG_T !== null && !params.has('free') ? DEBUG_T : tFromY(y);
@@ -274,6 +303,7 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
     const target = id === 'top' ? 0 : document.getElementById(id);
     if (target === null) return;
     e.preventDefault();
+    tour.stop();
     lenis.scrollTo(target === 0 ? 0 : target, { duration: 2.2 });
   });
 });
@@ -283,10 +313,28 @@ window.addEventListener('keydown', (e) => {
   if (e.target && /input|textarea/i.test(e.target.tagName)) return;
   if (e.key === '1' || e.key === '2' || e.key === '3') setTheme(THEME_ORDER[+e.key - 1]);
   if (e.key === 'm' || e.key === 'M') soundBtn.click();
+  if (e.key === 't' || e.key === 'T') tour.toggle(Ts);
+});
+
+// ───────── Claude 桌面应用模式（Install as app）
+function jumpTo(href) {
+  tour.stop();
+  const target = href === '#top' ? 0 : document.querySelector(href);
+  if (target === null) return;
+  lenis.scrollTo(target, { duration: 2.2 });
+}
+desktopCtl = initDesktopApp({
+  kind: 'fiber', themes: THEMES, order: THEME_ORDER,
+  getTheme: () => themeId, setTheme: (id) => setTheme(id),
+  isMusicOn: () => bgm.playing, toggleMusic: () => soundBtn.click(),
+  tour, getT: () => Ts, jump: jumpTo,
+  sections: [{ label: 'Product · 平台', href: '#product' }, { label: 'Features · 问题', href: '#features' }, { label: 'Solutions · 方案', href: '#solutions' }, { label: 'Pricing · 未来', href: '#pricing' }, { label: 'Dashboard · 仪表盘', href: '#start' }],
+  otherApp: { label: '打开神经元版 Lumora Neural', url: 'https://claude.ai/artifact/6fTcsQaETLPpdJKr6Fr5DF' },
+  showTip, dock,
 });
 
 // 调试接口（截图用）
-window.__lumora = { scene, setTheme, measure, yFromT, tFromY, lenis, bgm, get T() { return Ts; } };
+window.__lumora = { tour, scene, setTheme, measure, yFromT, tFromY, lenis, bgm, get T() { return Ts; } };
 
 function wait(ms) { return new Promise((r) => setTimeout(r, ms)); }
 function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }

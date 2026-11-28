@@ -29,7 +29,26 @@
 
    然后浏览器打开 <http://localhost:5173>（光纤版）或 <http://localhost:5173/neuro/>（神经元版）。
 
-操作：进入页面后点 **Enter with sound**（开启声音）或 **Enter muted**（静音），然后滚动鼠标/滑动屏幕。右下角三个色点切换色系，**BGM** 按钮开关音乐。键盘快捷键：`1` `2` `3` 切换色系，`M` 开关音乐。
+操作：进入页面后点 **Enter with sound**（开启声音）或 **Enter muted**（静音），然后滚动鼠标/滑动屏幕。右下角三个色点切换色系，**BGM** 按钮开关音乐，**TOUR** 按钮开启自动巡航（按演示视频的节奏自动滚完全程并循环，滚轮、触摸或按键即停）。键盘快捷键：`1` `2` `3` 切换色系，`M` 开关音乐，`T` 自动巡航。
+
+## 装成 Claude 桌面应用（Install as app）
+
+两个页面都已声明 Claude 的 `desktop` 能力，可以装成 Mac / Windows 桌面应用（需要 Claude 桌面客户端，功能为 Beta，逐步推送）：
+
+1. 在 Claude 桌面客户端里打开在线预览：光纤版 <https://claude.ai/artifact/1YofMaEkEXqeJMpbxuvt18>、神经元版 <https://claude.ai/artifact/6fTcsQaETLPpdJKr6Fr5DF>。
+2. 点页面右下角工具条的 **安装为应用**，或标题下拉菜单里的 **Install as app**。
+3. 装好后在 Mac 的「应用程序 › Claude Apps」或 Windows 开始菜单里打开，应用名分别为 *Lumora Filaments*、*Lumora Neural*。
+
+应用模式下多出的功能（浏览器里不会出现，页面照常工作）：
+
+- 自绘的 Loyel 蓝应用图标；黑色沉浸窗口（macOS 隐藏标题栏，左上角给红绿灯留位）；首次打开居中为 1440×900。
+- macOS 菜单栏菜单：色系（⌘1/2/3）、播放（背景音乐 ⌘⇧M、自动巡航 ⌘⇧P、章节跳转）、视图（全屏、缩放）、桌面（菜单栏图标、全局快捷键、权限设置、打开另一个版本）。
+- 右键菜单（Mac 与 Windows 都有）：色系、音乐、自动巡航、菜单栏图标、全局快捷键。
+- 可选：菜单栏 / 系统托盘图标（不打开窗口就能切色系、开关音乐和巡航）；全局快捷键 ⌥⇧M（Windows：Alt+Shift+M）在任何地方开关音乐。两项都在第一次开启时由 Claude 弹窗征求同意，之后会记住。
+- 只申请「菜单栏」与「快捷键」两项权限，**不申请“完全访问这台电脑”**，不读写你的文件、不运行程序。
+- 应用运行本身不调用 Claude，不消耗额度。
+
+代码在 `src/ui/desktopApp.js`（桌面模式）与 `src/ui/tour.js`（自动巡航）；权限清单写在两个 `index.html` 的 `claude-artifacts-manifest` 标签里。
 
 ## 神经元版 · Lumora Neural（第 3 轮新增）
 
