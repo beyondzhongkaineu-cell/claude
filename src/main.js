@@ -73,7 +73,19 @@ setTheme(themeId, true);
 const scrambles = new Map();
 document.querySelectorAll('[data-scramble]').forEach((el) => scrambles.set(el, new Scramble(el)));
 let entered = SKIP_GATE;
-const blocks = [...document.querySelectorAll('[data-reveal], .end')];
+const blocks = [...document.querySelectorAll('[data-reveal]:not([data-pin]), .end')];
+// data-pin：所在区块吸附到视口顶端后才原地乱码出现；回滚到区块之前则隐藏
+const pinBlocks = [...document.querySelectorAll('[data-pin]')].map((el) => ({ el, sec: el.closest('.sec') }));
+function updatePinBlocks() {
+  if (!entered) return;
+  for (const b of pinBlocks) {
+    const top = b.sec.getBoundingClientRect().top;
+    const stuck = top <= 2;
+    const visible = b.sec.getBoundingClientRect().bottom > 0;
+    if (stuck && visible && !b.el.classList.contains('is-in')) reveal(b.el);
+    else if (!stuck && b.el.classList.contains('is-in')) b.el.classList.remove('is-in');
+  }
+}
 const io = new IntersectionObserver((entries) => {
   for (const en of entries) {
     const el = en.target;
@@ -101,7 +113,10 @@ function measure() {
   anchors = [...document.querySelectorAll('[data-t]')]
     .map((el) => ({ t: +el.dataset.t, y: el.getBoundingClientRect().top + window.scrollY }))
     .sort((a, b) => a.y - b.y);
+  const d = document.querySelector('.sec-dash');
+  dashY = d ? d.getBoundingClientRect().top + window.scrollY : 0;
 }
+let dashY = 0;
 function tFromY(y) {
   if (!anchors.length) return 0;
   if (y <= anchors[0].y) return anchors[0].t;
@@ -226,7 +241,8 @@ function frame(now) {
     scene.intro = intro;
     scene.update(Ts, dt);
   }
-  dashboard.update(Ts);
+  dashboard.update(Ts, y, dashY);
+  updatePinBlocks();
   if (bgm.playing) {
     const b = bgm.bands(4);
     eqBars.forEach((el, i) => { el.style.height = `${3 + Math.min(1, b[i] * 1.6) * 9}px`; });

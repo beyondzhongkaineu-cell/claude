@@ -110,7 +110,7 @@ main { position: relative; z-index: 2; }
 .eb-ico { width: 1.15em; height: 1.15em; color: var(--text); opacity: .85; flex: none; }
 
 .h-xl, .h-lg { margin: 0; font-weight: 500; letter-spacing: -0.012em; color: var(--text); }
-.h-xl { font-size: clamp(30px, 3.55vw, 64px); line-height: 1.06; }
+.h-xl { font-size: clamp(30px, 3.92vw, 70px); line-height: 1.05; }
 .h-lg { font-size: clamp(24px, 2.48vw, 44px); line-height: 1.12; }
 .lead {
   margin: clamp(14px, 1.4vw, 24px) 0 0; max-width: 40em;
@@ -176,7 +176,7 @@ main { position: relative; z-index: 2; }
 .btn-dark:hover { background: rgba(255,255,255,.12); transform: translateY(-1px); }
 
 /* ───────── 仪表盘 ───────── */
-.dash-sticky { position: sticky; top: 19vh; display: flex; justify-content: center; pointer-events: none; }
+.dash-sticky { position: sticky; top: 23.7vh; display: flex; justify-content: center; pointer-events: none; }
 .dash-fit { width: 100%; display: flex; justify-content: center; align-items: flex-start; perspective: 1500px; perspective-origin: 50% 0%; overflow-x: clip; }
 .dash {
   --s: 1;

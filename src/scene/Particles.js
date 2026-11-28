@@ -111,10 +111,11 @@ export class Particles {
 const GLOW_VERT = /* glsl */ `
 varying vec2 vUv;
 uniform float uScale;
+uniform float uSquash;
 void main(){
   vUv = uv * 2.0 - 1.0;
   vec4 mv = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
-  mv.xy += position.xy * uScale;
+  mv.xy += position.xy * uScale * vec2(1.0, uSquash);
   gl_Position = projectionMatrix * mv;
 }
 `;
@@ -142,9 +143,19 @@ void main(){
     float var = 0.55 + 0.45 * sin(ang * 3.0 + 1.3) * sin(ang * 2.0 - 0.4);
     c = mix(uColor2, uColor, var) * ring * var;
     a = 1.0;
-  } else {
+  } else if (uMode < 2.5) {
     float g = exp(-r * r * 3.5);
     c = uColor * g;
+    a = 1.0;
+  } else {
+    // 玻璃球：圆周边缘光，下方月牙最亮，上方一道淡弧，内部极暗的体积
+    float edge = exp(-pow((r - uRing) / uWidth, 2.0));
+    float ang = atan(vUv.y, vUv.x);
+    float bottom = pow(max(0.0, -sin(ang)), 2.2);
+    float sides = pow(abs(cos(ang)), 3.0) * 0.75;
+    float top = pow(max(0.0, sin(ang)), 6.0) * 0.3;
+    float body = smoothstep(uRing, uRing * 0.2, r) * 0.05;
+    c = uColor * edge * (bottom * 1.0 + sides + top + 0.08) + uColor2 * body;
     a = 1.0;
   }
   gl_FragColor = vec4(c * uOpacity, a);
@@ -161,6 +172,7 @@ export class GlowSprite {
       uRing: { value: ring },
       uWidth: { value: width },
       uScale: { value: size },
+      uSquash: { value: 1 },
     };
     this.material = new THREE.ShaderMaterial({
       uniforms: this.uniforms,

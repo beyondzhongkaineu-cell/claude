@@ -157,3 +157,37 @@ void main(){
   gl_FragColor = vec4(vColor * vAlpha * prof, 1.0);
 }
 `;
+
+// 沿光纤飞行的光珠（激光粒子）：从 t=0 飞向 t=1，越近越大越虚（成为散景光斑）
+export const BEAD_VERT = /* glsl */ `
+attribute vec4 aSeed;
+attribute float aPhase;
+uniform float uBeadSize;
+uniform float uBeadSpeed;
+uniform float uBeadGlow;
+uniform float uBeadMaxCoc;
+varying vec3 vColor;
+varying float vAlpha;
+varying float vSoft;
+void main(){
+  float sp = uBeadSpeed * (0.55 + 0.9 * fract(aSeed.w * 7.31 + aPhase * 3.1));
+  float t = fract(aPhase + uTime * sp);
+  vec3 p = formation(t, aSeed);
+  vec4 mv = modelViewMatrix * vec4(p, 1.0);
+  float depth = -mv.z;
+  gl_Position = projectionMatrix * mv;
+  float coc = uDof * abs(depth - uFocus) / max(depth, 0.2) * uRes.y * 0.018;
+  coc = min(coc, uBeadMaxCoc * uPR);
+  float base = uBeadSize * uPR * (0.55 + 0.9 * fract(aPhase * 13.7 + aSeed.y * 5.0));
+  float size = base + coc;
+  gl_PointSize = size;
+  vSoft = clamp(coc / (base * 1.2), 0.0, 1.0);
+  float fadeIn = smoothstep(0.0, 0.05, t);
+  // 只有约 1/4 的光珠一路飞到镜头前变成大散景，其余在中途熄灭
+  float far = step(0.75, fract(aPhase * 7.13 + aSeed.x * 3.7));
+  float fadeOut = 1.0 - mix(smoothstep(0.45, 0.7, t), smoothstep(0.82, 1.0, t), far);
+  float nearF = smoothstep(uNearFade * 0.45, uNearFade * 1.1, depth);
+  vAlpha = uOpacity * uBeadGlow * fadeIn * fadeOut * nearF * pow(base / size, 0.35);
+  vColor = mix(uColMain, uColCore, 0.35) * (1.4 + uAudio * 0.8);
+}
+`;

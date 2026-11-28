@@ -1,12 +1,12 @@
 import * as THREE from 'three';
-import { COMMON_UNIFORMS_GLSL, RIBBON_VERT, RIBBON_FRAG, TIP_VERT, TIP_FRAG } from './fiberShader.js';
+import { COMMON_UNIFORMS_GLSL, RIBBON_VERT, RIBBON_FRAG, TIP_VERT, TIP_FRAG, BEAD_VERT } from './fiberShader.js';
 
 /**
  * 一组光纤：N 根 × S 段的带状网格 + 每根一个端点亮点。
  * formationGLSL 需定义：vec3 formation(float t, vec4 s) 与 vec3 fiberColor(float t, vec4 s)
  */
 export class FiberSystem {
-  constructor({ count, segments, formationGLSL, extraUniforms = {}, seed = 1, seedFn = null, renderOrder = 0 }) {
+  constructor({ count, segments, formationGLSL, extraUniforms = {}, seed = 1, seedFn = null, renderOrder = 0, beads = 0 }) {
     this.count = count;
     this.segments = segments;
     this.group = new THREE.Group();
@@ -76,6 +76,10 @@ export class FiberSystem {
       uColAccB: { value: new THREE.Color('#6aa8f5') },
       uTipSize: { value: 5 },
       uTipMode: { value: 0 },
+      uBeadSize: { value: 4 },
+      uBeadSpeed: { value: 0.1 },
+      uBeadGlow: { value: 0 },
+      uBeadMaxCoc: { value: 90 },
       ...extraUniforms,
     };
 
@@ -118,6 +122,39 @@ export class FiberSystem {
     this.tips.frustumCulled = false;
     this.tips.renderOrder = renderOrder + 1;
     this.group.add(this.tips);
+
+    // 飞行光珠：每根光纤 beads 个
+    if (beads > 0) {
+      const n = count * beads;
+      const bGeo = new THREE.BufferGeometry();
+      const bSeed = new Float32Array(n * 4);
+      const bPhase = new Float32Array(n);
+      for (let f = 0, k = 0; f < count; f++) {
+        for (let j = 0; j < beads; j++, k++) {
+          bSeed.set(fiberSeeds.subarray(f * 4, f * 4 + 4), k * 4);
+          bPhase[k] = (j + rand() * 0.8) / beads;
+        }
+      }
+      bGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+      bGeo.setAttribute('aSeed', new THREE.BufferAttribute(bSeed, 4));
+      bGeo.setAttribute('aPhase', new THREE.BufferAttribute(bPhase, 1));
+      this.beadMaterial = new THREE.ShaderMaterial({
+        uniforms: this.uniforms,
+        vertexShader: header + BEAD_VERT,
+        fragmentShader: TIP_FRAG,
+        transparent: true,
+        depthTest: false,
+        depthWrite: false,
+        blending: THREE.CustomBlending,
+        blendEquation: THREE.AddEquation,
+        blendSrc: THREE.OneFactor,
+        blendDst: THREE.OneFactor,
+      });
+      this.beads = new THREE.Points(bGeo, this.beadMaterial);
+      this.beads.frustumCulled = false;
+      this.beads.renderOrder = renderOrder + 2;
+      this.group.add(this.beads);
+    }
   }
 
   setPalette(p) {

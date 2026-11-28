@@ -47,20 +47,39 @@ export class Dashboard {
     this.scale = Math.min(1, (vw - gutter * 2) / 1100);
     if (vw >= 1400) this.scale = Math.min(1.25, (vw * 0.86) / 1100);
     this.fit.style.height = `${this.el.offsetHeight * this.scale}px`;
+    const sticky = this.fit.parentElement;
+    this.stickyTop = parseFloat(getComputedStyle(sticky).top) || window.innerHeight * 0.19;
     this.last = -1;
   }
 
-  update(T) {
-    const p = clamp01((T - 9.2) / 1.05);
-    const q = clamp01((T - 9.3) / 1.35);
-    const key = Math.round(p * 1000) * 10000 + Math.round(q * 1000);
+  // 期望的面板顶边（视口高度比例），取自原视频：19.3s 底部出现 → 20.3s 55% → 21.5s 25% → 23.5s 19%
+  wantTop(T) {
+    const pts = [[8.85, 1.02], [8.95, 0.88], [9.1, 0.78], [9.3, 0.66], [9.5, 0.58], [9.65, 0.5], [9.8, 0.45], [10.05, 0.305], [10.3, 0.245], [10.45, this.stickyTop / window.innerHeight]];
+    const rest = this.stickyTop / window.innerHeight;   // 手机端吸附位置更低（30%），途经点不得高于它
+    if (T <= pts[0][0]) return Math.max(rest, pts[0][1]);
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [t0, v0] = pts[i], [t1, v1] = pts[i + 1];
+      if (T <= t1) return Math.max(rest, v0 + (v1 - v0) * ((T - t0) / (t1 - t0)));
+    }
+    return -1;
+  }
+
+  update(T, scrollY = 0, dashY = 0) {
+    const p = clamp01((T - 8.85) / 1.2);
+    const q = clamp01((T - 9.2) / 1.35);
+    const vh = window.innerHeight;
+    const natTop = Math.max(this.stickyTop, dashY - scrollY);
+    const want = this.wantTop(T);
+    const extra = want < 0 ? 0 : want * vh - natTop;
+    const key = Math.round(p * 1000) * 10000 + Math.round(q * 1000) + Math.round(extra) * 1e7;
     if (key === this.last) return;
     this.last = key;
     const e = 1 - Math.pow(1 - p, 3);
     const s = this.scale * (0.86 + 0.14 * e);
-    this.el.style.opacity = String(Math.min(1, p * 2.6));
-    this.el.style.transform = `translateY(${(1 - e) * 70}px) rotateX(${(1 - e) * 40}deg) scale(${s})`;
-    this.el.style.filter = `brightness(${0.45 + 0.55 * e})`;
+    this.el.style.opacity = String(Math.min(1, p * 3));
+    // 倾角比位移收得慢：原视频 19.75 s 时面板仍明显后仰、偏暗
+    this.el.style.transform = `translateY(${extra + (1 - e) * 40}px) rotateX(${Math.pow(1 - p, 1.5) * 50}deg) scale(${s})`;
+    this.el.style.filter = `brightness(${0.3 + 0.7 * e * e})`;
     const eq = 1 - Math.pow(1 - q, 4);
     for (const c of this.counters) {
       const v = c.to * (0.3 + 0.7 * eq);

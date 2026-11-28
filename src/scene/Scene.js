@@ -4,7 +4,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { FiberSystem, mulberry32 } from './FiberSystem.js';
-import { FORMATION_A, FORMATION_B, FORMATION_I } from './formations.js';
+import { FORMATION_A, FORMATION_B, FORMATION_I, FORMATION_L } from './formations.js';
 import { Particles, GlowSprite } from './Particles.js';
 import { Tube } from './Tube.js';
 import { buildStates, DEFAULTS } from './timeline.js';
@@ -43,8 +43,11 @@ const FinalShader = {
       col.g = texture2D(tDiffuse, uv).g;
       col.b = texture2D(tDiffuse, uv - off).b;
       col *= uExposure;
-      // 按通道指数色调映射：高密度处自然过渡为白热
-      col = 1.0 - exp(-col);
+      // 色调映射：以保色相的映射为主（光纤保持饱和的丁香紫），少量按通道映射让最密处泛白
+      float m = max(max(col.r, col.g), col.b);
+      vec3 huePres = col * ((1.0 - exp(-m)) / max(m, 1e-4));
+      vec3 perChan = 1.0 - exp(-col);
+      col = mix(huePres, perChan, 0.38);
       col += uBg;
       float vig = smoothstep(1.05, 0.25, sqrt(r2) * 1.55);
       col *= mix(1.0, vig, uVignette);
@@ -78,7 +81,7 @@ export class Scene {
 
     const lite = quality === 'low';
     this.A = new FiberSystem({
-      count: lite ? 460 : 820, segments: lite ? 56 : 80, formationGLSL: FORMATION_A, seed: 11,
+      count: lite ? 300 : 480, segments: lite ? 56 : 80, formationGLSL: FORMATION_A, seed: 11,
       extraUniforms: {
         uFan: { value: new THREE.Vector4(3.2, 1.1, 0.22, 12) },
         uFan2: { value: new THREE.Vector4(0.55, 1, 1, 0) },
@@ -102,14 +105,43 @@ export class Scene {
       renderOrder: 2,
     });
     this.I = new FiberSystem({
-      count: lite ? 700 : 1300, segments: lite ? 26 : 36, formationGLSL: FORMATION_I, seed: 37,
+      count: lite ? 900 : 1900, segments: lite ? 26 : 36, formationGLSL: FORMATION_I, seed: 37,
       extraUniforms: {
         uDome: { value: new THREE.Vector4(0.34, 1.32, 0.6, 1) },
         uSpin: { value: 0 },
+        uRimBias: { value: 0 },
       },
       renderOrder: 3,
     });
     this.I.uniforms.uTipMode.value = 1;
+
+    // L：激光粒子墙（平行激光束 + 立面光点 + 飞向观众的光珠）
+    this.L = new FiberSystem({
+      count: lite ? 170 : 300, segments: lite ? 22 : 36, formationGLSL: FORMATION_L, seed: 51, beads: 3,
+      extraUniforms: {
+        uLW: { value: new THREE.Vector4(4, 0.2, 0, 6) },
+        uLW2: { value: new THREE.Vector4(0.6, 3, 0.5, 0.16) },
+      },
+      renderOrder: 1,
+    });
+    this.L.uniforms.uTipMode.value = 1;
+
+    // G：上一屏的分叉光纤扇的“残影”（Problem 屏留在左上方失焦）
+    this.G = new FiberSystem({
+      count: lite ? 240 : 420, segments: lite ? 60 : 90, formationGLSL: FORMATION_B, seed: 23,
+      extraUniforms: {
+        uForm: { value: 0 },
+        uNode: { value: new THREE.Vector3() },
+        uTrunk: { value: new THREE.Vector3() },
+        uSplit: { value: new THREE.Vector4(0.34, 0.7, 1, 1) },
+        uBeam: { value: new THREE.Vector4(1.6, 9, 1.8, 0.0) },
+        uHyper: { value: new THREE.Vector4(7, 3.8, 2.8, 0.45) },
+        uLines: { value: 84 },
+        uXCol: { value: 0 },
+        uPath: { value: Array.from({ length: 64 }, () => new THREE.Vector3()) },
+      },
+      renderOrder: 2,
+    });
 
     // 尘埃：集中在“断面墙”附近 + 少量均匀分布
     this.dust = new Particles({
@@ -120,18 +152,20 @@ export class Scene {
       },
     });
     // 散景：贴着相机的前景大光斑
-    this.bokeh = new Particles({ count: lite ? 40 : 70, box: new THREE.Vector3(6, 4, 1.6), seed: 9, sizeRange: 1.2 });
-    this.bokeh.points.position.set(0, 0, -5.2);
-    this.bokeh.uniforms.uSize.value = 9;
+    // 散景：首屏右半边飘过的大光斑（贴着相机，位于画面右侧）
+    this.bokeh = new Particles({ count: lite ? 18 : 28, box: new THREE.Vector3(1.45, 1.75, 0.8), seed: 9, sizeRange: 1.3 });
+    this.bokeh.points.position.set(1.3, 0, -4.4);
+    this.bokeh.uniforms.uSize.value = 46;
     this.bokeh.uniforms.uTwinkle.value = 0.15;
 
     this.bead = new GlowSprite({ mode: 0, size: 0.32 });
     this.irisRing = new GlowSprite({ mode: 1, size: 1, ring: 0.78, width: 0.035 });
     this.irisHalo = new GlowSprite({ mode: 2, size: 1 });
+    this.irisGhost = new GlowSprite({ mode: 3, size: 1, ring: 0.9, width: 0.06 });
     this.tube = new Tube();
 
-    this.scene.add(this.A.group, this.B.group, this.I.group, this.dust.points, this.bead.mesh,
-      this.irisHalo.mesh, this.irisRing.mesh, this.tube.mesh);
+    this.scene.add(this.A.group, this.L.group, this.G.group, this.B.group, this.I.group, this.dust.points, this.bead.mesh,
+      this.irisGhost.mesh, this.irisHalo.mesh, this.irisRing.mesh, this.tube.mesh);
     this.camera.add(this.bokeh.points);
     this.scene.add(this.camera);
 
@@ -178,6 +212,8 @@ export class Scene {
     const p = this.palette;
     this.A.setPalette(p.fiber);
     this.B.setPalette(p.fiber);
+    this.G.setPalette(p.fiber);
+    this.L.setPalette(p.fiber);
     const ir = p.iris;
     this.I.setPalette({ core: ir.core, main: ir.main, deep: ir.deep, cool: ir.cool, accA: ir.main, accB: ir.cool });
     this.tube.setPalette(p.tube);
@@ -188,7 +224,9 @@ export class Scene {
     this.bead.uniforms.uColor2.value.copy(p.bead.halo);
     this.irisRing.uniforms.uColor.value.copy(ir.cool);
     this.irisRing.uniforms.uColor2.value.copy(ir.deep);
-    this.irisHalo.uniforms.uColor.value.copy(ir.deep).multiplyScalar(0.35);
+    this.irisHalo.uniforms.uColor.value.copy(ir.main).multiplyScalar(0.3);
+    this.irisGhost.uniforms.uColor.value.copy(ir.main);
+    this.irisGhost.uniforms.uColor2.value.copy(ir.deep);
     this.finalPass.uniforms.uBg.value.copy(p.bg);
   }
 
@@ -221,7 +259,7 @@ export class Scene {
     this.portrait = this.aspect < 0.9;
     this.camScale = this.portrait ? Math.min(2.1, 3.3 / this.W) : 1;
     const res = new THREE.Vector2(w * dpr, h * dpr);
-    for (const s of [this.A, this.B, this.I]) { s.uniforms.uRes.value.copy(res); s.uniforms.uPR.value = dpr; }
+    for (const s of [this.A, this.B, this.I, this.L, this.G]) { s.uniforms.uRes.value.copy(res); s.uniforms.uPR.value = dpr; }
     for (const p of [this.dust, this.bokeh]) { p.uniforms.uRes.value.copy(res); p.uniforms.uPR.value = dpr; }
     this.finalPass.uniforms.uRes.value.copy(res);
     // 用于构图的有效半宽（竖屏时按拉远后的视野计算）
@@ -290,7 +328,7 @@ export class Scene {
       ua.uFocus.value = focusBase; ua.uDof.value = P.dof;
       ua.uFan.value.set(P.aFA, P.aFK, P.aFB, P.aLen);
       ua.uFan2.value.set(P.aZS, P.aSway, P.aSqY, P.aFlat);
-      ua.uFan3.value.set(P.aCurlU, P.aCurlD, P.aTwist, 0);
+      ua.uFan3.value.set(P.aCurlU, P.aCurlD, P.aTwist, P.aPlug);
       ua.uTipSize.value = 4.5;
       A.group.position.set(P.aPX, P.aPY, P.aPZ);
       A.group.rotation.set(P.aRX, P.aRY, P.aRZ);
@@ -322,6 +360,56 @@ export class Scene {
       B.group.position.set(P.bPX, P.bPY, P.bPZ);
       B.group.rotation.set(P.bRX, P.bRY, P.bRZ);
     }
+    // ── L 激光粒子墙
+    const L = this.L, ul = L.uniforms;
+    const lOp = P.lOp * Math.min(1, intro * 2);
+    L.setVisible(lOp > 0.003);
+    if (L.group.visible) {
+      ul.uTime.value = tm; ul.uAudio.value = au;
+      ul.uOpacity.value = lOp;
+      ul.uTEnd.value = 1;
+      ul.uEndJitter.value = 0;
+      ul.uTipGlow.value = P.lTip;
+      ul.uTipSize.value = P.lTipSize;
+      ul.uPulse.value = 0;
+      ul.uBaseWidth.value = P.lW;
+      ul.uGain.value = P.lGain * (this.portrait ? 0.8 : 1);
+      ul.uHaloI.value = P.lHalo;
+      ul.uMaxCoc.value = P.maxCoc;
+      ul.uNearFade.value = 1.35;
+      ul.uFocus.value = focusBase; ul.uDof.value = P.dof * P.lDof;
+      ul.uLW.value.set(P.lHalf, P.lThick, 0, P.lLen);
+      ul.uLW2.value.set(P.lZJ, 3, 0.55, 0.22);
+      ul.uBeadGlow.value = P.lBead;
+      ul.uBeadSpeed.value = P.lBeadSpd;
+      ul.uBeadSize.value = P.lBeadSize;
+      ul.uBeadMaxCoc.value = 110;
+      L.group.position.set(P.lX, P.lY, P.lZ);
+      L.group.rotation.set(0, P.lRY, 0);
+    }
+    // ── G 光纤扇残影
+    const G = this.G, ug = G.uniforms;
+    G.setVisible(P.gOp > 0.003);
+    if (G.group.visible) {
+      ug.uTime.value = tm; ug.uAudio.value = au;
+      ug.uOpacity.value = P.gOp;
+      ug.uTEnd.value = 1;
+      ug.uEndJitter.value = 0.04;
+      ug.uTipGlow.value = 0.25;
+      ug.uPulse.value = 0.1;
+      ug.uBaseWidth.value = P.bW;
+      ug.uGain.value = P.gGain * (this.portrait ? 0.75 : 1);
+      ug.uHaloI.value = 0.12;
+      ug.uMaxCoc.value = P.maxCoc * 1.6;
+      ug.uFocus.value = focusBase; ug.uDof.value = P.dof * 1.3;
+      ug.uForm.value = 0;
+      ug.uNode.value.set(P.gNX, P.gNY, P.gNZ);
+      ug.uTrunk.value.set(P.gNX, P.gNY, P.gNZ);
+      ug.uSplit.value.set(0.34, P.bDown, P.gK, P.bUpK);
+      ug.uXCol.value = 0;
+      G.group.position.set(P.gPX, P.gPY, P.gPZ);
+      G.group.rotation.set(0, 0, P.gRZ);
+    }
     // ── 节点珠
     this.bead.uniforms.uOpacity.value = P.beadOp;
     this.bead.mesh.visible = P.beadOp > 0.003;
@@ -332,35 +420,48 @@ export class Scene {
     }
     // ── 管
     const tu = this.tube.uniforms;
-    this.tube.mesh.visible = P.tubeOp > 0.003 && P.tubeProg > 0.001;
+    this.tube.mesh.visible = P.tubeOp > 0.003;
+    if (this.tube.mesh.visible) this.tube.setMorph(P.tubeMorph);
     tu.uOpacity.value = P.tubeOp;
-    tu.uProgress.value = P.tubeProg;
+    tu.uProgress.value = 1;
     tu.uStart.value = P.tubeStart;
     tu.uThick.value = P.tubeThick;
+    tu.uHide.value = P.tubeHide;
     tu.uTime.value = tm;
     // ── 虹膜
     const I = this.I, ui = I.uniforms;
     I.setVisible(P.iOp > 0.003);
     this.irisRing.mesh.visible = this.irisHalo.mesh.visible = P.iOp > 0.003;
+    if (!(P.iOp > 0.003)) this.irisGhost.mesh.visible = false;
     if (I.group.visible) {
       ui.uTime.value = tm; ui.uAudio.value = au;
       ui.uOpacity.value = P.iOp;
       ui.uTEnd.value = P.iTEnd;
-      ui.uTipGlow.value = 0.9;
+      ui.uTipGlow.value = P.iTip;
       ui.uTipSize.value = 3.2;
+      ui.uTipMode.value = P.iRimB > 0.5 ? 0 : 1;
+      ui.uRimBias.value = P.iRimB;
       ui.uBaseWidth.value = P.iW;
-      ui.uGain.value = P.iGain;
+      // 密度补偿：光环很小时上千根光纤挤在一起，按半径压低亮度，避免叠加成白
+      ui.uGain.value = P.iGain * Math.min(1, Math.max(0.05, P.iR / 1.3));
       ui.uFocus.value = focusBase; ui.uDof.value = P.dof * 0.5;
       ui.uDome.value.set(P.iTh0, P.iTh1, P.iTwist, P.iR);
       ui.uSpin.value = tm * 0.03;
       I.group.position.set(P.iPX, P.iPY, P.iPZ);
       I.group.rotation.set(P.iRX, 0, 0);
+      const squash = Math.max(0.2, Math.cos(P.iRX));
+      this.irisRing.uniforms.uSquash.value = squash;
+      this.irisGhost.uniforms.uSquash.value = Math.min(1, squash + 0.25);
       this.irisRing.mesh.position.set(P.iPX, P.iPY, P.iPZ);
       this.irisRing.uniforms.uScale.value = P.iR * 1.55;
       this.irisRing.uniforms.uOpacity.value = P.iRing * P.iOp;
       this.irisHalo.mesh.position.set(P.iPX, P.iPY, P.iPZ - 0.5);
-      this.irisHalo.uniforms.uScale.value = P.iR * 1.8;
+      this.irisHalo.uniforms.uScale.value = P.iR * 1.25;
       this.irisHalo.uniforms.uOpacity.value = P.iHalo * P.iOp;
+      this.irisGhost.mesh.visible = P.iGhost > 0.003;
+      this.irisGhost.mesh.position.set(P.iPX, P.iPY - P.iR * 0.15, P.iPZ - 0.2);
+      this.irisGhost.uniforms.uScale.value = P.iR * P.iGhostR;
+      this.irisGhost.uniforms.uOpacity.value = P.iGhost * P.iOp;
     }
     // ── 粒子
     const du = this.dust.uniforms;
@@ -371,7 +472,7 @@ export class Scene {
     const bu = this.bokeh.uniforms;
     this.bokeh.points.visible = P.bokehOp > 0.003;
     bu.uTime.value = tm; bu.uOpacity.value = P.bokehOp; bu.uFocus.value = 10; bu.uDof.value = 0.9;
-    bu.uScrollOff.value.set(-T * 1.4, T * 2.6, 0);
+    bu.uScrollOff.value.set(-T * 1.1, T * 2.2, 0);
     bu.uDrift.value.set(-0.03, 0.05, 0);
 
     // ── 后期

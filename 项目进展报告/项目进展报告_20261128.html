@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumora 进展报告 v2</title>
+<style>
+:root {
+  --c10: #F4F7FB; --c20: #E8EEF6; --c30: #CCDBEB; --c40: #9FBDDA; --c50: #6C9AC4;
+  --c60: #497DAE; --c70: #376392; --c80: #2E5076; --c90: #2B4868; --c100: #263B54;
+  --white: #FFFFFF;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--c10); color: var(--c100); font: 15px/1.65 "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif; }
+header { background: var(--c100); color: var(--white); padding: 28px max(16px, 5vw) 26px; }
+header h1 { margin: 0 0 6px; font-size: clamp(20px, 3vw, 28px); font-weight: 600; }
+header p { margin: 0; color: var(--c30); font-size: 14px; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px max(16px, 4vw) 48px; display: grid; gap: 22px; }
+section { background: var(--white); border: 1px solid var(--c30); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+td code { word-break: break-all; }
+h2 { margin: 0 0 12px; font-size: 17px; color: var(--c90); }
+.lead { font-size: 16px; color: var(--c100); margin: 0; }
+.phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.ph { border: 1px solid var(--c30); border-radius: 10px; padding: 12px; background: var(--c20); }
+.ph b { display: block; font-size: 14px; color: var(--c90); }
+.ph span { font-size: 12.5px; color: var(--c70); }
+.bar { height: 6px; border-radius: 3px; background: var(--c30); margin-top: 8px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--c50), var(--c70)); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.filters button { border: 1px solid var(--c40); background: var(--white); color: var(--c80); border-radius: 999px; padding: 4px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--c90); border-color: var(--c90); color: var(--white); }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { background: #2B4868; color: #FFFFFF; font-weight: 700; text-align: center; vertical-align: middle; padding: 9px 10px; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--c30); vertical-align: top; }
+tbody tr:nth-child(even) td { background: var(--c20); }
+tbody tr:nth-child(odd) td { background: var(--c10); }
+.st { white-space: nowrap; text-align: center; }
+details { border-top: 1px solid var(--c30); padding: 8px 0; }
+details:first-of-type { border-top: 0; }
+summary { cursor: pointer; font-weight: 600; color: var(--c80); }
+details p { margin: 6px 0 0; color: var(--c100); font-size: 14px; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 2px solid var(--c40); display: grid; gap: 12px; }
+.timeline li { position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -25px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--c60); border: 2px solid var(--white); }
+.timeline time { font-size: 12.5px; color: var(--c60); }
+code { background: var(--c20); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lumora Filaments · 项目进展报告</h1>
+  <p>2026-11-28 · v2 · 按反馈补做 3D 激光粒子墙并逐帧复核修复 12 处细节</p>
+</header>
+<main>
+  <section>
+    <h2>一句话结论</h2>
+    <p class="lead">按用户反馈补做了 3–5 秒的“3D 激光粒子墙”，并把全片 33 个时间点与原视频逐帧并排复核，修复了 12 处不到位的细节；三套色系、手机端与直接双击打开均回归通过。</p>
+  </section>
+
+  <section>
+    <h2>阶段进度总览</h2>
+    <div class="phases">
+      <div class="ph"><b>视频拆解</b><span>10 个场景 · 取色 · 字号</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>WebGL 场景</b><span>光纤 / 软管 / 虹膜</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>界面与文字动效</b><span>乱码解码 / 仪表盘</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>三套色系</b><span>原版紫 / Loyel / 极光绿</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>真实乐器 BGM</b><span>VSCO 2 CE · CC0</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>v2 逐帧修复</b><span>激光墙 + 12 处细节</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>真机反馈</b><span>等待用户观看 v2</span><div class="bar"><i style="width:10%"></i></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>任务清单</h2>
+    <div class="filters" role="group" aria-label="筛选任务">
+      <button type="button" data-f="all" aria-pressed="true">全部</button>
+      <button type="button" data-f="done" aria-pressed="false">已完成</button>
+      <button type="button" data-f="todo" aria-pressed="false">待办</button>
+    </div>
+    <p style="margin:0 0 8px;font-size:13px;color:var(--c70)">点击上方按钮筛选；表中“状态”列为当前状态。</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>状态</th><th>事项</th><th>说明</th></tr></thead>
+        <tbody id="tasks">
+          <tr data-s="done"><td class="st">✅</td><td>3D 激光粒子墙（3–5 s）</td><td>平行激光立面 + 立面光点 + 光珠飞向观众成散景；光纤在墙面截断并弯入</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>首屏光纤形态与色彩</td><td>上下两大瓣、近景蓝色簇、更饱和；保色相色调映射；散景光斑</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>文案节奏</td><td>One Platform 原地乱码出现；首屏停留更久；Solution 段缩短</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>Problem 屏</td><td>旧光纤扇缩小退到左上失焦；新光束从节点短→长射出</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>X → 软管</td><td>X 收成光带再收成细线；软管整条出现，小鼓包长成大环；镜头推向 V 形弯</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>虹膜与仪表盘</td><td>倾斜小光环 → 火冠 + 玻璃球轮廓 → 正面；仪表盘按实测轨迹停在 24%</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>回归测试</td><td>三套色系、手机 390×844、file:// 音频回退、入场门到页尾完整滚动，无控制台报错</td></tr>
+          <tr data-s="todo"><td class="st">⏳</td><td>真机观看 v2</td><td>指出仍有差距的画面，再针对性微调</td></tr>
+          <tr data-s="todo"><td class="st">⏳</td><td>真机帧率确认</td><td>v2 增加了光纤系统，需在真实 GPU 上确认流畅度</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>决策时间线</h2>
+    <ol class="timeline">
+      <li><time>2026-11-21</time><div>v1：品牌虚构为 Lumora；默认原版紫；真实乐器采样 BGM；入场门解锁声音。</div></li>
+      <li><time>2026-11-28</time><div>激光墙单独做成一套光纤系统（平行激光 + 光珠），首屏光纤只在墙面截断并插入。</div></li>
+      <li><time>2026-11-28</time><div>软管改为两组逐帧描点形态的插值（与视频一致：整条出现、环从小鼓包长大）。</div></li>
+      <li><time>2026-11-28</time><div>仪表盘按视频实测轨迹升起，最终停在约 24% 高度。</div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>风险与待确认</h2>
+    <details open><summary>真机帧率【待确认】</summary><p>v2 增加了激光墙、残影扇与更密的虹膜光纤；云端只有软件渲染，无法实测 GPU 帧率。页面已内置自动降画质（平均帧时间超过 26 ms 时降低像素比）。</p></details>
+    <details><summary>连续运镜只能近似</summary><p>原视频是连续的 3D 运镜，个别过渡（如 17.8 s 冲入软管）只能按关键帧近似，可按反馈继续调 <code>src/scene/timeline.js</code>。</p></details>
+  </section>
+
+  <section>
+    <h2>关键文件</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>文件</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td><code>dist/index.html</code></td><td>成品单文件（与 <code>dist/audio/bgm.mp3</code> 同放即可双击打开）</td></tr>
+          <tr><td><code>src/scene/timeline.js</code></td><td>滚动关键帧，调节奏与构图的主要入口</td></tr>
+          <tr><td><code>src/themes.js</code></td><td>三套色系定义</td></tr>
+          <tr><td><code>tools/music/compose_bgm.py</code></td><td>BGM 编排脚本</td></tr>
+          <tr><td><code>README.md</code></td><td>使用说明与场景对照</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+document.querySelectorAll('.filters button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.filters button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    var f = b.dataset.f;
+    document.querySelectorAll('#tasks tr').forEach(function (r) { r.hidden = !(f === 'all' || r.dataset.s === f); });
+  });
+});
+</script>
+</body>
+</html>
