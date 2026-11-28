@@ -41,7 +41,10 @@ async function emit(page, result) {
   const js = result.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
   const css = (await Promise.all(page.css.map((f) => readFile(f, 'utf8')))).join('\n');
   const src = await readFile(page.html, 'utf8');
-  const base = src.replace('/*__CSS__*/', () => css).replace('/*__JS__*/', () => js);
+  let base = src.replace('/*__CSS__*/', () => css).replace('/*__JS__*/', () => js);
+  base = base
+    // 构建标记：桌面应用据此判断“新版本第一次打开”
+    .replace('<meta name="theme-color"', () => `<meta name="lumora-build" content="${new Date().toISOString().slice(0, 16)}">\n<meta name="theme-color"`);
   const html = page.standalone ? page.standalone(base) : base;
   await mkdir(page.out, { recursive: true });
   await writeFile(`${page.out}/index.html`, html);

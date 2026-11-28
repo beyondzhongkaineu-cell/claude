@@ -353,6 +353,9 @@ time { font-size: 8.5px; color: var(--text-3); }
 .dock-tour[aria-pressed='true'] .ic-play { display: none; }
 .dock-tour[aria-pressed='true'] .ic-pause { display: inline; color: var(--accent); }
 .dock-install { letter-spacing: .04em; font-size: 11px; color: var(--text); background: var(--accent-soft); }
+.dock-app { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px 0 10px; border-radius: 999px; border: 0; cursor: pointer; background: var(--accent-soft); color: var(--text); font-size: 10px; letter-spacing: .14em; font-weight: 600; }
+.dock-app:hover { background: rgba(255,255,255,.13); }
+.dock-app svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.4; }
 .dock button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ───────── Claude 桌面应用窗口 ───────── */

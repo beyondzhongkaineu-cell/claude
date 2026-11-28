@@ -189,7 +189,7 @@ async function runInApp(desktop, api, ctl) {
   const platform = await desktop.os.platform().catch(() => '');
   if (platform === 'darwin') root.classList.add('is-mac-app');
 
-  desktop.app.dock.setIcon(drawAppIcon(api.kind)).catch(() => {});
+  const iconP = desktop.app.dock.setIcon(drawAppIcon(api.kind)).catch(() => null);
   desktop.window.setOptions(WIN_OPTIONS).catch(() => {});
   // 第一次打开时给一个合适的窗口尺寸（只移动/缩放，不会重载页面）
   if (lsGet('lumora-app-placed') !== '1') {
@@ -286,13 +286,18 @@ async function runInApp(desktop, api, ctl) {
     { role: 'windowMenu' },
   ]);
 
+  const trayLabel = platform === 'win32' ? '在系统托盘显示图标' : '在菜单栏显示图标';
+  const keyLabel = platform === 'win32' ? '全局快捷键 Alt+Shift+M 开关音乐' : '全局快捷键 ⌥⇧M 开关音乐';
   const contextMenu = () => clean([
-    ...themeItems().map(({ accelerator, ...it }) => it),
-    { type: 'separator' },
+    { label: '色系', submenu: themeItems().map(({ accelerator, ...it }) => it) },
     ...playItems(false),
+    { label: '跳到章节', submenu: sectionItems() },
     { type: 'separator' },
-    { label: '在菜单栏显示图标', type: 'checkbox', checked: state.tray, click: () => toggleFeature('tray') },
-    { label: '全局快捷键 ⌥⇧M 开关音乐', type: 'checkbox', checked: state.shortcut, click: () => toggleFeature('shortcut') },
+    { label: trayLabel, type: 'checkbox', checked: state.tray, click: () => toggleFeature('tray') },
+    { label: keyLabel, type: 'checkbox', checked: state.shortcut, click: () => toggleFeature('shortcut') },
+    { label: '权限设置…', click: () => desktop.permissions.manage().catch(() => api.showTip('请从应用菜单的 Permissions 打开')) },
+    { type: 'separator' },
+    { label: api.otherApp.label, href: api.otherApp.url },
   ]);
 
   let pending = 0;
@@ -308,6 +313,35 @@ async function runInApp(desktop, api, ctl) {
     e.preventDefault();
     desktop.Menu.popup(contextMenu()).catch(() => {});
   });
+
+  // 应用窗口专属的「APP」按钮：Windows 没有顶部菜单栏，这是最直观的入口
+  const dock = api.dock;
+  const sep = document.createElement('span');
+  sep.className = 'dock-sep';
+  sep.setAttribute('aria-hidden', 'true');
+  const appBtn = document.createElement('button');
+  appBtn.type = 'button';
+  appBtn.className = 'dock-app';
+  appBtn.title = '应用菜单（也可在窗口任意处右键）';
+  appBtn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="9" width="4.5" height="4.5" rx="1.2"/></svg><span>APP</span>';
+  appBtn.addEventListener('click', () => { desktop.Menu.popup(contextMenu()).catch(() => {}); });
+  dock.insertBefore(sep, dock.querySelector('.dock-tip'));
+  dock.insertBefore(appBtn, dock.querySelector('.dock-tip'));
+
+  // 每个新版本第一次以应用打开时提示一次（等右下角工具条出现后再显示）
+  const ver = document.querySelector('meta[name="lumora-build"]')?.content || 'v';
+  if (lsGet(`lumora-app-welcome-${api.kind}`) !== ver) {
+    const icon = await iconP;
+    const iconMsg = icon && icon.written ? '应用图标已更新' : '新图标会在重新安装后生效';
+    const wait = () => {
+      if (!dock.classList.contains('on')) { setTimeout(wait, 500); return; }
+      setTimeout(() => {
+        api.showTip(`桌面应用模式 · ${iconMsg}<small>点 APP 按钮或右键打开应用菜单</small>`);
+        lsSet(`lumora-app-welcome-${api.kind}`, ver);
+      }, 600);
+    };
+    wait();
+  }
 
   // 上次开着、且仍有授权的功能自动恢复（需要询问的不在加载时弹窗）
   const perms = await desktop.permissions.state().catch(() => null);
