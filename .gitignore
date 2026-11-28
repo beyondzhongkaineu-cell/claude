@@ -5,3 +5,6 @@ __pycache__/
 _to_delete/
 # 对话记录只存本地，不上传（交接规范 §10.5）
 对话记录/
+
+# 渲染出的视频体积大，不进 git（脚本在 last-invention/tools/video/）
+last-invention/video/*.mp4
