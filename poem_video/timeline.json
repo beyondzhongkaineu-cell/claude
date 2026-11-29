@@ -1,0 +1,49 @@
+{
+  "_note": "画面与配乐共用的时间表（秒）。80 BPM，一拍 0.75 s，一小节 3 s。改动后需重新生成配乐并重渲染。",
+  "bpm": 80,
+  "beat": 0.75,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "duration": 75.5,
+  "title": "杏林春暖",
+  "subtitle": "藏头诗 · 赠王永胜医生",
+  "intro": { "start": 0.0, "titleIn": 1.5, "subIn": 3.0, "titleOut": 4.6 },
+  "lines": [
+    { "text": "肉骨回春道艺贤", "start": 6.0 },
+    { "text": "宝壶悬处杏林妍", "start": 12.0 },
+    { "text": "迷疴妙手化云烟", "start": 18.0 },
+    { "text": "人羡王君俊逸翩", "start": 24.0 },
+    { "text": "又钦永胜美名传", "start": 30.0 },
+    { "text": "可夸潇洒玉堂仙", "start": 36.0 },
+    { "text": "爱满仁心济世间", "start": 42.0 }
+  ],
+  "lineDur": 6.0,
+  "charBeats": [0, 0.5, 1.5, 2.0, 3.0, 3.5, 4.0],
+  "finale": {
+    "scrollIn": 48.0,
+    "heads": [49.5, 50.25, 51.0, 51.75, 52.5, 53.25, 54.0],
+    "flyStart": 54.0,
+    "flyEnd": 55.5,
+    "motif": [57.0, 57.375, 57.75, 58.125, 58.5, 58.875, 59.25]
+  },
+  "transition": {
+    "start": 60.0,
+    "dissolveEnd": 61.5,
+    "ripples": [61.5, 62.25, 63.0],
+    "boStart": 63.5,
+    "boEnd": 66.0
+  },
+  "outro": {
+    "hit": 66.0,
+    "seal": 67.5,
+    "caption": 68.25,
+    "caption2": 69.75,
+    "chime": 72.0,
+    "fadeStart": 73.6,
+    "end": 75.5
+  },
+  "captionText": "博爱之谓仁 —— 韩愈《原道》",
+  "caption2Text": "谨以此诗 · 赠王永胜医生",
+  "sealText": "仁心"
+}
