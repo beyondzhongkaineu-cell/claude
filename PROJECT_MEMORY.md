@@ -14,7 +14,8 @@
 ## 当前阶段
 **第 4 轮（《蓝焰》短片）✅ 已完成（2026-11-29）**：72 秒短片《蓝焰 BLUE FLAME》，我的回答是“清醒地热爱，勇敢地燃烧”（看清 · 接纳 · 燃烧 · 照亮）。配乐 D 小调 → D 大调、120 BPM，全部来自 VSCO 2 CE 真实乐手录音；画面为粒子 / 体积光 / 剪影，全片只经过“黑 → Loyel 十档 → 白”的色调映射。已交付：
 - 高清版 `video/蓝焰_BlueFlame_高清版_1080p_20261129.mp4`：1920×1080（2.35:1 遮幅）、30 fps、H.264 约 8.2 Mbps、AAC 320 kbps、77.1 MB；
-- 社交版 `video/蓝焰_BlueFlame_社交版_竖屏720p_20261129.mp4`：720×1280 竖屏、30 fps、H.264 两遍编码约 1.6 Mbps、AAC 128 kbps、15.8 MB。
+- 社交版 `video/蓝焰_BlueFlame_社交版_竖屏720p_20261129.mp4`：720×1280 竖屏、30 fps、H.264 两遍编码约 1.6 Mbps、AAC 128 kbps、15.8 MB；
+- 社交横屏版（2026-11-29 用户追加）`video/蓝焰_BlueFlame_社交版_横屏1080p_20261129.mp4`：1920×1080、30 fps、H.264 两遍编码约 3.4 Mbps、AAC 192 kbps、32.7 MB，与高清版同一渲染，只是码率更低。
 两版均 72.0 秒、−13 LUFS，音画从 0 秒对齐；已逐秒抽帧核查连贯性。等待用户观看与试听反馈。
 
 
@@ -84,7 +85,7 @@
 ## 关键文件地图
 | 文件 | 作用 |
 | --- | --- |
-| `video/蓝焰_BlueFlame_高清版_1080p_20261129.mp4` · `video/蓝焰_BlueFlame_社交版_竖屏720p_20261129.mp4` | 第 4 轮成片 |
+| `video/蓝焰_BlueFlame_高清版_1080p_20261129.mp4` · `video/蓝焰_BlueFlame_社交版_竖屏720p_20261129.mp4` · `video/蓝焰_BlueFlame_社交版_横屏1080p_20261129.mp4` | 第 4 轮成片（高清 / 竖屏社交 / 横屏社交） |
 | `film/`（`README.md` 有分镜表与重做命令） | 《蓝焰》画面引擎、逐帧渲染（`render.mjs`）与压制（`encode.sh`） |
 | `tools/music/compose_blueflame_bgm.py` | 《蓝焰》配乐编排；同时导出画面卡点用的 `film/events.json` |
 | 在线预览 https://claude.ai/artifact/1YofMaEkEXqeJMpbxuvt18 | 光纤版，私有链接（用户本人可开；分享需在页面 Share 菜单授权） |
