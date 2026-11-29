@@ -626,6 +626,26 @@ def convolve(x, ir):
     return out
 
 
+def true_peak_limit(x, ceiling_db=-2.0, look=0.004, release=0.12):
+    from scipy.ndimage import minimum_filter1d
+    up = np.abs(resample_poly(x, 4, 1, axis=0)).max(axis=1)
+    n = len(x)
+    up = up[:n * 4].reshape(-1, 4).max(axis=1) if len(up) >= n * 4 else np.pad(up, (0, n * 4 - len(up))).reshape(-1, 4).max(axis=1)
+    pk = np.maximum(np.abs(x).max(axis=1), up)
+    g = np.minimum(1.0, db(ceiling_db) / np.maximum(pk, 1e-9))
+    L = max(2, int(look * SR))
+    g = minimum_filter1d(g, size=2 * L + 1)
+    g = np.convolve(g, np.ones(L) / L, mode='same')
+    r = math.exp(-1.0 / (release * SR))
+    out = np.empty_like(g)
+    cur = 1.0
+    for i in range(len(g)):
+        v = g[i]
+        cur = v if v < cur else cur + (v - cur) * (1 - r)
+        out[i] = cur
+    return (x * out[:, None]).astype(np.float32)
+
+
 def main():
     global VC, VS, B
     VC, VS, out_dir = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -681,16 +701,14 @@ def main():
     except Exception:
         lufs = 20 * math.log10(float(np.sqrt((mix ** 2).mean())) + 1e-9) - 0.7
     target = -14.0
-    mix *= db(target - lufs)
-    ceiling = db(-1.2)
-    over = np.abs(mix) > ceiling * 0.7
-    mix = np.where(over, np.sign(mix) * (ceiling * 0.7 + (ceiling * 0.3) * np.tanh((np.abs(mix) - ceiling * 0.7) / (ceiling * 0.3))), mix)
-    mix = mix.astype(np.float32)
-    try:
-        lufs2 = meter.integrated_loudness(mix.astype(np.float64))
-    except Exception:
-        lufs2 = float('nan')
-    print(f'loudness before {lufs:.1f} LUFS → after {lufs2:.1f} LUFS, peak {20 * math.log10(np.abs(mix).max()):.2f} dBFS')
+    # 前瞻式真峰值限幅（增益包络平滑变化，不做波形削顶）；AAC 编码会再抬高约 1–2 dB，故天花板取 -2 dBTP
+    for it in range(3):
+        mix = (mix * db(target - lufs)).astype(np.float32)
+        mix = true_peak_limit(mix, ceiling_db=-2.0)
+        lufs = meter.integrated_loudness(mix.astype(np.float64))
+    up = resample_poly(mix, 4, 1, axis=0)
+    tp = 20 * math.log10(float(np.abs(up).max()) + 1e-12)
+    print(f'loudness {lufs:.1f} LUFS, true peak {tp:.2f} dBTP')
     sf.write(os.path.join(out_dir, 'bgm_master.wav'), mix, SR, subtype='PCM_24')
 
     # 每帧律动数据：整体响度（RMS，0..1）+ 古筝起音强度

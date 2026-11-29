@@ -13,10 +13,12 @@ ffmpeg -y -loglevel error -f concat -safe 0 -i "$LIST" -c copy "$MASTER"
 HD="$OUT/藏头诗_肉宝迷人又可爱_高清版_1080x1920_${D}.mp4"
 SM="$OUT/藏头诗_肉宝迷人又可爱_社交媒体版_720x1280_${D}.mp4"
 
-# 高清版：H.264 High 1080×1920 30fps，AAC 320k；aq-mode 3 保护暗部渐变
+# 高清版：H.264 High 1080×1920 30fps，两遍编码 9 Mbps（成品约 88 MB，保证 < 100 MB 可推送到 GitHub），AAC 320k；aq-mode 3 保护暗部渐变
+ffmpeg -y -loglevel error -i "$MASTER" -c:v libx264 -preset slow -b:v 9000k -maxrate 14M -bufsize 20M -profile:v high -level 4.2 -pix_fmt yuv420p \
+  -x264-params "aq-mode=3:aq-strength=0.9:deblock=-1,-1" -pass 1 -passlogfile "$SEG/x264hd" -an -f mp4 /dev/null
 ffmpeg -y -loglevel error -i "$MASTER" -i "$WAV" -map 0:v -map 1:a \
-  -c:v libx264 -preset slow -crf 17 -maxrate 11M -bufsize 22M -profile:v high -level 4.2 -pix_fmt yuv420p \
-  -x264-params "aq-mode=3:aq-strength=0.9:deblock=-1,-1" \
+  -c:v libx264 -preset slow -b:v 9000k -maxrate 14M -bufsize 20M -profile:v high -level 4.2 -pix_fmt yuv420p \
+  -x264-params "aq-mode=3:aq-strength=0.9:deblock=-1,-1" -pass 2 -passlogfile "$SEG/x264hd" \
   -color_primaries bt709 -color_trc bt709 -colorspace bt709 \
   -c:a aac -b:a 320k -ar 48000 -shortest -movflags +faststart \
   -metadata title="杏林春暖 · 藏头诗「肉宝迷人又可爱」" "$HD"

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目进展报告 2026-11-29</title>
+<style>
+  :root { --l10:#F4F7FB; --l20:#E8EEF6; --l30:#CCDBEB; --l40:#9FBDDA; --l50:#6C9AC4; --l60:#497DAE; --l70:#376392; --l80:#2E5076; --l90:#2B4868; --l100:#263B54; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--l10); color: var(--l100); font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; line-height: 1.65; }
+  header { background: var(--l100); color: #fff; padding: 22px 16px; }
+  header h1 { margin: 0 0 4px; font-size: 22px; }
+  header p { margin: 0; color: var(--l30); font-size: 14px; }
+  main { max-width: 920px; margin: 0 auto; padding: 16px; }
+  .card { background: #fff; border: 1px solid var(--l30); border-radius: 10px; padding: 14px 16px; margin: 14px 0; }
+  h2 { font-size: 17px; margin: 0 0 10px; color: var(--l90); }
+  .lead { font-size: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { background: var(--l90); color: #fff; font-weight: bold; text-align: center; vertical-align: middle; padding: 8px 6px; }
+  td { border: 1px solid var(--l30); padding: 7px 8px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--l20); }
+  tr:nth-child(odd) td { background: var(--l10); }
+  .scroll { overflow-x: auto; }
+  .bar { display: flex; height: 34px; border-radius: 6px; overflow: hidden; border: 1px solid var(--l30); }
+  .bar div { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; white-space: nowrap; overflow: hidden; cursor: pointer; border-right: 1px solid rgba(255,255,255,.35); }
+  .bar div:last-child { border-right: 0; }
+  #seginfo { margin-top: 8px; font-size: 14px; min-height: 3em; }
+  .filters button { border: 1px solid var(--l40); background: var(--l20); color: var(--l100); border-radius: 14px; padding: 4px 12px; margin: 0 6px 8px 0; cursor: pointer; font-size: 13px; }
+  .filters button.on { background: var(--l70); color: #fff; border-color: var(--l70); }
+  ul { padding-left: 20px; margin: 6px 0; }
+  details summary { cursor: pointer; font-weight: bold; color: var(--l90); }
+  code { background: var(--l20); padding: 1px 5px; border-radius: 4px; font-size: 13px; word-break: break-all; }
+  .tag { display: inline-block; font-size: 12px; padding: 0 8px; border-radius: 10px; background: var(--l20); border: 1px solid var(--l30); }
+</style>
+</head>
+<body>
+<header>
+  <h1>项目进展报告 · 2026-11-29</h1>
+  <p>子项目：藏头诗视频《杏林春暖》·「肉宝迷人又可爱」→「博爱」</p>
+</header>
+<main>
+  <div class="card lead"><b>一句话结论：</b>高清版（1080×1920，88.3 MB）与社交媒体版（720×1280，14.1 MB）两个竖屏成品已生成、核查并推送；配乐全部来自真实乐器录音；结尾“肉宝迷人又可爱”化光汇入“爱”，终点落在“博爱”。</div>
+
+  <div class="card">
+    <h2>分镜总览（点按色块看详情）</h2>
+    <div class="bar" id="bar"></div>
+    <div id="seginfo">点按上方色块查看该段的画面与配乐。</div>
+  </div>
+
+  <div class="card">
+    <h2>任务清单</h2>
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">全部</button><button data-f="done">✅ 已完成</button><button data-f="todo">⏳ 待办</button>
+    </div>
+    <div class="scroll"><table id="tasks"><thead><tr><th>状态</th><th>事项</th><th>结果</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <details open><summary>决策记录</summary>
+      <ul>
+        <li>竖屏 9:16，手机优先；两版同一画面，社交版缩到 720×1280 并两遍编码控制体积。</li>
+        <li>底色用 Loyel 深蓝系水墨夜景，金色与杏花粉作语义点缀（用户授权风格自定）。</li>
+        <li>主奏用 VCSL 的 Đàn Tranh（筝族、五声定弦，含刮奏、摇指、揉弦）；找不到可用的古筝本体 CC0 采样。</li>
+        <li>“博爱”依据韩愈《原道》“博爱之谓仁”，与末句“爱满仁心”相接；印章文字为「仁心」。</li>
+        <li>高清版两遍编码到 9 Mbps，控制在 100 MB 以内，才能推送到 GitHub。</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="card">
+    <details><summary>风险与待确认</summary>
+      <ul>
+        <li>云端无法试听：配乐只做了频谱、响度、真峰值、起音对齐等客观检查，听感以用户试听为准。</li>
+        <li>视频含王永胜医生姓名，公开发布前请确认本人同意。</li>
+        <li>主奏为越南筝，与古筝同族、音色相近，但不是古筝本身。</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>关键文件</h2>
+    <div class="scroll"><table><thead><tr><th>文件</th><th>作用</th></tr></thead><tbody>
+      <tr><td><code>video/藏头诗_肉宝迷人又可爱_高清版_1080x1920_20261129.mp4</code></td><td>高清版成品，H.264 + AAC 320k</td></tr>
+      <tr><td><code>video/藏头诗_肉宝迷人又可爱_社交媒体版_720x1280_20261129.mp4</code></td><td>社交媒体小体积版，AAC 128k</td></tr>
+      <tr><td><code>poem_video/timeline.json</code></td><td>画面与配乐共用的时间表</td></tr>
+      <tr><td><code>poem_video/music/compose.py</code></td><td>真实乐器配乐编排与母带</td></tr>
+      <tr><td><code>poem_video/render/</code></td><td>WebGL 水墨 + Canvas 书法渲染器、截图与逐帧渲染脚本</td></tr>
+      <tr><td><code>poem_video/README.md</code></td><td>分镜表与重新生成步骤</td></tr>
+    </tbody></table></div>
+  </div>
+</main>
+<script>
+  const SEG = [
+    ['片头', 6, '#263B54', '月夜群山自雾中升起，标题「杏林春暖」｜远锣、风铃、古筝慢刮奏'],
+    ['肉骨回春', 6, '#2E5076', '墨枝生长、杏花逐朵开放｜古筝上行，字随音出'],
+    ['宝壶悬处', 6, '#376392', '金线勾出葫芦，药香光点；远山开满杏花｜手铃、风铃'],
+    ['迷疴妙手', 6, '#2B4868', '病气笼罩，金笔一扫化作白云｜弦乐震音、刮奏、摇指'],
+    ['人羡王君', 6, '#497DAE', '丹顶鹤掠过明月｜长笛应答、按滑音'],
+    ['又钦永胜', 6, '#376392', '以“永胜”为圆心的光环与群山灯火｜手铃回声'],
+    ['可夸潇洒', 6, '#2E5076', '玉堂楼阁与祥云｜长笛高音、弓擦吊镲'],
+    ['爱满仁心', 6, '#6C9AC4', '破晓日出、暖光升起｜全奏高潮'],
+    ['全诗成卷', 6, '#2B4868', '卷轴展开，句首七字逐一点亮｜钟琴上行七音'],
+    ['肉宝迷人又可爱', 6, '#376392', '七字飞成一列、俏皮弹跳｜拨弦+钟琴+木块动机'],
+    ['化光凝“博”', 6, '#497DAE', '六字化光入“爱”，光环漫开，光点凝成“博”｜渐强、定音鼓滚奏'],
+    ['博爱', 9.5, '#263B54', '博爱落定、印章「仁心」、题字｜锣、全奏 B 和弦、长笛收束'],
+  ];
+  const bar = document.getElementById('bar'), info = document.getElementById('seginfo');
+  let t = 0;
+  SEG.forEach(([name, d, c, desc]) => {
+    const el = document.createElement('div');
+    el.style.flex = d; el.style.background = c; el.textContent = name; el.title = name;
+    const t0 = t; t += d;
+    el.onclick = () => { info.innerHTML = `<b>${name}</b>（${t0}–${t0 + d} s）<br>${desc}`; };
+    bar.appendChild(el);
+  });
+  const TASKS = [
+    ['done', '分镜与共用时间表', '75.5 s，80 BPM'],
+    ['done', '真实乐器配乐', '−14 LUFS，真峰值 ≤ −1 dBTP'],
+    ['done', '水墨渲染器与全部场景', '每帧为时间的纯函数，可并行'],
+    ['done', '逐帧渲染 + 编码两版', '高清 88.3 MB / 社交 14.1 MB'],
+    ['done', '音画同步核查', '49 字起音偏差中位数 4 ms'],
+    ['todo', '用户真机观看试听反馈', '节奏、音量、结尾过渡'],
+    ['todo', '可选：横屏 16:9 版', '用户点头再做'],
+  ];
+  const tb = document.querySelector('#tasks tbody');
+  function render(f) {
+    tb.innerHTML = '';
+    TASKS.filter((r) => f === 'all' || r[0] === f).forEach((r) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td><span class="tag">${r[0] === 'done' ? '✅ 已完成' : '⏳ 待办'}</span></td><td>${r[1]}</td><td>${r[2]}</td>`;
+      tb.appendChild(tr);
+    });
+  }
+  document.querySelectorAll('#filters button').forEach((b) => b.onclick = () => {
+    document.querySelectorAll('#filters button').forEach((x) => x.classList.remove('on'));
+    b.classList.add('on'); render(b.dataset.f);
+  });
+  render('all');
+</script>
+</body>
+</html>
