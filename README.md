@@ -1,6 +1,8 @@
-# Lumora · 光纤版 Filaments ＋ 神经元版 Neural
+# Lumora · 光纤版 Filaments ＋ 神经元版 Neural ＋ 短片《蓝焰》
 
 本仓库有两个页面：**光纤版**（`dist/index.html`，第 1–2 轮，复刻参考录屏）与 **神经元版**（`dist/neuro/index.html`，第 3 轮新增，把光纤换成神经元）。两者共用同一套滚动运镜与三套色系。
+
+> **第 4 轮新增：短片《蓝焰 BLUE FLAME》**（72 秒）——以“人该以怎样的态度面对生活”为题，回答是“清醒地热爱，勇敢地燃烧”。成片在 `video/蓝焰_BlueFlame_高清版_1080p_20261129.mp4`（横屏 1080p）与 `video/蓝焰_BlueFlame_社交版_竖屏720p_20261129.mp4`（竖屏 720p，15.8 MB）；分镜、制作与重做方法见 [`film/README.md`](film/README.md)。
 
 ## 光纤版 · Lumora Filaments
 
