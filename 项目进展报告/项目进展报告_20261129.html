@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蓝焰短片进展报告</title>
+<style>
+:root {
+  --c10: #F4F7FB; --c20: #E8EEF6; --c30: #CCDBEB; --c40: #9FBDDA; --c50: #6C9AC4;
+  --c60: #497DAE; --c70: #376392; --c80: #2E5076; --c90: #2B4868; --c100: #263B54;
+  --white: #FFFFFF;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--c10); color: var(--c100); font: 15px/1.65 "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif; }
+header { background: var(--c100); color: var(--white); padding: 28px max(16px, 5vw) 26px; }
+header h1 { margin: 0 0 6px; font-size: clamp(20px, 3vw, 28px); font-weight: 600; }
+header p { margin: 0; color: var(--c30); font-size: 14px; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px max(16px, 4vw) 48px; display: grid; gap: 22px; }
+section { background: var(--white); border: 1px solid var(--c30); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+h2 { margin: 0 0 12px; font-size: 17px; color: var(--c90); }
+.lead { font-size: 16px; margin: 0; }
+.answer { font-size: clamp(20px, 3.4vw, 28px); font-weight: 700; color: var(--c90); margin: 6px 0 4px; letter-spacing: 0.08em; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
+.step { border: 1px solid var(--c30); border-radius: 10px; padding: 12px; background: var(--c20); }
+.step b { display: block; color: var(--c90); font-size: 15px; }
+.step span { font-size: 13px; color: var(--c70); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.filters button { border: 1px solid var(--c40); background: var(--white); color: var(--c80); border-radius: 999px; padding: 4px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--c90); border-color: var(--c90); color: var(--white); }
+.filters button:focus-visible { outline: 2px solid var(--c60); outline-offset: 2px; }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { background: #2B4868; color: #FFFFFF; font-weight: 700; text-align: center; vertical-align: middle; padding: 9px 10px; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--c30); vertical-align: top; }
+tbody tr:nth-child(even) td { background: var(--c20); }
+tbody tr:nth-child(odd) td { background: var(--c10); }
+td code { word-break: break-all; }
+.tnum { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar { position: relative; height: 34px; border-radius: 8px; overflow: hidden; display: flex; border: 1px solid var(--c30); }
+.bar div { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--white); white-space: nowrap; overflow: hidden; cursor: pointer; }
+.bar div:hover, .bar div:focus-visible { filter: brightness(1.12); outline: none; }
+.seg-info { margin-top: 10px; font-size: 14px; min-height: 3.2em; color: var(--c100); }
+details { border-top: 1px solid var(--c30); padding: 8px 0; }
+details:first-of-type { border-top: 0; }
+summary { cursor: pointer; font-weight: 600; color: var(--c80); }
+details p { margin: 6px 0 0; font-size: 14px; }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--c20); border: 1px solid var(--c40); color: var(--c80); font-size: 12px; }
+@media (max-width: 560px) { .bar div span { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>项目进展报告 · 2026-11-29 · 第 4 轮《蓝焰 BLUE FLAME》</h1>
+  <p>以“人该以怎样的态度面对生活”为题的 72 秒粒子 / 光 / 影短片 · 真实乐器配乐 · 高清版与社交版</p>
+</header>
+<main>
+  <section>
+    <h2>一句话结论</h2>
+    <p class="lead">我的回答是：</p>
+    <p class="answer">清醒地热爱，勇敢地燃烧</p>
+    <p class="lead">分四步展开，并用“温度越高，光越偏蓝”把 Loyel 渐变蓝变成立意的一部分：清醒不是冷却，是燃烧得更彻底。</p>
+    <div class="steps">
+      <div class="step"><b>看清</b><span>生活从不承诺什么</span></div>
+      <div class="step"><b>接纳</b><span>会被吹散、会坠落——那又怎样</span></div>
+      <div class="step"><b>燃烧</b><span>烧得越烈，光越蓝</span></div>
+      <div class="step"><b>照亮</b><span>点亮另一束，直到群星满天</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>全片结构（点击色块查看）</h2>
+    <div class="bar" id="bar" role="list"></div>
+    <div class="seg-info" id="segInfo" aria-live="polite">点一个段落，查看画面、文案与配乐。</div>
+  </section>
+
+  <section>
+    <h2>交付文件</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>版本</th><th>规格</th><th>大小</th><th>文件</th></tr></thead>
+      <tbody>
+        <tr><td>高清版</td><td>1920×1080 横屏（2.35:1 遮幅）· 30 fps · H.264 High · AAC 320 kbps</td><td class="tnum">__HDSIZE__</td><td><code>video/蓝焰_BlueFlame_高清版_1080p_20261129.mp4</code></td></tr>
+        <tr><td>社交版</td><td>720×1280 竖屏 · 30 fps · H.264 两遍编码 · AAC 128 kbps</td><td class="tnum">__SOSIZE__</td><td><code>video/蓝焰_BlueFlame_社交版_竖屏720p_20261129.mp4</code></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>任务清单</h2>
+    <div class="filters" role="group" aria-label="筛选">
+      <button type="button" data-f="all" aria-pressed="true">全部</button>
+      <button type="button" data-f="done" aria-pressed="false">已完成</button>
+      <button type="button" data-f="todo" aria-pressed="false">待确认</button>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>状态</th><th>事项</th><th>说明</th></tr></thead>
+      <tbody id="tasks"></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>决策与风险</h2>
+    <details open><summary>为什么用蓝色表现“燃烧”</summary><p>默认配色是 Loyel 渐变蓝；物理上，热辐射的峰值波长随温度升高向短波移动（维恩位移定律），最炽热的恒星呈蓝白色。全片只经过一张“黑 → Loyel 十档 → 白”的色调映射表取色，不会出现色板外的蓝。</p></details>
+    <details><summary>为什么配乐“真实”</summary><p>每个音都来自 VSCO 2 CE（CC0）的真实乐手录音，按乐谱放到时间轴上；同一声部叠 2–3 个不同录音并错开几毫秒形成齐奏厚度。只有混响、压缩、限幅等常规混音处理，没有任何振荡器合成音色。</p></details>
+    <details><summary>【待确认】听感与平台二压</summary><p>云端无法试听，已做信号分析（逐小节响度、和声、频谱，整体 −13 LUFS，真峰值 −1.2 dBFS）。社交平台会再压缩一次，粒子密集段可能出现轻微块状感。</p></details>
+  </section>
+</main>
+<script>
+const SEGS = [
+  { t: '0–8 s', w: 8, c: '#263B54', name: '寂静', d: '一束光里的微尘聚成问题：人，该以怎样的态度面对生活？', m: '低音持续音、钢琴主题、心跳' },
+  { t: '8–16 s', w: 8, c: '#2B4868', name: '看清', d: '微尘被点燃成蓝色火种；三束侧光与叶片阴影：风暴 · 失去 · 长夜', m: '弦乐断奏固定音型、民族大鼓、三连重击' },
+  { t: '16–24 s', w: 8, c: '#2E5076', name: '风暴', d: '灰烬遮光、碎光横飞，火焰被吹偏：你会被吹散', m: '全弦乐加厚、吊镲渐强' },
+  { t: '24–32 s', w: 8, c: '#376392', name: '坠落', d: '冲击波后坠入黑暗，静默中一句“那又怎样？”，尘埃向火种内爆', m: '全奏重击 → 低音震音 → 静默 → 军鼓滚奏' },
+  { t: '32–48 s', w: 16, c: '#497DAE', name: '燃烧', d: '爆发，蓝焰旋涡拔地而起，鼓点化作向上传递的光波：烧得越烈，光越蓝', m: '圆号 + 长号主题、弦乐十六分音符、鼓组' },
+  { t: '48–60 s', w: 12, c: '#6C9AC4', name: '照亮', d: '火种落入山脊上一人手中，光一个接一个传递，群星逐层点亮连成网', m: '小号高八度接过主题、钟琴点亮“群星”' },
+  { t: '60–64 s', w: 4, c: '#376392', name: '四击', d: '看清 / 接纳 / 燃烧 / 照亮，四记重击', m: '全奏四连击' },
+  { t: '64–72 s', w: 8, c: '#263B54', name: '终章', d: '再次爆发，光点飞成字：清醒地热爱，勇敢地燃烧', m: 'D 大调全奏、钢琴尾声' },
+];
+const bar = document.getElementById('bar'), info = document.getElementById('segInfo');
+SEGS.forEach((s) => {
+  const d = document.createElement('div');
+  d.style.flex = s.w; d.style.background = s.c; d.tabIndex = 0; d.setAttribute('role', 'listitem');
+  d.innerHTML = '<span>' + s.name + '</span>';
+  const show = () => { info.innerHTML = '<b>' + s.t + ' · ' + s.name + '</b><br>' + s.d + '<br><span class="tag">配乐</span> ' + s.m; };
+  d.addEventListener('click', show); d.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+  bar.appendChild(d);
+});
+const TASKS = [
+  ['done', '立意与文案', '四步：看清 · 接纳 · 燃烧 · 照亮；中英双语'],
+  ['done', '真实乐器配乐', '72 秒，D 小调 → D 大调，120 BPM，VSCO 2 CE 真实录音，−13 LUFS'],
+  ['done', '画面引擎', '体积光、尘埃散景、火种、风暴、冲击波、蓝焰旋涡、人影剪影、群星网络、粒子成字'],
+  ['done', '卡点', '配乐导出事件表驱动画面：鼓点波纹、钟琴分层点亮、四记重击'],
+  ['done', '高清版', '1920×1080 横屏，30 fps'],
+  ['done', '社交版', '720×1280 竖屏，约 15 MB'],
+  ['todo', '用户观看与试听反馈', '节奏、文字停留时间、配乐音量与“燃”的程度'],
+];
+const tb = document.getElementById('tasks');
+function render(f) {
+  tb.innerHTML = '';
+  TASKS.filter((t) => f === 'all' || t[0] === f).forEach((t) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td class="tnum">' + (t[0] === 'done' ? '✅ 已完成' : '⏳ 待确认') + '</td><td>' + t[1] + '</td><td>' + t[2] + '</td>';
+    tb.appendChild(tr);
+  });
+}
+document.querySelectorAll('.filters button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('.filters button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  render(b.dataset.f);
+}));
+render('all');
+</script>
+</body>
+</html>
