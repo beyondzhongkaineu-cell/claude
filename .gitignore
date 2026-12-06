@@ -6,3 +6,5 @@ _to_delete/
 # 对话记录只存本地，不上传（交接规范 §10.5）
 对话记录/
 film/dist/
+film_hello/dist/
+film_hello/node_modules
