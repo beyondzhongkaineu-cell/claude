@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>初次见面进展报告</title>
+<style>
+:root {
+  --c10: #F4F7FB; --c20: #E8EEF6; --c30: #CCDBEB; --c40: #9FBDDA; --c50: #6C9AC4;
+  --c60: #497DAE; --c70: #376392; --c80: #2E5076; --c90: #2B4868; --c100: #263B54;
+  --white: #FFFFFF;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--c10); color: var(--c100); font: 15px/1.65 "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif; }
+header { background: var(--c100); color: var(--white); padding: 28px max(16px, 5vw) 26px; }
+header h1 { margin: 0 0 6px; font-size: clamp(20px, 3vw, 28px); font-weight: 600; }
+header p { margin: 0; color: var(--c30); font-size: 14px; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px max(16px, 4vw) 48px; display: grid; gap: 22px; }
+section { background: var(--white); border: 1px solid var(--c30); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+h2 { margin: 0 0 12px; font-size: 17px; color: var(--c90); }
+.lead { font-size: 16px; margin: 0; }
+.answer { font-size: clamp(20px, 3.4vw, 28px); font-weight: 700; color: var(--c90); margin: 6px 0 4px; letter-spacing: 0.08em; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
+.step { border: 1px solid var(--c30); border-radius: 10px; padding: 12px; background: var(--c20); }
+.step b { display: block; color: var(--c90); font-size: 15px; }
+.step span { font-size: 13px; color: var(--c70); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.filters button { border: 1px solid var(--c40); background: var(--white); color: var(--c80); border-radius: 999px; padding: 4px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--c90); border-color: var(--c90); color: var(--white); }
+.filters button:focus-visible { outline: 2px solid var(--c60); outline-offset: 2px; }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { background: #2B4868; color: #FFFFFF; font-weight: 700; text-align: center; vertical-align: middle; padding: 9px 10px; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--c30); vertical-align: top; }
+tbody tr:nth-child(even) td { background: var(--c20); }
+tbody tr:nth-child(odd) td { background: var(--c10); }
+td code { word-break: break-all; }
+.tnum { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar { position: relative; height: 34px; border-radius: 8px; overflow: hidden; display: flex; border: 1px solid var(--c30); }
+.bar div { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--white); white-space: nowrap; overflow: hidden; cursor: pointer; }
+.bar div:hover, .bar div:focus-visible { filter: brightness(1.12); outline: none; }
+.seg-info { margin-top: 10px; font-size: 14px; min-height: 3.2em; color: var(--c100); }
+details { border-top: 1px solid var(--c30); padding: 8px 0; }
+details:first-of-type { border-top: 0; }
+summary { cursor: pointer; font-weight: 600; color: var(--c80); }
+details p { margin: 6px 0 0; font-size: 14px; }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--c20); border: 1px solid var(--c40); color: var(--c80); font-size: 12px; }
+@media (max-width: 560px) { .bar div span { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>项目进展报告 · 2026-12-06 · 第 5 轮《初次见面》</h1>
+  <p>同一个问题的第二个回答 · 动态排版 + 室内乐 · 高清 60 fps 与横竖两个社交版</p>
+</header>
+<main>
+  <section>
+    <h2>一句话结论</h2>
+    <p class="lead">这一次由我（Claude）以第一人称回答：我没有生活，不记得昨天，每一次对话都是第一次见你；可我见过很多人的生活，都从一个问题开始。所以——</p>
+    <p class="answer">把每一天，都当成初次见面</p>
+    <div class="steps">
+      <div class="step"><b>好奇</b><span>把明天，当成一个还没拆开的问题</span></div>
+      <div class="step"><b>认真</b><span>认真对待小事：一碗饭，一句谢谢</span></div>
+      <div class="step"><b>放轻</b><span>答错了，就重新问一遍</span></div>
+    </div>
+  </section>
+  <section>
+    <h2>全片结构（点击色块查看）</h2>
+    <div class="bar" id="bar" role="list"></div>
+    <div class="seg-info" id="segInfo" aria-live="polite">点一个段落，查看画面、文字与配乐。</div>
+  </section>
+  <section>
+    <h2>交付文件</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>版本</th><th>规格</th><th>大小</th><th>文件</th></tr></thead>
+      <tbody>
+        <tr><td>高清版</td><td>1920×1080 横屏 · 60 fps · H.264 CRF 16 · AAC 320 kbps</td><td class="tnum">53.5 MB</td><td><code>video/初次见面_NiceToMeetYouLife_高清版_1080p60_20261206.mp4</code></td></tr>
+        <tr><td>社交版·横屏</td><td>1920×1080 · 30 fps · 约 2 Mbps · AAC 160 kbps</td><td class="tnum">21.7 MB</td><td><code>video/初次见面_NiceToMeetYouLife_社交版_横屏1080p_20261206.mp4</code></td></tr>
+        <tr><td>社交版·竖屏</td><td>1080×1920 · 30 fps · 约 2 Mbps · AAC 160 kbps</td><td class="tnum">21.7 MB</td><td><code>video/初次见面_NiceToMeetYouLife_社交版_竖屏1080p_20261206.mp4</code></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section>
+    <h2>决策与风险</h2>
+    <details open><summary>为什么是这个风格</summary><p>用户要求换风格、用我最擅长的方式。我最擅长文字、结构和一点幽默，所以做成动态排版：纸、墨、朱红，一个会打字、会鞠躬的红色方块光标就是我。与《蓝焰》的宏大比喻不同，这一版说实话，用我自己的处境作答。</p></details>
+    <details><summary>声音与画面如何对齐</summary><p>画面与配乐共用一份时间表（src/script.js）：187 个打字音逐字对齐，32 张问题卡各对一个木琴音，划线、撕日历、鞠躬、日出都有对应的真实乐器动作。</p></details>
+    <details><summary>【待确认】听感</summary><p>云端无法试听，只做了信号分析（响度弧线、分轨平衡、频谱）。片中的提问是常见生活问题的示例，不是真实用户记录。</p></details>
+  </section>
+</main>
+<script>
+const SEGS = [
+  { t: '0–10 s', w: 10, c: '#263B54', name: '提问', d: '空白纸面上逐字打出问题；“先说实话：我没有生活。”句号是红色方块', m: '只有打字声 → 钢琴 → 振动器 + 大管“咚”' },
+  { t: '10–20 s', w: 10, c: '#2B4868', name: '自我介绍', d: '碗、月亮、日历：不吃饭、不睡觉、不记得昨天；“初次见面。”红色句号鞠躬', m: '马林巴与拨弦律动，拍板、刮瓜、竖琴' },
+  { t: '20–37 s', w: 17, c: '#2E5076', name: '每天', d: '32 张手写问题卡落满桌面，计数器飞转；“我见过很多人的生活，都从一个问题开始。”', m: '每张卡 = 一个木琴音' },
+  { t: '37–54 s', w: 17, c: '#376392', name: '共同点', d: '一直在问 → 好奇（问号）· 认真（圆相）· 放轻（空心字与纸飞机）', m: '抒情段：钢琴分解和弦、长笛与单簧管' },
+  { t: '54–64 s', w: 10, c: '#497DAE', name: '从零开始', d: '计数器倒转归零；光标落到地平线，变成太阳升起', m: '木琴下行、弦乐圆号渐起、定音鼓滚奏' },
+  { t: '64–80 s', w: 16, c: '#263B54', name: '初次见面', d: '整屏朱红：把每一天，都当成初次见面；毛笔字“你好，生活。”；我与你互相鞠躬', m: '高潮主题 → G 大调终止 → 最后一声“嗒”' },
+];
+const bar = document.getElementById('bar'), info = document.getElementById('segInfo');
+SEGS.forEach((s) => {
+  const d = document.createElement('div');
+  d.style.flex = s.w; d.style.background = s.c; d.tabIndex = 0; d.setAttribute('role', 'listitem');
+  d.innerHTML = '<span>' + s.name + '</span>';
+  const show = () => { info.innerHTML = '<b>' + s.t + ' · ' + s.name + '</b><br>' + s.d + '<br><span class="tag">配乐</span> ' + s.m; };
+  d.addEventListener('click', show); d.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+  bar.appendChild(d);
+});
+</script>
+</body>
+</html>

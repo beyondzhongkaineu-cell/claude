@@ -2,6 +2,8 @@
 
 本仓库有两个页面：**光纤版**（`dist/index.html`，第 1–2 轮，复刻参考录屏）与 **神经元版**（`dist/neuro/index.html`，第 3 轮新增，把光纤换成神经元）。两者共用同一套滚动运镜与三套色系。
 
+> **第 5 轮新增：短片《初次见面 NICE TO MEET YOU, LIFE》**（80 秒）——同一题目的第二个回答，动态排版 + 室内乐，Claude 的第一人称：“把每一天，都当成初次见面”。成片在 `video/初次见面_*_20261206.mp4`（高清 1080p60 / 社交横屏 1080p / 社交竖屏 1080p），分镜脚本见 [`film_hello/README.md`](film_hello/README.md)。
+>
 > **第 4 轮新增：短片《蓝焰 BLUE FLAME》**（72 秒）——以“人该以怎样的态度面对生活”为题，回答是“清醒地热爱，勇敢地燃烧”。成片在 `video/蓝焰_BlueFlame_高清版_1080p_20261129.mp4`（横屏 1080p）与 `video/蓝焰_BlueFlame_社交版_竖屏720p_20261129.mp4`（竖屏 720p，15.8 MB）与 `video/蓝焰_BlueFlame_社交版_横屏1080p_20261129.mp4`（横屏 1080p，32.7 MB）；分镜、制作与重做方法见 [`film/README.md`](film/README.md)。
 
 ## 光纤版 · Lumora Filaments
