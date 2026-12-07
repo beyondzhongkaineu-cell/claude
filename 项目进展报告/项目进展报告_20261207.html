@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>滑翔机进展报告</title>
+<style>
+:root {
+  --c10: #F4F7FB; --c20: #E8EEF6; --c30: #CCDBEB; --c40: #9FBDDA; --c50: #6C9AC4;
+  --c60: #497DAE; --c70: #376392; --c80: #2E5076; --c90: #2B4868; --c100: #263B54;
+  --white: #FFFFFF;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--c10); color: var(--c100); font: 15px/1.65 "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif; }
+header { background: var(--c100); color: var(--white); padding: 28px max(16px, 5vw) 26px; }
+header h1 { margin: 0 0 6px; font-size: clamp(20px, 3vw, 28px); font-weight: 600; }
+header p { margin: 0; color: var(--c30); font-size: 14px; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px max(16px, 4vw) 48px; display: grid; gap: 22px; }
+section { background: var(--white); border: 1px solid var(--c30); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+h2 { margin: 0 0 12px; font-size: 17px; color: var(--c90); }
+.lead { font-size: 16px; margin: 0; }
+.answer { font-size: clamp(18px, 3vw, 24px); font-weight: 700; color: var(--c90); margin: 8px 0 4px; line-height: 1.5; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+.step { border: 1px solid var(--c30); border-radius: 10px; padding: 12px; background: var(--c20); }
+.step b { display: block; color: var(--c90); font-size: 15px; }
+.step span { font-size: 13px; color: var(--c70); }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { background: #2B4868; color: #FFFFFF; font-weight: 700; text-align: center; vertical-align: middle; padding: 9px 10px; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--c30); vertical-align: top; }
+tbody tr:nth-child(even) td { background: var(--c20); }
+tbody tr:nth-child(odd) td { background: var(--c10); }
+td code { word-break: break-all; }
+tbody td:first-child { white-space: nowrap; }
+.tnum { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar { position: relative; height: 34px; border-radius: 8px; overflow: hidden; display: flex; border: 1px solid var(--c30); }
+.bar div { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--white); white-space: nowrap; overflow: hidden; cursor: pointer; }
+.bar div:hover, .bar div:focus-visible { filter: brightness(1.12); outline: none; }
+.bar div[aria-current="true"] { box-shadow: inset 0 -4px 0 var(--c30); }
+.seg-info { margin-top: 10px; font-size: 14px; min-height: 4.8em; color: var(--c100); }
+details { border-top: 1px solid var(--c30); padding: 8px 0; }
+details:first-of-type { border-top: 0; }
+summary { cursor: pointer; font-weight: 600; color: var(--c80); }
+details p { margin: 6px 0 0; font-size: 14px; }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--c20); border: 1px solid var(--c40); color: var(--c80); font-size: 12px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.fact { border-left: 3px solid var(--c70); background: var(--c10); padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: 14px; }
+.fact b { display: block; color: var(--c90); font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .bar div span { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>项目进展报告 · 2026-12-07 · 第 6 轮《滑翔机》</h1>
+  <p>同一个问题的第三个回答 · 生命游戏的真实三维模拟 · 由模拟生成的过程音乐 · 高清版与横竖两个社交版</p>
+</header>
+<main>
+  <section>
+    <h2>一句话结论</h2>
+    <p class="lead">这一次用数学作答：康威“生命游戏”里，随机撒下的生命大多停了下来，变成石头或原地打转；只有滑翔机一直在走——它每一步都不是原来的样子。它也会撞上东西消失，但滑翔机枪会不停地送出新的滑翔机。</p>
+    <p class="answer">规则很简单，也不由你选。<br>留两三个真正的邻居，一直在变，一直向前，然后，把生命送出去。</p>
+    <div class="steps">
+      <div class="step"><b>两三个邻居</b><span>少于两个孤独消失，多于三个拥挤消失</span></div>
+      <div class="step"><b>一直在变</b><span>滑翔机四种形态循环，才能前进</span></div>
+      <div class="step"><b>把生命送出去</b><span>高斯珀枪每 30 代送出一架滑翔机</span></div>
+    </div>
+  </section>
+  <section>
+    <h2>全片结构（点击色块查看）</h2>
+    <div class="bar" id="bar" role="list"></div>
+    <div class="seg-info" id="segInfo" aria-live="polite">点一个段落，查看画面、字幕与配乐。</div>
+  </section>
+  <section>
+    <h2>片中的模拟都是真的</h2>
+    <div class="facts">
+      <div class="fact"><b>第 305 代</b>随机汤（种子 93，84×84）稳定成方块、蜂巢与闪烁器</div>
+      <div class="fact"><b>第 50 → 62 代</b>滑翔机撞上蜂巢，两者同时消失（42.5 s → 45.5 s）</div>
+      <div class="fact"><b>周期 30</b>高斯珀枪在 53.5 / 57.25 / 61.0 s 送出滑翔机</div>
+      <div class="fact"><b>4 把枪</b>终章在 170×170 桌面上互不干扰，逐代核验</div>
+    </div>
+  </section>
+  <section>
+    <h2>交付文件</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>版本</th><th>规格</th><th>大小</th><th>文件</th></tr></thead>
+      <tbody>
+        <tr><td>高清版</td><td>1920×1080 横屏 · 30 fps · H.264 CRF 17 · AAC 320 kbps</td><td class="tnum">67.9 MB</td><td><code>video/滑翔机_Glider_高清版_1080p_20261207.mp4</code></td></tr>
+        <tr><td>社交版·横屏</td><td>1920×1080 · 30 fps · 约 2.5 Mbps · AAC 160 kbps</td><td class="tnum">27.1 MB</td><td><code>video/滑翔机_Glider_社交版_横屏1080p_20261207.mp4</code></td></tr>
+        <tr><td>社交版·竖屏</td><td>1080×1920（单独取景）· 30 fps · 约 2.5 Mbps · AAC 160 kbps</td><td class="tnum">27.1 MB</td><td><code>video/滑翔机_Glider_社交版_竖屏1080p_20261207.mp4</code></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section>
+    <h2>三个回答的对比</h2>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>第一版《蓝焰》</th><th>第二版《初次见面》</th><th>第三版《滑翔机》</th></tr></thead>
+      <tbody>
+        <tr><td>擅长点</td><td>视觉隐喻</td><td>文字与幽默</td><td>数学、算法与模拟</td></tr>
+        <tr><td>画面</td><td>黑暗中的粒子与体积光</td><td>纸面上的动态排版</td><td>明亮的三维桌面模型、日光阴影</td></tr>
+        <tr><td>讲述</td><td>宏大比喻</td><td>Claude 第一人称</td><td>科普纪录片：标注线与计数</td></tr>
+        <tr><td>配乐</td><td>高燃管弦</td><td>俏皮室内乐</td><td>由模拟生成的极简过程音乐</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section>
+    <h2>决策与风险</h2>
+    <details open><summary>为什么是这个风格</summary><p>前两版分别用了视觉隐喻和文字。我另一个擅长的是算法与模拟，所以第三版不“画”答案，而是让一套四条规则的真实模拟自己演出来：哪些图案停下、哪些打转、哪些一直走，都是算出来的。</p></details>
+    <details><summary>声音与画面如何对齐</summary><p>画面与配乐读同一份模拟导出（life_events.json）：每一代的出生数与位置决定马林巴音的多少、高低与力度；滑翔机每走一代一个钟琴音；每次发射配定音鼓与竖琴。</p></details>
+    <details><summary>【待确认】听感与平台压缩</summary><p>云端无法试听，只做了信号分析（响度弧线、分轨平衡）。平台二次压缩后的画质取决于发布平台。</p></details>
+  </section>
+</main>
+<script>
+const SEGS = [
+  { t: '0–16 s', w: 16, c: '#263B54', name: '规则', d: '格纸小桌；四条规则依次演示，焦点格上方的圆牌显示邻居数', m: '钢琴脉冲、单簧管呼吸；邻居 = 马林巴，消失 = 拨弦，存活 = 钟琴，新生 = 钟琴 + 竖琴' },
+  { t: '16–30 s', w: 14, c: '#2B4868', name: '随机汤', d: '圆形随机汤弹出、翻腾，快进到第 305 代；大多变成灰紫色“石头”，薄荷色闪烁器原地打转', m: '马林巴由每一代出生数生成；沙锤；木琴上行快进' },
+  { t: '30–42 s', w: 12, c: '#2E5076', name: '滑翔机', d: '向日葵黄的滑翔机出现；走过的每一代一层层升起，堆成扭转上升的时空塔', m: '钟琴动机四步一循环、每循环升一级；长笛长音' },
+  { t: '42–48 s', w: 6, c: '#376392', name: '撞击', d: '撞上蜂巢，碎成珊瑚色，第 62 代与蜂巢一起消失；塔身塌落', m: '马林巴乱序 + 定音鼓滚奏 → 全片唯一的静默' },
+  { t: '48–64 s', w: 16, c: '#497DAE', name: '滑翔机枪', d: '橙色高斯珀枪弹出、运转，每 30 代送出一架滑翔机；镜头升起看见斜向阶梯', m: '枪体马林巴图案每 3.75 秒重复，与小节错位成相位；圆号渐入' },
+  { t: '64–76 s', w: 12, c: '#263B54', name: '回答', d: '四把枪向四方发射，轨迹长成放射状雕塑；四行字幕给出回答', m: '全奏：小提琴、圆号、沙锤；每次齐射定音鼓 + 竖琴刮奏' },
+  { t: '76–80 s', w: 4, c: '#2B4868', name: '片尾', d: '一只滑翔机在空桌上前行；标题“滑翔机 GLIDER”', m: 'D 大调和弦渐弱，最后一个钢琴音' },
+];
+const bar = document.getElementById('bar'), info = document.getElementById('segInfo');
+SEGS.forEach((s) => {
+  const d = document.createElement('div');
+  d.style.flex = s.w; d.style.background = s.c; d.tabIndex = 0; d.setAttribute('role', 'listitem');
+  d.innerHTML = '<span>' + s.name + '</span>';
+  const show = () => {
+    bar.querySelectorAll('div').forEach((x) => x.removeAttribute('aria-current'));
+    d.setAttribute('aria-current', 'true');
+    info.innerHTML = '<b>' + s.t + ' · ' + s.name + '</b><br>' + s.d + '<br><span class="tag">配乐</span> ' + s.m;
+  };
+  d.addEventListener('click', show); d.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+  bar.appendChild(d);
+});
+</script>
+</body>
+</html>
