@@ -8,3 +8,5 @@ _to_delete/
 film/dist/
 film_hello/dist/
 film_hello/node_modules
+film_glider/dist/
+film_glider/node_modules
