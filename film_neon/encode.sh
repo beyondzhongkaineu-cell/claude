@@ -38,6 +38,7 @@ ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i "$TMP/P.txt" -vf "$V
   -pass 1 -passlogfile "$TMP/p" -an -f mp4 -t "$DUR" /dev/null
 ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i "$TMP/P.txt" -i "$A" -map 0:v -map 1:a -vf "$VS" \
   -c:v libx264 -preset slow -b:v $VB -maxrate $VM -bufsize $VBUF -profile:v high -pix_fmt yuv420p -g 60 \
-  -pass 2 -passlogfile "$TMP/p" -c:a aac -b:a $AB -ar 48000 -movflags +faststart "${META[@]}" -t "$DUR" "$SO"
+  -pass 2 -passlogfile "$TMP/p" -af "alimiter=limit=0.75:attack=5:release=60:latency=1:level=disabled" -c:a aac -b:a $AB -ar 48000 -movflags +faststart "${META[@]}" -t "$DUR" "$SO"
+# 竖屏小码率 AAC 会把真峰值顶高约 0.5 dB，上面给它加了限幅（ceiling −2.5 dBFS），保证真峰值 ≤ −1 dBFS
 rm -rf "$TMP"
 ls -la "$HD" "$SL" "$SO"

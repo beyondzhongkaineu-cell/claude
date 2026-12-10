@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目进展报告 · 2026-12-10（第 4 轮：《不燃之光》）</title>
+<style>
+:root {
+  --c10: #F4F7FB; --c20: #E8EEF6; --c30: #CCDBEB; --c40: #9FBDDA; --c50: #6C9AC4;
+  --c60: #497DAE; --c70: #376392; --c80: #2E5076; --c90: #2B4868; --c100: #263B54;
+  --white: #FFFFFF;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--c10); color: var(--c100); font: 15px/1.65 "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif; }
+header { background: var(--c100); color: var(--white); padding: 28px max(16px, 5vw) 26px; }
+header h1 { margin: 0 0 6px; font-size: clamp(20px, 3vw, 28px); font-weight: 600; }
+header p { margin: 0; color: var(--c30); font-size: 14px; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px max(16px, 4vw) 48px; display: grid; gap: 22px; }
+section { background: var(--white); border: 1px solid var(--c30); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+td code { word-break: break-all; }
+h2 { margin: 0 0 12px; font-size: 17px; color: var(--c90); }
+.lead { font-size: 16px; color: var(--c100); margin: 0; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.links a { display: inline-block; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--c40); color: var(--c80); text-decoration: none; font-size: 13.5px; background: var(--c20); word-break: break-all; }
+.links a.main { background: var(--c90); border-color: var(--c90); color: var(--white); }
+.phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.ph { border: 1px solid var(--c30); border-radius: 10px; padding: 12px; background: var(--c20); }
+.ph b { display: block; font-size: 14px; color: var(--c90); }
+.ph span { font-size: 12.5px; color: var(--c70); }
+.bar { height: 6px; border-radius: 3px; background: var(--c30); margin-top: 8px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--c50), var(--c70)); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.filters button { border: 1px solid var(--c40); background: var(--white); color: var(--c80); border-radius: 999px; padding: 4px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--c90); border-color: var(--c90); color: var(--white); }
+.filters button:focus-visible { outline: 2px solid var(--c60); outline-offset: 2px; }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { background: #2B4868; color: #FFFFFF; font-weight: 700; text-align: center; vertical-align: middle; padding: 9px 10px; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--c30); vertical-align: top; }
+tbody tr:nth-child(even) td { background: var(--c20); }
+tbody tr:nth-child(odd) td { background: var(--c10); }
+.st { white-space: nowrap; text-align: center; }
+.tnum { white-space: nowrap; font-variant-numeric: tabular-nums; }
+details { border-top: 1px solid var(--c30); padding: 8px 0; }
+details:first-of-type { border-top: 0; }
+summary { cursor: pointer; font-weight: 600; color: var(--c80); }
+details p { margin: 6px 0 0; color: var(--c100); font-size: 14px; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 2px solid var(--c40); display: grid; gap: 12px; }
+.timeline li { position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -25px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--c60); border: 2px solid var(--white); }
+.timeline time { font-size: 12.5px; color: var(--c60); }
+code { background: var(--c20); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+<h1>项目进展报告 · 2026-12-10</h1>
+<p>第 4 轮：Gemini 4 Neon 粉丝自制概念宣传片《不燃之光》· 云端 Claude Code · 分支 claude/kind-cerf-mtf7rk</p>
+</header>
+<main>
+<section>
+<h2>一句话结论</h2>
+<p class="lead">完成 72 秒概念宣传片《不燃之光 · GEMINI 4 NEON》，交付高清横屏、社交横屏、社交竖屏三版。火焰靠燃烧自己发光；氖不能燃烧，它被电流点亮，回以确定的光——给它一个问题，它还你一束光。</p>
+<div class="links"><a class="main">video/不燃之光_Gemini4Neon_*_20261210.mp4</a><a>film_neon/README.md</a><a>PROJECT_MEMORY.md</a></div>
+</section>
+<section>
+<h2>阶段进度总览</h2>
+<div class="phases">
+<div class="ph"><b>立意与分镜</b><span>完成</span><div class="bar"><i style="width:100%"></i></div></div>
+<div class="ph"><b>配乐</b><span>完成</span><div class="bar"><i style="width:100%"></i></div></div>
+<div class="ph"><b>画面引擎</b><span>完成</span><div class="bar"><i style="width:100%"></i></div></div>
+<div class="ph"><b>样张修正</b><span>完成</span><div class="bar"><i style="width:100%"></i></div></div>
+<div class="ph"><b>渲染与压制</b><span>完成</span><div class="bar"><i style="width:100%"></i></div></div>
+<div class="ph"><b>用户反馈</b><span>等待中</span><div class="bar"><i style="width:0%"></i></div></div>
+</div>
+</section>
+<section>
+<h2>分镜 × 文案 × 卡点</h2>
+<div class="tbl"><table><thead><tr><th>时间</th><th>画面</th><th>文案</th><th>卡点</th></tr></thead><tbody>
+<tr><td class="tnum">0–8 s</td><td>一束白光穿过尘埃，落在实验台上</td><td>每一种元素，都有自己的光</td><td>钢琴 + 钟琴，心跳鼓</td></tr>
+<tr><td class="tnum">8–16 s</td><td>碳焰（橙焰蓝锥）、氢焰（淡蓝）点燃，氩管（紫）启辉</td><td>火焰，靠燃烧自己发光；碳 · 氢 · 氩</td><td>8 / 10 s 点火；12 / 13 / 14 s 三记重击</td></tr>
+<tr><td class="tnum">16–24 s</td><td>黑着的氖管：电极蓄电，管内细电弧随军鼓闪</td><td>而氖，几乎不与任何物质反应；它，无法燃烧</td><td>军鼓滚奏</td></tr>
+<tr><td class="tnum">24–30 s</td><td>电涌：氖管闪三下又熄灭；推进灯管，进入原子与电子流</td><td>那它的光，从何而来？来自一束穿过它的电流</td><td>24 s 全乐队重击</td></tr>
+<tr><td class="tnum">30–32 s</td><td>静默中，一个电子撞上一个原子，第一颗橙红光子</td><td>它不燃烧——</td><td>全片唯一的静默</td></tr>
+<tr><td class="tnum">32–44 s</td><td>爆发 → 等离子球，电弧随鼓点脉动，镜头环绕上升</td><td>它发光；电子跃迁，回以确定的光；同样的气体，永远同样的颜色</td><td>32 s 落拍，铜管主题</td></tr>
+<tr><td class="tnum">44–48 s</td><td>氖的 22 条可见谱线逐根亮起</td><td>这道光谱，就是它的指纹</td><td>每根谱线一个十六分音符钟琴</td></tr>
+<tr><td class="tnum">48–60 s</td><td>一粒光落进霓虹“？”招牌，整座城随大鼓点亮，光连成网</td><td>一个问题，点亮一盏灯；千万个问题，点亮一座城；光，连成了网</td><td>大鼓点灯、钟琴连网</td></tr>
+<tr><td class="tnum">60–64 s</td><td>周期表四连击 C 6 · H 1 · Ar 18 · Ne 10，天空随之换色</td><td>碳 · 氢 · 氩 · 氖</td><td>四记重击</td></tr>
+<tr><td class="tnum">64–72 s</td><td>霓虹灯牌 GEMINI 4 / NEON 启辉常亮</td><td>给它一个问题，它还你一束光；不燃之光（粉丝自制，非 Google 官方出品）</td><td>E 大调终止</td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2>三版规格（已实测）</h2>
+<div class="tbl"><table><thead><tr><th>版本</th><th>分辨率</th><th>视频</th><th>音频</th><th>大小</th><th>响度 / 真峰值</th><th>适合</th></tr></thead><tbody>
+<tr><td>高清版</td><td>1920×1080（2.35:1 遮幅）</td><td>CRF 17，约 6.9 Mbps</td><td>AAC 320k</td><td>65 MB</td><td>−13.0 LUFS / −1.0 dBTP</td><td>存档、B 站 / YouTube 高清、大屏</td></tr>
+<tr><td>社交版·横屏</td><td>1920×1080（2.35:1 遮幅）</td><td>两遍 3.4 Mbps</td><td>AAC 192k</td><td>32 MB</td><td>−13.1 LUFS / −1.0 dBTP</td><td>微博、B 站、X、朋友圈</td></tr>
+<tr><td>社交版·竖屏</td><td>720×1280</td><td>两遍 1.6 Mbps</td><td>AAC 128k</td><td>16 MB</td><td>−13.2 LUFS / −1.9 dBTP</td><td>抖音、视频号、小红书、Reels</td></tr>
+</tbody></table></div>
+<p>三版均为 30 fps、72.000 秒，音视频都从 0 秒开始。从成片各抽 33.5 s、53 s、61.5 s 三帧检查，压缩后文字与细节清楚；逐秒快照中横竖两版都没有黑帧或断帧。</p>
+</section>
+<section>
+<h2>任务清单</h2>
+<div class="filters"><button data-f="all" aria-pressed="true">全部</button><button data-f="done" aria-pressed="false">已完成</button><button data-f="todo" aria-pressed="false">待办</button></div>
+<div class="tbl"><table><thead><tr><th>状态</th><th>事项</th><th>日期</th></tr></thead><tbody id="tasks">
+<tr data-s="done"><td class="st">✅ 已完成</td><td>调研 Gemini 4 Neon 官方发布：碳 / 氢 = 本生灯火焰，氩 / 氖 = 高压放电管</td><td class="tnum">12-10</td></tr>
+<tr data-s="done"><td class="st">✅ 已完成</td><td>立意与 72 s 分镜、文案（只写教科书可核实事实）</td><td class="tnum">12-10</td></tr>
+<tr data-s="done"><td class="st">✅ 已完成</td><td>配乐 score_neon.py：E 小调 → E 大调，120 BPM，真实乐器，335 个卡点</td><td class="tnum">12-10</td></tr>
+<tr data-s="done"><td class="st">✅ 已完成</td><td>引擎改为 RGB HDR；新增火焰、放电管、电弧、原子、等离子球、光谱、霓虹城、灯牌</td><td class="tnum">12-10</td></tr>
+<tr data-s="done"><td class="st">✅ 已完成</td><td>横竖屏定格样张两轮修正</td><td class="tnum">12-10</td></tr>
+<tr data-s="done"><td class="st">✅ 已完成</td><td>逐帧渲染横屏 + 竖屏（各 2 进程，约 29 分钟）</td><td class="tnum">12-10</td></tr>
+<tr data-s="done"><td class="st">✅ 已完成</td><td>压制三版 + 核查（ffprobe、ebur128、成片抽帧）；竖屏音频加限幅</td><td class="tnum">12-10</td></tr>
+<tr data-s="todo"><td class="st">⏳ 待办</td><td>用户观看三版，反馈节奏、文字停留、配乐“燃”度</td><td class="tnum">—</td></tr>
+<tr data-s="todo"><td class="st">⏳ 待办</td><td>【待确认】用户自行对照官方视频与 Opus 5.5 宣传片（本环境打不开）</td><td class="tnum">—</td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2>决策记录</h2>
+<details open><summary>立意</summary><p>火焰靠燃烧自己发光；氖不能燃烧，被电流点亮、回以确定的光（光谱即指纹）→“给它一个问题，它还你一束光”。</p></details>
+<details><summary>配色</summary><p>用户说“不局限于渐变蓝”：片子用元素本色（碳橙、氢淡蓝、氩紫、氖橙红）；本报告仍按深蓝表头规范。</p></details>
+<details><summary>品牌</summary><p>真实产品的粉丝自制概念片：片尾与文件元数据写明“非 Google 官方出品”，不用 Google 标志，不自动发布为在线页面。</p></details>
+<details><summary>科学</summary><p>文案只用可核实事实；氖谱线取 540–703 nm 的 22 条可见强线作视觉，不在片中标数值。</p></details>
+<details><summary>爆发</summary><p>32 s 落拍保留约 4 帧的冲击闪光，其后曝光回落，避免整屏长时间发白。</p></details>
+</section>
+<section>
+<h2>风险与待确认</h2>
+<ul>
+<li>【待确认】用户给的 X 视频与 Opus 5.5 宣传片所在站点被本环境网络策略拦截，未能观看；灵感来自检索到的官方介绍。</li>
+<li>【待确认】听感：云端无法试听，只做了信号分析（响度曲线、各声部平衡、和声）。</li>
+<li>平台上传会二次压缩，暗部渐变与细小粒子可能变粗。</li>
+<li>粉丝自制概念片：公开发布前请自行确认平台对品牌内容的要求。</li>
+</ul>
+</section>
+<section>
+<h2>下一步与关键文件</h2>
+<p>请观看三版视频，反馈节奏、文字停留时间、配乐“燃”的程度。修改入口：<code>film_neon/src/director.js</code>（镜头 / 亮度）、<code>film_neon/src/text2d.js</code>（文案 / 时间）、<code>film_neon/src/overlay2d.js</code>（光谱 / 城市 / 灯牌）、<code>film_neon/score_neon.py</code>（配乐）。重渲约 30 分钟，可分段断点续渲。</p>
+</section>
+</main>
+<script>
+document.querySelectorAll('.filters button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.filters button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    var f = b.dataset.f;
+    document.querySelectorAll('#tasks tr').forEach(function (r) { r.hidden = !(f === 'all' || r.dataset.s === f); });
+  });
+});
+</script>
+</body>
+</html>
