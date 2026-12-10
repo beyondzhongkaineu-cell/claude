@@ -5,3 +5,8 @@ __pycache__/
 _to_delete/
 # 对话记录只存本地，不上传（交接规范 §10.5）
 对话记录/
+# 第 4 轮《不燃之光》：可重新生成的大文件与构建产物
+film_neon/dist/
+film_neon/music/*.wav
+film_neon/music/stems/
+film_neon/out/
