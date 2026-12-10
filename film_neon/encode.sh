@@ -15,7 +15,7 @@ for x in L P; do
   : > "$TMP/$x.txt"
   for f in $(ls "$dir"/seg_*.mkv | sort); do echo "file '$(cd "$(dirname "$f")" && pwd)/$(basename "$f")'" >> "$TMP/$x.txt"; done
 done
-META=(-metadata title="$TITLE" -metadata comment="配乐由 VSCO 2 CE（CC0）真实乐器录音编排；字体 Noto Serif SC、Cinzel（SIL OFL）。")
+META=(-metadata title="$TITLE" -metadata comment="粉丝自制概念宣传片，非 Google 官方出品。配乐由 VSCO 2 CE（CC0）真实乐器录音编排；字体 Noto Serif SC、Cinzel（SIL OFL）。")
 HD="$O/${NAME}_高清版_1080p_${D}.mp4"
 SL="$O/${NAME}_社交版_横屏1080p_${D}.mp4"
 if [ "${PORT1080:-0}" = "1" ]; then SO="$O/${NAME}_社交版_竖屏1080p_${D}.mp4"; VS="scale=1080:1920:flags=lanczos"; VB=3400k; VM=6000k; VBUF=8000k; AB=192k;
