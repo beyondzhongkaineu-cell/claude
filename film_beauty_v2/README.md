@@ -62,7 +62,7 @@ node render.mjs --w 1920 --h 1080 --out <目录>/land.mkv
 node render.mjs --w 1080 --h 1920 --out <目录>/port.mkv
 ```
 
-最后用 ffmpeg 把画面与 `bgm.wav` 合成（x264 CRF 18、`-tune animation`、AAC 256k）。
+最后用 ffmpeg 把画面与 `bgm.wav` 合成（x264 `-preset slow -crf 18 -tune animation`、yuv420p、30 fps；AAC 256k、48 kHz；`-movflags +faststart`）。成片实测：两版均 66.0 s，音视频都从 0 开始，积分响度 −14.0 LUFS，真峰值 −1.1 dBTP。
 
 ## 采样器里两处要人工核对的音高
 

@@ -3,7 +3,7 @@
 《无用之用 · 什么是美》配乐 —— 66 秒，3/4 拍，90 BPM（1 拍 2/3 s，1 小节 2 s），G 大调五声音阶为主
 全部音符来自 VSCO 2 CE（CC0）真实乐器录音：长笛、竖琴、马林巴、钟琴、大提琴组（长音 / 跳弓 / 震音）、
 小提琴组、圆号、木鼓、康加与通巴手鼓、大鼓、定音鼓、吊镲、锣、铃树。
-采样器与第一版 film_beauty/music/compose.py 相同：实测基频校正八度 → 重采样移调 → 时间轴 → 卷积混响 → 响度定标。
+采样器与第一版 film_beauty/music/compose.py 相同：实测基频校正八度 → 重采样移调 → 时间轴 → 卷积混响 → 响度定标（−14 LUFS，采样峰值 ≤ −2.5 dBFS）。
 
 结构（与画面同一张时间表，见 web/film.js 顶部）
   1–3    0–6 s    夜：长笛独奏 + 大提琴持续音
@@ -480,7 +480,7 @@ def main(V, OUT):
     g = db(target - lufs(mix))
     mix *= g
     pk_ = np.abs(mix).max()
-    ceil = db(-1.5)
+    ceil = db(-2.5)   # AAC 编码后真峰值会比采样峰值高约 1.2 dB，留够余量
     if pk_ > ceil * 0.8:
         knee = ceil * 0.8
         over = np.abs(mix) > knee
