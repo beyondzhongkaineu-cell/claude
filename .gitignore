@@ -5,3 +5,7 @@ __pycache__/
 _to_delete/
 # 对话记录只存本地，不上传（交接规范 §10.5）
 对话记录/
+
+# 短片《双星》：构建产物与渲染中间片不进 git（可由 node build.mjs / render.mjs 重新生成）
+film_binary/dist/
+film_binary/out/

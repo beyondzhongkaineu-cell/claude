@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目进展报告 · 短片《双星》</title>
+<style>
+:root {
+  --c10: #F4F7FB; --c20: #E8EEF6; --c30: #CCDBEB; --c40: #9FBDDA; --c50: #6C9AC4;
+  --c60: #497DAE; --c70: #376392; --c80: #2E5076; --c90: #2B4868; --c100: #263B54;
+  --white: #FFFFFF;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--c10); color: var(--c100); font: 15px/1.65 "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif; }
+header { background: var(--c100); color: var(--white); padding: 28px max(16px, 5vw) 26px; }
+header h1 { margin: 0 0 6px; font-size: clamp(20px, 3vw, 28px); font-weight: 600; }
+header p { margin: 0; color: var(--c30); font-size: 14px; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px max(16px, 4vw) 48px; display: grid; gap: 22px; }
+section { background: var(--white); border: 1px solid var(--c30); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+td code { word-break: break-all; }
+h2 { margin: 0 0 12px; font-size: 17px; color: var(--c90); }
+.lead { font-size: 16px; color: var(--c100); margin: 0; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.links a { display: inline-block; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--c40); color: var(--c80); text-decoration: none; font-size: 13.5px; background: var(--c20); word-break: break-all; }
+.links a.main { background: var(--c90); border-color: var(--c90); color: var(--white); }
+.phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.ph { border: 1px solid var(--c30); border-radius: 10px; padding: 12px; background: var(--c20); }
+.ph b { display: block; font-size: 14px; color: var(--c90); }
+.ph span { font-size: 12.5px; color: var(--c70); }
+.bar { height: 6px; border-radius: 3px; background: var(--c30); margin-top: 8px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--c50), var(--c70)); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.filters button { border: 1px solid var(--c40); background: var(--white); color: var(--c80); border-radius: 999px; padding: 4px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--c90); border-color: var(--c90); color: var(--white); }
+.filters button:focus-visible { outline: 2px solid var(--c60); outline-offset: 2px; }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { background: #2B4868; color: #FFFFFF; font-weight: 700; text-align: center; vertical-align: middle; padding: 9px 10px; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--c30); vertical-align: top; }
+tbody tr:nth-child(even) td { background: var(--c20); }
+tbody tr:nth-child(odd) td { background: var(--c10); }
+.st { white-space: nowrap; text-align: center; }
+.tnum { white-space: nowrap; font-variant-numeric: tabular-nums; }
+details { border-top: 1px solid var(--c30); padding: 8px 0; }
+details:first-of-type { border-top: 0; }
+summary { cursor: pointer; font-weight: 600; color: var(--c80); }
+details p { margin: 6px 0 0; color: var(--c100); font-size: 14px; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 2px solid var(--c40); display: grid; gap: 12px; }
+.timeline li { position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -25px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--c60); border: 2px solid var(--white); }
+.timeline time { font-size: 12.5px; color: var(--c60); }
+code { background: var(--c20); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+.acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.act { border-radius: 10px; padding: 14px; color: var(--white); }
+.act b { display: block; font-size: 20px; letter-spacing: 2px; }
+.act span { font-size: 12.5px; color: var(--c20); }
+.act p { margin: 8px 0 0; font-size: 13px; color: var(--c10); }
+.quote { margin: 0; padding: 14px 18px; border-left: 4px solid var(--c70); background: var(--c20); border-radius: 0 10px 10px 0; font-size: 17px; color: var(--c100); }
+</style>
+</head>
+<body>
+<header>
+  <h1>短片《双星 BINARY STARS》· 项目进展报告</h1>
+  <p>2026-12-11 · 第 4 轮 · 用一个视频回答“什么是爱”</p>
+</header>
+<main>
+  <section>
+    <h2>一句话结论</h2>
+    <p class="quote">爱，是看见，然后选择留下。</p>
+    <p class="lead" style="margin-top:12px">用户问：“你是如何理解‘爱’的？请用一个视频告诉我什么是‘爱’”。我用一句话回答，再据此做成 72 秒的粒子光影短片，配真实乐器录音编排的管弦配乐，一次交付三版视频。光纤版与神经元版没有改动。</p>
+  </section>
+
+  <section>
+    <h2>四幕结构</h2>
+    <div class="acts">
+      <div class="act" style="background:#376392"><b>看见</b><span>SEE · 0–16 s</span><p>亿万微尘里，两颗星先后亮起；三击靠近，相撞。</p></div>
+      <div class="act" style="background:#2E5076"><b>靠近</b><span>REACH · 16–24 s</span><p>风暴里乱转、擦出火星：靠得越近，越会刺痛彼此。</p></div>
+      <div class="act" style="background:#2B4868"><b>牵挂</b><span>YEARN · 24–32 s</span><p>被冲散，引力线拉成一丝却不断；静默中两颗心第一次同时跳动。</p></div>
+      <div class="act" style="background:#263B54"><b>留下</b><span>STAY · 32–72 s</span><p>奔向彼此，绕共同的中心上升成双螺旋；光落进一对对牵着的手里。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>阶段进度总览</h2>
+    <div class="phases">
+      <div class="ph"><b>立意与文案</b><span>一句话 · 四幕 · 18 句</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>配乐</b><span>真实乐器 · 327 个卡点</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>粒子系统</b><span>星 · 引力线 · 双螺旋</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>样张核对</b><span>横 29 帧 · 竖 18 帧</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>渲染与压制</b><span>三版视频</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>用户反馈</b><span>等待观看</span><div class="bar"><i style="width:10%"></i></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>任务清单</h2>
+    <div class="filters" role="group" aria-label="筛选任务">
+      <button type="button" data-f="all" aria-pressed="true">全部</button>
+      <button type="button" data-f="done" aria-pressed="false">已完成</button>
+      <button type="button" data-f="todo" aria-pressed="false">待办</button>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>状态</th><th>任务</th><th>日期</th></tr></thead>
+        <tbody id="tasks">
+        <tr data-s="done"><td class="st">✅</td><td>立意与文案：爱，是看见，然后选择留下；四幕 看见 · 靠近 · 牵挂 · 留下</td><td class="tnum">2026-12-11</td></tr>
+        <tr data-s="done"><td class="st">✅</td><td>配乐 score_binary.py：A 小调 → A 大调，120 BPM，真实乐器录音；两颗心跳、六度主题；327 个卡点事件</td><td class="tnum">2026-12-11</td></tr>
+        <tr data-s="done"><td class="st">✅</td><td>混音修正：铜管压低 7 dB、鼓组抬高 7.5 dB；〔渲染中，待填〕</td><td class="tnum">2026-12-11</td></tr>
+        <tr data-s="done"><td class="st">✅</td><td>新粒子系统：星（光冕 + 火星）、引力线（心跳沿线传递）、双螺旋（轨迹 + 横桥 + 中心轴）</td><td class="tnum">2026-12-11</td></tr>
+        <tr data-s="done"><td class="st">✅</td><td>山脊人影改为成对牵手（恋人、父母与孩子、朋友），光逐对传递</td><td class="tnum">2026-12-11</td></tr>
+        <tr data-s="done"><td class="st">✅</td><td>样张核对：横屏 29 个时间点、竖屏 18 个时间点；修正碰撞白球、横向光带、冲刺泛白、螺旋压字、署名压人影、竖屏星压字幕</td><td class="tnum">2026-12-11</td></tr>
+        <tr data-s="done"><td class="st">✅</td><td>逐帧渲染横竖两版（各 2160 帧）并压制三版视频</td><td class="tnum">2026-12-11</td></tr>
+        <tr data-s="done"><td class="st">✅</td><td>交付核查：〔渲染中，待填〕</td><td class="tnum">2026-12-11</td></tr>
+        <tr data-s="todo"><td class="st">⏳</td><td>用户观看三版视频并反馈（节奏、文字停留、配乐“燃”的程度、亮度）</td><td class="tnum">—</td></tr>
+        <tr data-s="todo"><td class="st">⏳</td><td>（沿用）用户真机观看 / 试听神经元版并反馈</td><td class="tnum">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>交付的三版视频</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>版本</th><th>规格</th><th>文件</th><th>大小</th></tr></thead>
+        <tbody>
+          <tr><td>高清版</td><td>1920×1080 · 30 fps · H.264 CRF 17 · AAC 320 kbps</td><td><code>video/双星_BinaryStars_高清版_1080p_20261211.mp4</code></td><td class="tnum">〔渲染中，待填〕</td></tr>
+          <tr><td>社交版·横屏</td><td>1920×1080 · 约 3.4 Mbps · AAC 192 kbps</td><td><code>video/双星_BinaryStars_社交版_横屏1080p_20261211.mp4</code></td><td class="tnum">〔渲染中，待填〕</td></tr>
+          <tr><td>社交版·竖屏</td><td>720×1280 · 约 1.6 Mbps · AAC 128 kbps</td><td><code>video/双星_BinaryStars_社交版_竖屏720p_20261211.mp4</code></td><td class="tnum">〔渲染中，待填〕</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>决策与说明</h2>
+    <details open><summary>为什么用“双星”</summary><p>两条可核实的教科书物理事实承载两个判断：双星系统里两颗星都绕共同质心运行，对应“爱，不是谁围着谁转”；万有引力随距离平方减弱，但在任何有限距离上都不为零，对应“分离时牵挂仍在”。</p></details>
+    <details><summary>为什么结尾落到人影</summary><p>光从两颗星落进山脊上一对恋人相牵的手里，再传给父母与孩子、朋友，表明爱不只是爱情，并且“给出”不会让它变少。</p></details>
+    <details><summary>竖屏单独构图</summary><p>分离段两颗星改为竖向分开、间距缩小，镜头瞄准点下移，避免星压在字幕上；终章镜头上摇，标题与署名避开人影。</p></details>
+    <details><summary>未能核对的部分</summary><p>配乐只做了信号分析（响度、峰值、频段），没有真人试听；云端无 GPU，渲染速度不代表真机；各社交平台上传后会再压缩。</p></details>
+  </section>
+
+  <section>
+    <h2>时间线</h2>
+    <ol class="timeline">
+      <li><time>2026-12-11 上午</time><div>立意、文案、分镜 × 配乐总表</div></li>
+      <li><time>2026-12-11 中午</time><div>配乐编排与混音修正，导出卡点事件表</div></li>
+      <li><time>2026-12-11 下午</time><div>星 / 引力线 / 双螺旋粒子系统；横竖样张逐段核对与修正</div></li>
+      <li><time>2026-12-11 傍晚</time><div>全片逐帧渲染、压制三版、交付核查</div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>关键文件</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>路径</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td><code>film_binary/README.md</code></td><td>立意、逐句文案与分镜、配乐说明、命令</td></tr>
+          <tr><td><code>film_binary/music/score_binary.py</code></td><td>配乐编排脚本</td></tr>
+          <tr><td><code>film_binary/events.json</code></td><td>卡点事件表（画面全部按它卡点）</td></tr>
+          <tr><td><code>film_binary/src/director.js</code></td><td>两颗星的轨道、镜头、双螺旋</td></tr>
+          <tr><td><code>film_binary/src/systems3d.js</code></td><td>粒子系统（新增 Star / Thread / Helix）</td></tr>
+          <tr><td><code>film_binary/src/sky2d.js</code> · <code>text2d.js</code></td><td>星空与成对人影；文案表</td></tr>
+          <tr><td><code>video/双星_BinaryStars_*_20261211.mp4</code></td><td>三版成片</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+document.querySelectorAll('.filters button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.filters button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    var f = b.dataset.f;
+    document.querySelectorAll('#tasks tr').forEach(function (r) { r.hidden = !(f === 'all' || r.dataset.s === f); });
+  });
+});
+</script>
+</body>
+</html>
