@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>相干 COHERENCE · 项目进展报告</title>
+
+<style>
+:root {
+  --c10: #F4F7FB; --c20: #E8EEF6; --c30: #CCDBEB; --c40: #9FBDDA; --c50: #6C9AC4;
+  --c60: #497DAE; --c70: #376392; --c80: #2E5076; --c90: #2B4868; --c100: #263B54;
+  --white: #FFFFFF;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--c10); color: var(--c100); font: 15px/1.65 "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif; }
+header { background: var(--c100); color: var(--white); padding: 28px max(16px, 5vw) 26px; }
+header h1 { margin: 0 0 6px; font-size: clamp(20px, 3vw, 28px); font-weight: 600; }
+header p { margin: 0; color: var(--c30); font-size: 14px; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px max(16px, 4vw) 48px; display: grid; gap: 22px; }
+section { background: var(--white); border: 1px solid var(--c30); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+td code { word-break: break-all; }
+h2 { margin: 0 0 12px; font-size: 17px; color: var(--c90); }
+.lead { font-size: 16px; color: var(--c100); margin: 0; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.links a { display: inline-block; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--c40); color: var(--c80); text-decoration: none; font-size: 13.5px; background: var(--c20); word-break: break-all; }
+.links a.main { background: var(--c90); border-color: var(--c90); color: var(--white); }
+.phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.ph { border: 1px solid var(--c30); border-radius: 10px; padding: 12px; background: var(--c20); }
+.ph b { display: block; font-size: 14px; color: var(--c90); }
+.ph span { font-size: 12.5px; color: var(--c70); }
+.bar { height: 6px; border-radius: 3px; background: var(--c30); margin-top: 8px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--c50), var(--c70)); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.filters button { border: 1px solid var(--c40); background: var(--white); color: var(--c80); border-radius: 999px; padding: 4px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--c90); border-color: var(--c90); color: var(--white); }
+.filters button:focus-visible { outline: 2px solid var(--c60); outline-offset: 2px; }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { background: #2B4868; color: #FFFFFF; font-weight: 700; text-align: center; vertical-align: middle; padding: 9px 10px; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--c30); vertical-align: top; }
+tbody tr:nth-child(even) td { background: var(--c20); }
+tbody tr:nth-child(odd) td { background: var(--c10); }
+.st { white-space: nowrap; text-align: center; }
+.tnum { white-space: nowrap; font-variant-numeric: tabular-nums; }
+details { border-top: 1px solid var(--c30); padding: 8px 0; }
+details:first-of-type { border-top: 0; }
+summary { cursor: pointer; font-weight: 600; color: var(--c80); }
+details p { margin: 6px 0 0; color: var(--c100); font-size: 14px; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 2px solid var(--c40); display: grid; gap: 12px; }
+.timeline li { position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -25px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--c60); border: 2px solid var(--white); }
+.timeline time { font-size: 12.5px; color: var(--c60); }
+code { background: var(--c20); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+.tbl table { min-width: 620px; }
+td.st { white-space: nowrap; }
+</style>
+
+</head>
+<body>
+<header>
+  <h1>《相干 COHERENCE》· 项目进展报告</h1>
+  <p>2026-12-11 · “什么是爱”粒子光影短片 · 72 秒 · 三版视频</p>
+</header>
+<main>
+  <section>
+    <h2>一句话结论</h2>
+    <p class="lead">72 秒短片《相干》已完成并交付三版视频。片子的回答是“爱是各自发光，彼此相干”：两束光只有同频，叠出来的干涉花纹才稳定不散。配乐全部用真实乐器录音编排，画面卡在配乐节拍上。</p>
+  </section>
+  <section>
+    <h2>阶段进度总览</h2>
+    <div class="phases">
+      <div class="ph"><b>立意与文案</b><span>四步 · 20 条文案</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>配乐</b><span>真实乐器 · 499 事件</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>画面引擎</b><span>光海 · 遮挡 · 人影</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>定格样张</b><span>横竖 6 轮</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>渲染与压制</b><span>三版成片</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>交付核查</b><span>ffprobe · ebur128 · 抽帧</span><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="ph"><b>用户反馈</b><span>等待观看与试听</span><div class="bar"><i style="width:10%"></i></div></div>
+    </div>
+  </section>
+  <section>
+    <h2>三版成片（实测）</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>版本</th><th>规格</th><th>时长</th><th>大小</th><th>适合</th></tr></thead>
+        <tbody>
+          <tr><td class="st">高清版</td><td>1920×1080 横屏（2.35:1 遮幅），H.264 CRF 17，AAC 320 kbps</td><td class="tnum">72.00 s</td><td class="tnum">81.9 MB</td><td>B 站、电脑、投屏、存档</td></tr>
+          <tr><td class="st">社交版·横屏</td><td>1920×1080 横屏，两遍编码约 3.4 Mbps，AAC 192 kbps</td><td class="tnum">72.00 s</td><td class="tnum">32.2 MB</td><td>视频号横屏、微博、公众号</td></tr>
+          <tr><td class="st">社交版·竖屏</td><td>720×1280 竖屏，两遍编码约 1.6 Mbps，AAC 128 kbps</td><td class="tnum">72.00 s</td><td class="tnum">15.5 MB</td><td>抖音、小红书、视频号竖屏、朋友圈</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section>
+    <h2>任务清单</h2>
+    <div class="filters" role="group" aria-label="筛选任务">
+      <button type="button" data-f="all" aria-pressed="true">全部</button>
+      <button type="button" data-f="done" aria-pressed="false">已完成</button>
+      <button type="button" data-f="todo" aria-pressed="false">待办</button>
+    </div>
+    <p style="margin:0 0 8px;font-size:13px;color:var(--c70)">点击上方按钮筛选。</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>状态</th><th>事项</th><th>说明</th></tr></thead>
+        <tbody id="tasks">
+          <tr data-s="done"><td class="st">✅</td><td>立意与文案</td><td>回答“什么是爱”：各自发光，彼此相干；四步“看见 · 心动 · 包容 · 选择”；20 条中英文案（含四个关键词与签名），科学句经 PubMed 核实并写明边界</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>配乐</td><td>C 小调 → C 大调，120 BPM，36 小节；VSCO 2 CE（CC0）真实乐器录音编排；整体 −13.0 LUFS，真峰值 −1.1 dBFS；导出 499 个音符事件驱动画面</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>画面引擎</td><td>两束光（日冕、轨迹、光晕）、干涉光海（26 万粒子 + 连续发光的干涉光膜）、遮挡之影、风暴灰烬、山脊人影相握、星网</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>定格样张</td><td>横竖屏共 6 轮：干涉条纹从看不清调到一眼可读；风暴段遮挡成立；32 s / 64 s 爆发不再整屏发白；签名不压人物</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>逐帧渲染</td><td>横屏 1920×1080 与竖屏 1080×1920 各 2160 帧（30 fps），SwiftShader 软件渲染</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>压制三版</td><td>高清版、社交版横屏、社交版竖屏；文件名带日期，不覆盖旧版本</td></tr>
+          <tr data-s="done"><td class="st">✅</td><td>交付核查</td><td>ffprobe 分辨率 / 帧率 / 时长 / 音视频起点；ebur128 响度；从成片抽帧检查画质与文字</td></tr>
+          <tr data-s="todo"><td class="st">⏳</td><td>用户观看与试听</td><td>节奏、文字停留时间、配乐“燃”的程度、科学句的措辞</td></tr>
+          <tr data-s="todo"><td class="st">⏳</td><td>按反馈微调</td><td>改 director.js（运镜、光的轨迹）、text2d.js（文案与时间）、score_love.py（配乐）后重渲</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section>
+    <h2>决策时间线</h2>
+    <ol class="timeline">
+      <li><time>2026-12-11</time><div>上一会话的云端环境已回收、没有留下中间成果，本次从头重建（采样库、配乐、引擎）。</div></li>
+      <li><time>2026-12-11</time><div>核心隐喻选“相干光”：同频才有稳定干涉纹；单一频率也解释了为什么全片只用 Loyel 渐变蓝一种色相。</div></li>
+      <li><time>2026-12-11</time><div>两颗心跳 3:4 错拍（1 s 与 0.75 s），32 s 那一拍起同拍——“选择”被做成节奏上的相位锁定。</div></li>
+      <li><time>2026-12-11</time><div>“靠得太近”用遮挡之影表现：风暴段每拍一束光正好挡住另一束；“暗纹也是花纹的一部分”对应相消干涉。</div></li>
+      <li><time>2026-12-11</time><div>只靠粒子看不清条纹，加了连续发光的干涉光膜；近处压暗给文字留底，远处按像素分辨率退化为平均亮度防摩尔纹。</div></li>
+      <li><time>2026-12-11</time><div>横屏签名放到天空上方，避免压住中间相握的两个人；竖屏签名放在山脊下方。</div></li>
+    </ol>
+  </section>
+  <section>
+    <h2>风险与待确认</h2>
+    <details open><summary>听感【待确认】</summary><p>云端无法试听，配乐只做了信号分析（响度弧线、逐小节和声、分轨平衡），“燃”的程度以用户耳朵为准。</p></details>
+    <details open><summary>平台二次压缩</summary><p>各平台会再压一次，暗部细节与细条纹可能变糊；高清版留作母版。</p></details>
+    <details><summary>哲学引文页码【待确认】</summary><p>Fromm《爱的艺术》、叔本华刺猬寓言为书目来源，片中是转述，引文页码未核对。</p></details>
+    <details><summary>科学句的边界</summary><p>神经化学部分的因果证据主要来自田鼠；握手与共情研究为小样本 fMRI。说明文档已逐条写明，片中措辞不超出这些研究。</p></details>
+  </section>
+  <section>
+    <h2>关键文件</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>文件</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td><code>video/相干_Coherence_*_20261211.mp4</code></td><td>三版成片</td></tr>
+          <tr><td><code>film_love/分镜与文案说明_20261211.md</code></td><td>分镜 × 文案 × 卡点总表、科学与哲学依据、配乐说明</td></tr>
+          <tr><td><code>film_love/src/director.js</code></td><td>镜头、两束光轨迹、光海参数、闪光（纯函数，可任意定格）</td></tr>
+          <tr><td><code>film_love/src/systemsLove.js</code></td><td>干涉光海、干涉光膜、日冕、轨迹、遮挡</td></tr>
+          <tr><td><code>film_love/src/main.js</code></td><td>每帧编排与渲染顺序</td></tr>
+          <tr><td><code>film_love/src/text2d.js</code></td><td>文案与出场时间</td></tr>
+          <tr><td><code>film_love/score_love.py</code></td><td>配乐编排脚本（需 epic-particle-film 技能的 orchestra.py 与 VSCO 2 CE 采样库）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+document.querySelectorAll('.filters button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.filters button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    var f = b.dataset.f;
+    document.querySelectorAll('#tasks tr').forEach(function (r) { r.hidden = !(f === 'all' || r.dataset.s === f); });
+  });
+});
+</script>
+</body>
+</html>
