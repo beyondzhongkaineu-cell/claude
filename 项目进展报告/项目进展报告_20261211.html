@@ -55,6 +55,7 @@ code { background: var(--c20); padding: 1px 6px; border-radius: 5px; font-size: 
 .act b { display: block; font-size: 20px; letter-spacing: 2px; }
 .act span { font-size: 12.5px; color: var(--c20); }
 .act p { margin: 8px 0 0; font-size: 13px; color: var(--c10); }
+table.wide { min-width: 640px; }
 .quote { margin: 0; padding: 14px 18px; border-left: 4px solid var(--c70); background: var(--c20); border-radius: 0 10px 10px 0; font-size: 17px; color: var(--c100); }
 </style>
 </head>
@@ -105,12 +106,12 @@ code { background: var(--c20); padding: 1px 6px; border-radius: 5px; font-size: 
         <tbody id="tasks">
         <tr data-s="done"><td class="st">✅</td><td>立意与文案：爱，是看见，然后选择留下；四幕 看见 · 靠近 · 牵挂 · 留下</td><td class="tnum">2026-12-11</td></tr>
         <tr data-s="done"><td class="st">✅</td><td>配乐 score_binary.py：A 小调 → A 大调，120 BPM，真实乐器录音；两颗心跳、六度主题；327 个卡点事件</td><td class="tnum">2026-12-11</td></tr>
-        <tr data-s="done"><td class="st">✅</td><td>混音修正：铜管压低 7 dB、鼓组抬高 7.5 dB；〔渲染中，待填〕</td><td class="tnum">2026-12-11</td></tr>
+        <tr data-s="done"><td class="st">✅</td><td>混音修正：铜管压低 7 dB、鼓组抬高 7.5 dB；母带 −13.0 LUFS、真峰值 −1.0 dBFS</td><td class="tnum">2026-12-11</td></tr>
         <tr data-s="done"><td class="st">✅</td><td>新粒子系统：星（光冕 + 火星）、引力线（心跳沿线传递）、双螺旋（轨迹 + 横桥 + 中心轴）</td><td class="tnum">2026-12-11</td></tr>
         <tr data-s="done"><td class="st">✅</td><td>山脊人影改为成对牵手（恋人、父母与孩子、朋友），光逐对传递</td><td class="tnum">2026-12-11</td></tr>
         <tr data-s="done"><td class="st">✅</td><td>样张核对：横屏 29 个时间点、竖屏 18 个时间点；修正碰撞白球、横向光带、冲刺泛白、螺旋压字、署名压人影、竖屏星压字幕</td><td class="tnum">2026-12-11</td></tr>
         <tr data-s="done"><td class="st">✅</td><td>逐帧渲染横竖两版（各 2160 帧）并压制三版视频</td><td class="tnum">2026-12-11</td></tr>
-        <tr data-s="done"><td class="st">✅</td><td>交付核查：〔渲染中，待填〕</td><td class="tnum">2026-12-11</td></tr>
+        <tr data-s="done"><td class="st">✅</td><td>交付核查：三版 30 fps / 2160 帧 / 72.000 秒；−13.0~−13.2 LUFS，真峰值 ≤ −1.0 dBFS；每版抽 6 帧核对</td><td class="tnum">2026-12-11</td></tr>
         <tr data-s="todo"><td class="st">⏳</td><td>用户观看三版视频并反馈（节奏、文字停留、配乐“燃”的程度、亮度）</td><td class="tnum">—</td></tr>
         <tr data-s="todo"><td class="st">⏳</td><td>（沿用）用户真机观看 / 试听神经元版并反馈</td><td class="tnum">—</td></tr>
         </tbody>
@@ -121,12 +122,12 @@ code { background: var(--c20); padding: 1px 6px; border-radius: 5px; font-size: 
   <section>
     <h2>交付的三版视频</h2>
     <div class="tbl">
-      <table>
+      <table class="wide">
         <thead><tr><th>版本</th><th>规格</th><th>文件</th><th>大小</th></tr></thead>
         <tbody>
-          <tr><td>高清版</td><td>1920×1080 · 30 fps · H.264 CRF 17 · AAC 320 kbps</td><td><code>video/双星_BinaryStars_高清版_1080p_20261211.mp4</code></td><td class="tnum">〔渲染中，待填〕</td></tr>
-          <tr><td>社交版·横屏</td><td>1920×1080 · 约 3.4 Mbps · AAC 192 kbps</td><td><code>video/双星_BinaryStars_社交版_横屏1080p_20261211.mp4</code></td><td class="tnum">〔渲染中，待填〕</td></tr>
-          <tr><td>社交版·竖屏</td><td>720×1280 · 约 1.6 Mbps · AAC 128 kbps</td><td><code>video/双星_BinaryStars_社交版_竖屏720p_20261211.mp4</code></td><td class="tnum">〔渲染中，待填〕</td></tr>
+          <tr><td>高清版</td><td>1920×1080 · 30 fps · H.264 CRF 17 · AAC 320 kbps</td><td><code>video/双星_BinaryStars_高清版_1080p_20261211.mp4</code></td><td class="tnum">78.1 MB</td></tr>
+          <tr><td>社交版·横屏</td><td>1920×1080 · 约 3.4 Mbps · AAC 192 kbps</td><td><code>video/双星_BinaryStars_社交版_横屏1080p_20261211.mp4</code></td><td class="tnum">32.5 MB</td></tr>
+          <tr><td>社交版·竖屏</td><td>720×1280 · 约 1.6 Mbps · AAC 128 kbps</td><td><code>video/双星_BinaryStars_社交版_竖屏720p_20261211.mp4</code></td><td class="tnum">15.6 MB</td></tr>
         </tbody>
       </table>
     </div>
@@ -143,10 +144,11 @@ code { background: var(--c20); padding: 1px 6px; border-radius: 5px; font-size: 
   <section>
     <h2>时间线</h2>
     <ol class="timeline">
-      <li><time>2026-12-11 上午</time><div>立意、文案、分镜 × 配乐总表</div></li>
-      <li><time>2026-12-11 中午</time><div>配乐编排与混音修正，导出卡点事件表</div></li>
-      <li><time>2026-12-11 下午</time><div>星 / 引力线 / 双螺旋粒子系统；横竖样张逐段核对与修正</div></li>
-      <li><time>2026-12-11 傍晚</time><div>全片逐帧渲染、压制三版、交付核查</div></li>
+      <li><time>2026-12-11 02:10 UTC</time><div>收到问题“你是如何理解‘爱’的？请用一个视频告诉我什么是‘爱’”（随后中断）</div></li>
+      <li><time>2026-12-11 17:06 UTC</time><div>用户说“继续”：立意、文案、分镜 × 配乐总表；配乐编排与混音修正</div></li>
+      <li><time>2026-12-11 17:14–17:22 UTC</time><div>星 / 引力线 / 双螺旋粒子系统；横竖样张逐段核对与修正</div></li>
+      <li><time>2026-12-11 17:22–17:45 UTC</time><div>全片逐帧渲染（横竖各 2160 帧）</div></li>
+      <li><time>2026-12-12 04:31 UTC</time><div>压制三版视频，交付核查通过</div></li>
     </ol>
   </section>
 
